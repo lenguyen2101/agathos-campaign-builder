@@ -29,6 +29,8 @@ var h=F.h, c2=F.c2, cents=F.cents, money=F.money, num=F.num, fmtDate=F.fmtDate, 
 var rowsOf=F.rowsOf, inPeriod=F.inPeriod, totals=F.totals, ticketSales=F.ticketSales, pidsOf=F.pidsOf, yearOk=F.yearOk, periodsOf=F.periodsOf, yearsOf=F.yearsOf;
 var isEv=F.isEv, amountLabel=F.amountLabel, agathosLabel=F.agathosLabel, rowsWord=F.rowsWord, plural=F.plural, countText=F.countText,
     kinds=F.kinds, others=F.others, payout=F.payout;
+/* /task230 reuses this page with its own menu, icons, back labels and review bar; /financial-report sets none */
+var V=window.MP_VARIANT||null;
 
 /* ---------- state ---------- */
 /* pper: the payout months picked on Manage Pages › Payouts; none picked means all (P1).
@@ -48,6 +50,7 @@ function route(){
     view='pages'; key=ENTITIES[p[1]] ? p[1] : 'antioch'; tabs=pageTabs(ENTITIES[key]); tab=p[2];
   } else {
     view='manage'; key=p[0]==='manage' ? (PROJECTS[p[1]] ? p[1] : 'erbil') : (ALIAS[p[0]] || 'erbil'); tabs=manageTabs(PROJECTS[key]); tab=p[0]==='manage' ? p[2] : p[1];
+    if(V && V.tabs) tabs=tabs.concat(V.tabs(PROJECTS[key]));
   }
   if(!tabs.some(function(t){ return t[0]===tab; })) tab=tabs[0][0];
   var ctx=view+':'+key+':'+S.data;
@@ -106,6 +109,7 @@ var I={
   leave:svg('<path d="M14 4.5h4A1.5 1.5 0 0 1 19.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-4"/><path d="M10 16.5L5.5 12 10 7.5M5.5 12h10"/>'),
   dots:svg('<circle cx="12" cy="5.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor"/>')
 };
+if(V && V.icons) Object.keys(V.icons).forEach(function(k){ I[k]=svg(V.icons[k]); });
 
 /* ============ MANAGE PAGES (production, plus a Payouts tab) ============ */
 var DASH_TABS=[['My Dashboard','Overview of your impact'],['Contributions','Track your donations & support'],['Tickets','View purchased tickets'],['Transactions Log','A detailed view of your donations & ticket purchases'],['Manage Pages','For Project, Event & Organization Owners']];
@@ -148,22 +152,28 @@ function pagesView(e){
 }
 
 /* ============ MANAGE PROJECT / MANAGE EVENT (production chrome) ============ */
-var MENU={
+var MENU=(V && V.menu) || {
   project:[['info','Project Information'],['giving','Giving Settings'],['updates','Updates'],['impact','Impact Report'],['people','Human Resource'],['items','Items'],['dollar','Transactions',1]],
   event:[['info','Event Information'],['tag','Tickets & Forms'],['people','Attendees Information'],['scan','Scan Ticket'],['card','Orders',1]]
 };
+/* a menu entry ['-', label] is a group heading; a fourth item names the tab the entry opens (variant pages only) */
 function managePage(p){
   var ev=isEv(p);
   var crumb=ev ? ['Events', p.name, 'Manage Event'] : ['Support a Cause', p.name, 'Manage Project'];
-  var items=MENU[ev?'event':'project'], here=items.filter(function(m){ return m[2]; })[0];
+  var vp=V && V.pages && V.pages[S.tab], on=function(m){ return vp ? m[3]===S.tab : m[2]; };
+  var go=function(m){ return '#/manage/'+p.id+'/'+m[3]; };
+  var items=MENU[ev?'event':'project'], here=items.filter(on)[0];
+  var back=(V && V.back && V.back[ev?'event':'project']) || (ev?'Back to Event':'Back to Project page');
   /* on a phone the list is a dropdown that names the open section (team review 14/11/2026, image 5) */
   var mdd='<div class="mp-dd mp-mdd"><button type="button" class="mp-mdd-btn" data-act="menu" aria-haspopup="menu" aria-expanded="false">'+I[here[0]]+'<span>'+here[1]+'</span>'+I.caret+'</button>'+
     '<div class="mp-pop" role="menu">'+items.map(function(m){
-      return '<button type="button" role="menuitem"'+(m[2]?' class="on" aria-current="page"':' data-act="other"')+'>'+I[m[0]]+'<span>'+m[1]+'</span></button>';
+      if(m[0]==='-') return '<div class="mp-grp" role="presentation">'+m[1]+'</div>';
+      return '<button type="button" role="menuitem"'+(on(m)?' class="on" aria-current="page"':m[3]?' data-act="go" data-go="'+go(m)+'"':' data-act="other"')+'>'+I[m[0]]+'<span>'+m[1]+'</span></button>';
     }).join('')+'</div></div>';
   var side='<aside class="mp-side"><h1>'+(ev?'Manage Event':'Manage Project')+'</h1>'+mdd+'<ul class="mp-menu">'+items.map(function(m){
-    return '<li><a href="#"'+(m[2]?' class="on" aria-current="page"':' data-act="other"')+'>'+I[m[0]]+'<span>'+m[1]+'</span>'+I.chev+'</a></li>';
-  }).join('')+'</ul><button class="mp-back" type="button" data-act="other">'+(ev?'Back to Event':'Back to Project page')+'</button></aside>';
+    if(m[0]==='-') return '<li class="mp-grp">'+m[1]+'</li>';
+    return '<li><a href="'+(m[3]?go(m):'#')+'"'+(on(m)?' class="on" aria-current="page"':m[3]?'':' data-act="other"')+'>'+I[m[0]]+'<span>'+m[1]+'</span>'+I.chev+'</a></li>';
+  }).join('')+'</ul><button class="mp-back" type="button" data-act="other">'+back+'</button></aside>';
   /* the current buttons stay (F3). Tax Deduction Report is its own button with its own menu, as today (E2);
      the CSV export follows the filters, so it sits under them (viewRows) */
   var actions=ev ? '' : '<button class="mp-act" type="button" data-act="offline">'+I.plusC+'Add Offline Transaction</button>'+
@@ -172,10 +182,10 @@ function managePage(p){
     return '<a href="#/manage/'+p.id+'/'+t[0]+'"'+(S.tab===t[0]?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>';
   }).join('')+'</nav>';
   var head='<h2 class="mp-title">'+(ev?'Orders':'Transactions')+'</h2>'+(seg||actions ? '<div class="mp-bar">'+seg+'<div class="mp-acts">'+actions+'</div></div>' : '');
-  var body=S.tab==='invoices' ? viewInvoices([p.id]) : viewRows(p);
+  var body=vp ? '' : S.tab==='invoices' ? viewInvoices([p.id]) : viewRows(p);
   return '<div class="mp'+(ev?' is-event':'')+'"><div class="mp-inner">'+
     '<nav class="mp-crumb" aria-label="Breadcrumb"><a href="#" aria-label="Home">'+I.home+'</a>'+crumb.map(function(c){ return I.crumb+'<a href="#">'+h(c)+'</a>'; }).join('')+'</nav>'+
-    side+'<section class="mp-card"><p class="mp-desk">'+I.info+'Best viewed on desktop</p>'+head+body+'</section></div></div>';
+    side+(vp ? '<section class="mp-card mp-'+S.tab+'">'+vp(p) : '<section class="mp-card"><p class="mp-desk">'+I.info+'Best viewed on desktop</p>'+head+body)+'</section></div></div>';
 }
 
 /* ---------- summary: left side, and the summary table on the right ---------- */
@@ -630,6 +640,7 @@ function reviewOn(i){
   return i===(p.ipc ? 3 : isEv(p) ? 2 : 1);
 }
 function renderReview(){
+  if(V && V.review){ document.getElementById('fr-review').innerHTML=V.review(S.view, S.view==='manage' && isEv(cur()), S.tab); return; }
   document.getElementById('fr-review').innerHTML='<span class="t">Financial report</span><span class="ver">Version 6</span>'+
     '<nav class="fr-rtabs" aria-label="Screens">'+REVIEW.map(function(x,i){ return '<a href="'+x[1]+'"'+(reviewOn(i)?' class="on"':'')+'>'+x[0]+'</a>'; }).join('')+'</nav>'+
     '<div class="fr-rtabs fr-rcase" role="group" aria-label="Data"><span class="lbl">Data</span>'+CASES.map(function(c){
@@ -770,6 +781,7 @@ var ACT={
   },
   pick:function(t){ S[t.getAttribute('data-key')]=t.getAttribute('data-v'); S.page=1; S.opage=1; closeMenus(); render(); var b=document.getElementById('f-'+t.getAttribute('data-key')); if(b) b.focus(); }
 };
+if(V && V.act) Object.keys(V.act).forEach(function(k){ ACT[k]=V.act[k]; });
 /* redraw without losing the reader's place: the page and each table's sideways scroll (the Manage Pages tabs scroll with the page, P2) */
 function keepScroll(fn){
   var y=window.scrollY;
@@ -829,5 +841,6 @@ window.addEventListener('resize', pinUpdate);
   nav.querySelectorAll('.hp-nav-menu a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); }); });
 })();
 
+if(V){ V.render=render; V.toast=toast; }
 render();
 })();

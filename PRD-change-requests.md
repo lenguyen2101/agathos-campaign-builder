@@ -6,7 +6,7 @@ fundraising end date; an Agathos admin approves or rejects it.
 **Status**: admin side is built in this prototype (`requests.html`). Owner side is
 designed in Figma. This document is the contract between the two.
 
-**Last updated**: 24/08/2026
+**Last updated**: 04/12/2026
 
 ---
 
@@ -133,23 +133,35 @@ request modal.
 
 ### 5.2 Request modal
 
-Shows the current value, an input for the requested value, and a required
-**Why does this need to change?** textarea (max 500). Submitting creates the
-request and moves the slot to pending.
+One modal per field. Shows the current value, an input for the requested value,
+and a required **Reason for Change** textarea (max 500). Buttons **Cancel** and
+**Submit for Review**. Submitting creates the request and moves the slot to
+pending.
+
+| | Fund goal | End date |
+|---|---|---|
+| Title | `Change Fundraising Goal` | `Change End Date` |
+| Intro | `This project has received donations, so changes to the goal need Agathos's approval. Tell us the new amount and why, and we'll review it.` | `The start date can't change once donations have come in. You can request a new end date, and we'll review it.` |
+| Current dates label | — | `Current Fundraising Period` |
+| Reason placeholder | `e.g. Material costs rose, so we need to raise more` | `e.g. We need more time to reach our goal` |
 
 ### 5.3 Pending — yellow
 
 ```
-🕐  Change requested        Sent on 21:48, 27/07/2026 — change to S$1,500,000
+🕐  Pending review          Sent 27 Jul 2026, 21:48 — change to S$1,500,000
     View Request   Withdraw
 ```
+
+`{requestedAt}` reads `D MMM YYYY, HH:mm`.
 
 - **View Request** → read-only modal: current value, requested value, the owner's
   own reason, and `Agathos is reviewing this. You'll be notified once there's a
   decision.` Footer carries **Withdraw Request** and **Close**.
 - **Withdraw** → confirm modal:
-  `Withdraw This Request?` / `Agathos will stop reviewing it. This setting stays
-  as it is, and you can send a new request whenever you need to.`
+  `Withdraw Request` / `Your request to change the {field} to
+  {requestedValue} will be cancelled. The {field} stays at {liveValue}, and you
+  can send a new request later.` `{field}` is `goal` or `end date`;
+  `{liveValue}` is read live (rule 7).
   Buttons **Keep Request** / **Withdraw**. On confirm the slot returns to idle.
 
 ### 5.4 Approved
@@ -160,11 +172,14 @@ extra note — the value on the field is the confirmation.
 ### 5.5 Rejected — red
 
 ```
-✕  Change not approved                                            Dismiss
-   Reason: "Closing in September would cut off the donors who pledged for
-   the March cycle. Keep 31/03/2027 — if the relief wraps up sooner, raise
-   a new request and we will close it early."
+✕  Not approved: new end date {requestedValue}                    Dismiss
+   Reason from Agathos: "Closing in September would cut off the donors who
+   pledged for the March cycle. Keep 31/03/2027 — if the relief wraps up
+   sooner, raise a new request and we will close it early."
 ```
+
+The heading names the declined value: `Not approved: new goal {requestedValue}` /
+`Not approved: new end date {requestedValue}`.
 
 Rejected is the one outcome that leaves no trace on the field itself — without
 this box the screen is identical to one where nothing was ever asked. It stays
@@ -390,13 +405,13 @@ admin lands on the request itself rather than the queue.
 | Where | String |
 |---|---|
 | Idle box | `This project is live, so changes here need to be reviewed by Agathos.` / `Request a change` |
-| Request modal | `Why does this need to change?` |
-| Pending box | `Change requested` · `Sent on {requestedAt} — change to {requestedValue}` · `View Request` · `Withdraw` |
+| Request modal | `Change Fundraising Goal` / `Change End Date` · intro lines and placeholders in 5.2 · `Current Fundraising Period` · `Reason for Change` · `Cancel` / `Submit for Review` |
+| Pending box | `Pending review` · `Sent {requestedAt} — change to {requestedValue}` (`{requestedAt}` as `D MMM YYYY, HH:mm`) · `View Request` · `Withdraw` |
 | View Request, pending | `Agathos is reviewing this. You'll be notified once there's a decision.` |
 | View Request, approved | `Approved on {decidedAt}. This setting is now {newValue}.` |
 | View Request, rejected | `Not approved on {decidedAt}. This setting stays as it is.` |
-| Withdraw confirm | `Withdraw This Request?` · `Agathos will stop reviewing it. This setting stays as it is, and you can send a new request whenever you need to.` · `Keep Request` / `Withdraw` |
-| Rejected box | `Change not approved` · `Reason: "{decisionNote}"` · `Dismiss` |
+| Withdraw confirm | `Withdraw Request` · `Your request to change the {field} to {requestedValue} will be cancelled. The {field} stays at {liveValue}, and you can send a new request later.` · `Keep Request` / `Withdraw` |
+| Rejected box | `Not approved: new {field} {requestedValue}` · `Reason from Agathos: "{decisionNote}"` · `Dismiss` |
 | Admin approve | `Approve this change?` · `{project} — {field} changes from {current} to {requested}.` |
 | Admin reject | `Reject this change?` · `{project} keeps its {field} of {current}.` · `Why this cannot be approved` · `Sent to the project manager.` |
 | Admin drift | `{field} is {live} now, not the {snapshot} in the request — approving still writes {requested}.` |

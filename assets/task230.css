@@ -1,0 +1,140 @@
+/* ============================================================================
+   Agathos — Task #230 (/task230). Sits on top of financial-report.css, which is
+   unchanged.
+   1. Group headings in the Manage Project / Manage Event menu. Production has
+      none, so they reuse the group label of the homepage phone menu
+      (.hp-nav-menu .grp in home.css): 12px, 700, .1em, uppercase, muted.
+   2. Manage Project › Giving Settings and its change-request dialogs: sizes from
+      the production screenshots (1728px screen); the yellow and red boxes, View
+      Request and Withdraw are not in production yet, so their layout and colours
+      come from the Figma flow, built with production's boxes, fields and buttons.
+   3. The review bar's Checklist button and popup (not part of the design).
+   ============================================================================ */
+
+/* ---------- 1. menu group headings ---------- */
+.mp-menu .mp-grp,
+.mp-mdd .mp-pop .mp-grp{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hp-muted);}
+.mp-menu .mp-grp{padding:12px 9px 4px;}
+.mp-menu .mp-grp:first-child{padding-top:0;}
+.mp-mdd .mp-pop .mp-grp{padding:12px 12px 4px;}
+.mp-mdd .mp-pop .mp-grp:first-child{padding-top:6px;}
+
+/* ---------- 2. Giving Settings ---------- */
+.mp-card.mp-giving{padding:40px 40px 64px;}
+.gs-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.gs-h{margin:0;font-size:20px;font-weight:600;line-height:26px;color:var(--mp-h);}
+.gs-save{flex:none;width:100px;height:40px;border:0;border-radius:4px;background:#E2E2E2;font:inherit;font-size:14px;font-weight:600;color:#fff;}
+
+/* a label over a value on a dashed line (Currency, Fundraising Goal, the tax amount) */
+.gs-mrow{display:flex;gap:24px;margin-top:36px;}
+.gs-box + .gs-mrow{margin-top:35px;}
+.gs-ccy{flex:none;width:100px;}
+.gs-amt{flex:1;min-width:0;}
+.gs-l{display:block;margin-bottom:9px;font-size:14px;font-weight:600;line-height:20px;color:var(--mp-h);}
+.gs-l i,.gs-ml i{font-style:normal;color:#DF615C;}
+.gs-v{display:flex;align-items:center;height:28px;padding-bottom:10px;background:linear-gradient(90deg,#D3D3D3 3px,transparent 0) 0 100%/5px 1px repeat-x;font-size:20px;font-weight:600;line-height:18px;color:#212121;white-space:nowrap;}
+.gs-chev{flex:none;width:8px;height:5px;margin:0 4px 0 auto;}
+
+/* the date fields: production shows them locked (grey) */
+.gs-drow{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:35px;}
+.gs-in{display:flex;align-items:center;gap:8px;height:54px;padding:0 12px;border:1px solid #D9D9D9;border-radius:4px;background:#fff;font-size:16px;color:#1F1F1F;}
+.gs-in.is-off{background:#F5F5F5;color:#B8B8B8;}
+.gs-in > span,.gs-in input{flex:1;min-width:0;}
+.gs-in input{height:100%;padding:0;border:0;background:none;font:inherit;color:inherit;outline:0;}
+.gs-in:focus-within{outline:2px solid rgba(34,84,172,.35);outline-offset:1px;}
+.gs-cal{flex:none;width:12px;height:12px;color:#BFBFBF;}
+.gs-in.is-off .gs-cal{color:#B8B8B8;}
+
+/* the slot under a field: blue (idle, production), yellow (pending) and red (not approved) from Figma */
+.gs-box{display:flex;align-items:center;gap:8px;margin-top:8px;padding:12px;border-radius:4px;background:#E7F3FE;font-size:14px;line-height:20px;color:var(--mp-h);}
+.gs-ic{flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px;}
+.gs-ic svg{width:16px;height:16px;}
+.gs-t{flex:1;min-width:0;}
+.gs-lk{flex:none;padding:0;border:0;background:none;font:inherit;color:#2254AC;text-decoration:underline;cursor:pointer;}
+.gs-lk:hover{text-decoration-thickness:2px;}
+.gs-pend,.gs-rej{display:block;}
+.gs-pend{background:#FCF9EB;}
+.gs-rej{background:#FDF2EF;}
+.gs-r1{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;}
+.gs-r1 b{font-weight:600;}
+.gs-sent{margin-left:auto;color:#8D8D8D;}
+.gs-sent b{color:var(--mp-h);}
+.gs-r2{display:flex;gap:12px;margin-top:8px;}
+.gs-red{color:#841D15;}
+.gs-dk{margin-left:auto;color:#212121;}
+.gs-dot{width:8px;height:8px;border-radius:50%;background:#DF615C;}
+/* PRD 5.5: the reason shows two lines at most */
+.gs-why{display:-webkit-box;margin:4px 0 0;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;}
+
+.gs-hr{height:1px;margin:36px 0 0;border:0;background:#C8C8C9;}
+.gs-h2{margin-top:36px;}
+/* T3: the description comes before the fields */
+.gs-box.gs-tax{margin-top:38px;}
+
+/* dialogs (production: 800 wide, 136.5px from the top, 12px corners) */
+html.gs-lock{overflow:hidden;}
+.gs-ov{position:fixed;inset:0;z-index:100;overflow-y:auto;background:rgba(0,0,0,.5);}
+.gs-ov[hidden]{display:none;}
+.gs-dlg{width:800px;max-width:calc(100% - 32px);margin:136.5px auto 32px;padding:24px 32px 40px;border-radius:12px;background:#fff;color:#1F1F1F;}
+.gs-dh{display:flex;align-items:center;justify-content:space-between;gap:16px;height:32px;}
+.gs-dh h2{margin:0;font-size:20px;font-weight:600;line-height:32px;color:var(--mp-h);}
+.gs-x{flex:none;display:flex;width:32px;height:32px;padding:0;border:0;background:none;color:var(--mp-h);cursor:pointer;}
+.gs-x svg{width:32px;height:32px;}
+.gs-intro{margin:24px 0 0;font-size:16px;line-height:24px;color:#8D8D8D;}
+/* W3: #8D8D8D is 3.32:1 on white; #5F6368 (--mp-sub) is 6.05:1 */
+.gs-intro.gs-body{color:var(--mp-sub);}
+.gs-mf,.gs-m2,.gs-mdrow{margin-top:31.5px;}
+.gs-ml{display:block;margin-bottom:8.5px;font-size:14px;font-weight:600;line-height:20px;color:#1F1F1F;}
+.gs-ml.gs-lt{font-weight:400;}
+.gs-ro{display:flex;align-items:center;height:44px;padding:0 16px;border:1px solid #D3D3D3;border-radius:4px;background:#F5F5F5;font-size:14px;color:#1F1F1F;}
+.gs-m2 .gs-ccy .gs-v{color:#1F1F1F;}
+.gs-vin{display:block;width:100%;height:28px;margin-top:.5px;padding:0 0 10px;border:0;border-radius:0;background:linear-gradient(90deg,#D3D3D3 3px,transparent 0) 0 100%/5px 1px repeat-x;font:inherit;font-size:20px;font-weight:600;line-height:18px;color:#1F1F1F;}
+.gs-mdrow{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.gs-rl{margin:32px 0 10px;}
+.gs-ta{display:block;width:100%;height:76px;padding:4px 12px;border:1px solid #D9D9D9;border-radius:4px;font:inherit;font-size:14px;line-height:20px;color:#1F1F1F;resize:vertical;}
+.gs-ta::placeholder,.gs-in input::placeholder{color:#BFBFBF;opacity:1;}
+.gs-cnt{font-size:14px;line-height:16px;text-align:right;color:#8C8C8C;}
+.gs-df{display:flex;justify-content:flex-end;gap:20px;margin-top:16px;}
+.gs-btn{flex:none;width:244px;height:54px;border:0;border-radius:4px;background:#2254AC;font:inherit;font-size:18px;font-weight:600;color:#fff;cursor:pointer;}
+.gs-btn:disabled{background:#E2E2E2;cursor:default;}
+.gs-btn.gs-ghost{border:1px solid #2254AC;background:#fff;color:#2254AC;}
+.gs-btn.gs-danger{background:#DF615C;}
+.gs-tbtn{padding:0;border:0;background:none;font:inherit;font-size:18px;font-weight:600;color:#841D15;cursor:pointer;}
+.gs-split{justify-content:space-between;align-items:center;margin-top:40px;}
+.gs-wd{margin-top:40px;}
+/* View Request: the owner's reason, read only, with its count inside the box (Figma) */
+.gs-rtxt{display:block;height:auto;min-height:76px;padding:12px 16px 8px;line-height:20px;}
+.gs-rtxt p{margin:0;}
+.gs-rn{display:block;margin-top:4px;font-size:12px;line-height:16px;text-align:right;color:#484848;}
+
+/* phone: production phone screens are not in hand; this only keeps the layout from breaking */
+@media (max-width:1180px) and (min-width:900px){
+  .mp-card.mp-giving{padding:34px 28px 40px;}
+}
+@media (max-width:899px){
+  .mp-card.mp-giving{padding:24px 18px 32px;}
+  .gs-drow,.gs-mdrow{grid-template-columns:1fr;}
+  .gs-box{flex-wrap:wrap;}
+  .gs-dlg{margin:16px auto;padding:20px 18px 24px;}
+  .gs-df{flex-wrap:wrap;gap:12px;}
+  .gs-df .gs-btn{flex:1 1 140px;width:auto;}
+  .gs-split .gs-tbtn{flex:1 1 100%;text-align:left;}
+}
+
+/* ---------- 3. review bar: Checklist ---------- */
+.t230-cl{margin-left:auto;padding:7px 14px;border:0;border-radius:8px;background:var(--hp-navy);font:inherit;font-size:13.5px;font-weight:700;color:#fff;cursor:pointer;}
+.t230-cl:hover{background:#1B3A86;}
+.gs-dlg.t230-dlg{width:1040px;margin-top:48px;}
+.t230-key{margin:12px 0 0;font-size:13.5px;line-height:20px;color:var(--mp-sub);}
+.t230-tw{max-height:calc(100vh - 290px);margin-top:16px;overflow:auto;border:1px solid #ECEDEF;border-radius:8px;}
+.t230-t{width:100%;border-collapse:collapse;font-size:13.5px;line-height:19px;}
+.t230-t th{position:sticky;top:0;padding:9px 12px;background:#F7F8FA;font-weight:700;text-align:left;color:var(--mp-h);}
+.t230-t td{padding:8px 12px;border-top:1px solid #ECEDEF;vertical-align:top;}
+.t230-t td:first-child{font-weight:700;white-space:nowrap;}
+.t230-t .c{text-align:center;white-space:nowrap;}
+.t230-sum{margin:14px 0 0;font-size:13.5px;line-height:20px;color:var(--mp-h);}
+.t230-t tr.grp td{padding-top:14px;background:#FBF8F2;font-weight:700;color:var(--hp-navy);}
+.t230-t td:nth-child(2),.t230-t td:nth-child(3){min-width:220px;}
+
+/* S9: no arrow at the end of each menu item */
+.mp-menu a > svg:last-child:not(:first-child){display:none;}
