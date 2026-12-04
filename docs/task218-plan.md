@@ -43,7 +43,8 @@ Vì vậy solution dùng lại đúng luồng đó, chỉ thêm lối vào và �
 
 | # | Màn | Có gì | Dựa vào |
 |---|---|---|---|
-| 1 | Sign in | Một box "First time here?" ngay dưới tiêu đề, có nút "Get a sign-in link" | HTML và CSS production, khung Keycloak của Task 220 |
+| 1 | Sign in | Một box "First time here?" ngay dưới tiêu đề, có nút "Get a sign-in link" (vòng 3: "Bought a ticket?", nằm cuối thẻ) | HTML và CSS production, khung Keycloak của Task 220 |
+| 1b | Popup force login (vòng 3) | Popup production khi trang cần đăng nhập, chữ cho ngữ cảnh mở vé từ email, thêm box "Bought a ticket? Get a sign-in link". Trên trang là Image 2, các ảnh sau lùi 1 số | 2 ảnh chụp production (Josias và anh gửi 04/12) |
 | 2 | Get a sign-in link | Trang Forgot Password đổi chữ để hợp cả 2 trường hợp: nhập email, nhận link để đặt mật khẩu và đăng nhập | HTML và CSS production |
 | 3 | Check your email | Báo đã gửi link, cho biết thời hạn của link, có "send it again" và "« Back to Login" | Ảnh tham khảo của Josias, dựng theo theme Keycloak của Agathos |
 | 4 | Email chứa link | Tiêu đề, một câu, nút "Set Password & Sign In", thời hạn của link | Khung email thông báo (các email change request, không có ảnh banner) |
@@ -53,7 +54,7 @@ Vì vậy solution dùng lại đúng luồng đó, chỉ thêm lối vào và �
 
 ## Mặc định em chọn (anh đổi được)
 
-- **D1. Giữ câu "First time here? Get a sign-in link" của Josias** (anh chốt 09/11).
+- **D1. Giữ câu "First time here? Get a sign-in link" của Josias** (anh chốt 09/11). **Đã đổi ở vòng 3 (04/12/2026):** Josias đề nghị "Bought a ticket?", xem phần Vòng 3.
   - Lý do anh đưa: không chỉ người mua vé, người donate cũng được tạo tài khoản tự động.
   - Dòng phụ trong box nhắc cả 2 trường hợp: "If you've bought a ticket or donated, your account is ready."
 - **D2. Cách xuất ảnh:** mỗi khung trên trang `/task218` có nút "Download PNG". Nút này dựng ảnh ngay trong trình duyệt của anh, bằng thư viện html-to-image (bản cố định, tải từ CDN). Em không chạy Chromium headless.
@@ -109,23 +110,25 @@ Gửi cho team Agathos (Josias, dev). Chỗ ghi [Image n] là nơi gắn ảnh m
 > **Proposal**
 > This reuses the "Forgot Password?" flow Keycloak already runs. It adds no new kind of email link, so the concern about tokenised ticket links doesn't apply.
 >
-> 1. **"First time here? Get a sign-in link" on Sign in** (Josias's idea) [Image 1]
->    The page in order of importance: sign in first, then Facebook and Google, then one box at the bottom with the two ways in without a password: "First time here? Get a sign-in link" ("If you've bought a ticket or donated, your account is ready.") and "Don't have an account? Create an account".
-> 2. **The same page as "Forgot Password?", reworded to fit both cases** [Image 2]
->    Enter your email, and we send a link to set a password and sign in. The next screen says the same thing whether or not the email has an account, as "Forgot Password?" does today. [Image 3]
->    The buyer opens the email [Image 4], sets a password, and is signed in and back on their tickets.
-> 3. **One email after a successful purchase, with the tickets and the account set-up together** (Update, point 2) [Image 5]
+> 1. **"Bought a ticket? Get a sign-in link" on Sign in** (Josias's idea) [Image 1]
+>    The page in order of importance: sign in first, then Facebook and Google, then one box at the bottom with the two ways in without a password: "Bought a ticket? Get a sign-in link" ("We set up your account at checkout. Donated? This works too.") and "Don't have an account? Create an account".
+>    The same box goes on the log in pop-up, which is the first thing people see when they open their tickets from the email. [Image 2]
+> 2. **The same page as "Forgot Password?", reworded to fit both cases** [Image 3]
+>    Enter your email, and we send a link to set a password and sign in. The next screen says the same thing whether or not the email has an account, as "Forgot Password?" does today. [Image 4]
+>    The buyer opens the email [Image 5], sets a password, and is signed in and back on their tickets.
+> 3. **One email after a successful purchase, with the tickets and the account set-up together** (Update, point 2) [Image 6]
 >    The tickets email stays as it is, with a "Your Agathos account" box. New accounts get "Set Password & View Tickets". Existing accounts keep "View Your Tickets".
 >    This email only goes out after payment succeeds, so the "your account is ready" email no longer reaches people whose payment failed (#226).
-> 4. **Checkout asks about marketing emails separately** (Update, point 3) [Image 6]
+> 4. **Checkout asks about marketing emails separately** (Update, point 3) [Image 7]
 >    Checkout already says "We'll create an Agathos account with these details…". We add a tick box inside that note, ticked by default: "Send me news about events and causes on Agathos." Buyers can untick it. It goes on step 3, because step 2 (Registration Form) is optional for each event. The donation checkout needs the same box.
 >    Singapore's PDPA (s 14(2)–(3)) does not let us make consent beyond what's needed to sell the ticket a condition of buying, so marketing has to stay optional. To confirm with whoever handles legal.
-> 5. **"Email already exists" on sign up links to Log in and Reset password** (#228, Update point 1) [Image 7]
+> 5. **"Email already exists" on sign up links to Log in and Reset password** (#228, Update point 1) [Image 8]
 >
 > Not in this proposal: Update point 4 (more prompts in emails, for later), and changing names (#220).
 >
 > **For dev to check**
 > - After setting a password from the link, is the buyer signed in and sent back to their tickets? Does that still happen when the link is opened on another device?
+> - The pop-up's "Get a sign-in link" opens Keycloak's reset page directly, with `client_id` and `redirect_uri` (the tickets page). The `redirect_uri` must be in the client's allowed redirect URIs.
 > - How long the link lasts (Realm settings › Tokens). Josias's reference uses 15 minutes.
 > - Can "Check your email" be its own screen? Today Keycloak goes back to Sign in with a short message.
 > - Account creation only after the payment webhook (#226). With point 3 the email no longer goes out after a failed payment, but the account itself is still created.
@@ -240,3 +243,68 @@ Phương án C cần thêm 2 khung (bước email, bước mật khẩu), khoả
     - Script node: thứ tự 10 thành phần đúng; chỉ có 1 nút đặc; câu chữ D1 giữ nguyên; thẻ đóng mở khớp; không còn style cũ.
     - curl trả về 200.
   - Chưa xem bằng mắt. Đã commit và push trong `2ba7e0f` (13/11/2026), theo lệnh của anh.
+
+## Vòng 3: feedback của Josias trên Prototype v2 (04/12/2026)
+
+Anh gửi 2 ảnh comment GitLab của Josias:
+1. *"Change 'First time here?' to 'Bought a ticket?'"*. Lý do: người đến từ luồng mua vé sẽ tìm đúng điểm vào của họ (mua vé). *"Change subtitle accordingly."*
+2. Khi mở vé từ email, màn đầu tiên người dùng gặp là popup force login (*"You will need to log in or sign up for an account to access this page"*, nút Log In / Sign Up). Họ có thể kẹt ở đây và bỏ đi. *"Could we add a similar 'Get a sign-in link' action here? Is this supported on key cloak?"*, *"Update copy as well"*.
+
+Anh nói thêm: ảnh 2 là popup force login, câu chữ của nó đổi theo ngữ cảnh. Anh gửi thêm ảnh production cùng popup đó ở trang Events ("Create an account to start your event now!", câu phụ, Log In / Sign Up).
+
+### Đã làm
+- **Image 1 (Sign in):**
+  - "First time here?" → **"Bought a ticket?"**.
+  - Câu phụ "If you've bought a ticket or donated, your account is ready." → **"We set up your account at checkout. Donated? This works too."** Câu phụ cũ lặp lại ý "bought a ticket" của tiêu đề mới, nên câu mới nói lý do link dùng được (tài khoản đã tạo lúc checkout), và vẫn nhắc người donate (lý do của D1).
+- **Image 2 (mới): popup force login, ngữ cảnh mở vé từ email.** Bố cục theo ảnh production thứ 2 (avatar, tiêu đề đậm, câu phụ, Log In / Sign Up, nút X). Số đo lấy từ ảnh: rộng 580, nút cao 52, cách nhau 20.
+  - Tiêu đề: **"Log in to see your tickets"**.
+  - Câu phụ: **"Your tickets are saved in your Agathos account."**
+  - Log In và Sign Up giữ nguyên.
+  - Dưới 2 nút là box giống Sign in: **"Bought a ticket? Get a sign-in link"** và cùng câu phụ. Box này giống nhau ở mọi ngữ cảnh của popup; chỉ tiêu đề và câu phụ đổi theo trang.
+- **Sửa đi kèm (cùng câu chữ):**
+  - Email vé (Image 6): "go to Sign in and choose First time here?" → "Bought a ticket?".
+  - Mô tả dưới khung Sign in và Get a sign-in link (giờ nói cả popup cũng mở trang này).
+  - Header của 2 file: "Seven mockups" → "Eight mockups".
+- **Plan:** D1, bảng mockup (thêm dòng 1b), bản nháp comment (điểm 1, thêm Image 2, các ảnh sau lùi 1 số, thêm 1 dòng cho dev).
+- Không sửa `assets/event-research.js` dòng 38, dù có câu "First time here? Get a sign-in link". Đó là trang research khác, anh không nhắc tới.
+
+### Keycloak có hỗ trợ không: có
+Bằng chứng: mã nguồn Keycloak, `services/.../resources/LoginActionsService.java` (nhánh main, tải ngày 04/12/2026), hàm `resetCredentialsGET`:
+- Có comment *"we allow applications to link to reset credentials without going through OAuth or SAML handshakes"*.
+- Khi chưa có phiên đăng nhập, Keycloak tạo phiên mới cho `client_id` và mở thẳng trang reset (chính là trang "Get a sign-in link", Image 3).
+- `redirect_uri` được đọc và kiểm tra với danh sách redirect URI của client. Hợp lệ thì sau khi đặt mật khẩu người dùng quay về đó (trang vé). Không truyền thì luồng dừng sau khi đặt mật khẩu, không quay về app.
+- Điều kiện: realm bật "Forgot password" (`isResetPasswordAllowed`), client tồn tại và đang bật.
+- **Chưa kiểm:** chưa chạy thử trên Keycloak của Agathos; chưa đọc quy tắc so khớp của `RedirectUtils.verifyRedirectUri` (wildcard...). Dev cần thử.
+
+### Mặc định em chọn (anh đổi được)
+- **D16.** Câu phụ mới: "We set up your account at checkout. Donated? This works too."
+- **D17.** Chữ của popup cho ngữ cảnh vé: "Log in to see your tickets" / "Your tickets are saved in your Agathos account."
+- **D18.** Box "Bought a ticket?" giống nhau ở mọi ngữ cảnh của popup (kể cả popup Create Event), không làm bản riêng cho từng trang.
+- **D19.** Popup đặt làm Image 2 (ngay sau Sign in, theo thứ tự luồng). Các ảnh sau lùi 1 số; số ảnh cũ team đã nhắc trong thread (vd. "Image 6" = checkout) giờ là Image 7.
+
+### Ước lượng thời gian
+| Bước | Ngày | Cộng dồn |
+|---|---|---|
+| 1. Image 1: "Bought a ticket?", câu phụ, câu trong email vé | 0.05 | 0.05 |
+| 2. Image 2: popup force login theo ảnh production, thêm box | 0.15 | 0.2 |
+| 3. Kiểm mã nguồn Keycloak (link thẳng tới trang reset) | 0.05 | 0.25 |
+| 4. Plan, bản nháp trả lời, kiểm tra (node, curl) | 0.05 | 0.3 |
+
+### Bản nháp trả lời Josias trên GitLab (tiếng Anh)
+> Thanks @josiasding. Prototype v3: https://agathos-campaign-builder.vercel.app/task218
+>
+> 1. **Sign in** [Image 1]: "First time here?" is now "Bought a ticket?". New subtitle: "We set up your account at checkout. Donated? This works too." (donors get an account the same way).
+> 2. **Log in pop-up** [Image 2]: the version for the tickets link now says "Log in to see your tickets" / "Your tickets are saved in your Agathos account." Under Log In and Sign Up there is the same "Bought a ticket? Get a sign-in link" box as on Sign in, on every version of the pop-up. It opens the "Get a sign-in link" page [Image 3].
+>
+> **Keycloak:** yes. Keycloak lets a website link straight to its reset page, with no sign-in step first. With `redirect_uri` set to the tickets page, the buyer lands back on their tickets after setting a password. For dev: the tickets URL must be in the client's allowed redirect URIs, and "Forgot password" must be on in the realm.
+>
+> Image numbers moved by one from Image 2 onwards.
+
+### Nhật ký vòng 3
+- 04/12/2026: đã sửa `assets/task218.js`, `assets/task218.css` và plan này.
+  - **Đã kiểm tra:**
+    - `node --check` không báo lỗi.
+    - Render bằng node: đủ 8 khung, popup là Image 2; không còn "First time here"; câu phụ mới có ở cả Sign in và popup; thẻ div 146 mở / 146 đóng.
+    - curl local: trang, file js, file css trả về 200; file js phục vụ ra có câu mới.
+  - Chưa xem bằng mắt trên trình duyệt.
+- 04/12/2026: anh ra lệnh commit và push. 3 file (`assets/task218.js`, `assets/task218.css`, plan này) đưa lên main trong một commit, cùng với dòng log này. Vercel tự deploy.

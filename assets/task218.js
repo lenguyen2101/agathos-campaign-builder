@@ -1,6 +1,6 @@
 /* ============================================================================
    Agathos — sign-in for accounts made at checkout (/task218, GitLab #218).
-   Seven mockups for the GitLab comment, one image per frame.
+   Eight mockups for the GitLab comment, one image per frame.
    ============================================================================ */
 (function(){
 'use strict';
@@ -38,6 +38,9 @@ function field(label, val, o){
 }
 function social(){ return '<div class="kc-social">'+I.fb+I.g+'</div>'; }
 
+/* "Bought a ticket?" (Josias, 04/12/2026): on Sign in and on the log in pop-up */
+var BOUGHT='<b>Bought a ticket?</b><a>Get a sign-in link</a><span>We set up your account at checkout. Donated? This works too.</span>';
+
 /* by importance (team review, 13/11/2026): signing in, then Facebook and Google, then the two ways in without a password */
 function signIn(){
   return kc('<h1>Sign in to your account</h1>'+
@@ -46,7 +49,7 @@ function signIn(){
     '<div class="kc-submit">Sign In</div>'+
     '<p class="kc-or">or</p>'+social()+
     '<div class="kc-alt">'+
-      '<p><b>First time here?</b><a>Get a sign-in link</a><span>If you\'ve bought a ticket or donated, your account is ready.</span></p>'+
+      '<p>'+BOUGHT+'</p>'+
       '<p><b>Don\'t have an account?</b><a>Create an account</a></p>'+
     '</div>');
 }
@@ -116,7 +119,7 @@ function ticketMail(){
     '</tbody></table></div>'+
     '<div class="detail-card acct"><h2>Your Agathos Account</h2><p>We\'ve created an account with <strong>{{recipient_email}}</strong> so your tickets are always within reach. Set a password once, then sign in to see them anytime.</p></div>'+
     '<a class="btn">Set Password &amp; View Tickets</a>'+
-    '<p class="btn-note">If the button has expired, go to Sign in and choose <strong>First time here?</strong></p>'+
+    '<p class="btn-note">If the button has expired, go to Sign in and choose <strong>Bought a ticket?</strong></p>'+
     '<p class="contact">If you have any questions, feel free to reach out to us at <a>hello@agathos.be</a> or the event organisers at <a>{{organiser_email}}</a></p>'+
     SIGN+
     '<p class="social-title">Connect With Us</p>'+
@@ -150,10 +153,26 @@ function checkout(){
   '</div></div>';
 }
 
+/* ============ LOG IN POP-UP (production force-login pop-up; its words change with the page) ============ */
+var AVATAR='<svg viewBox="0 0 98 98" aria-hidden="true"><defs><linearGradient id="lp-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E3F1FD"/></linearGradient><clipPath id="lp-c"><circle cx="49" cy="49" r="35"/></clipPath></defs>'+
+  '<circle cx="49" cy="49" r="49" fill="#E8F3FD"/><circle cx="49" cy="49" r="35" fill="url(#lp-g)"/>'+
+  '<circle cx="49" cy="37.5" r="13.5" fill="#62B5F7"/><ellipse cx="49" cy="84" rx="28" ry="28" fill="#62B5F7" clip-path="url(#lp-c)"/></svg>';
+var CLOSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+function loginPopup(){
+  return '<div class="lp"><div class="lp-m"><span class="lp-x">'+CLOSE+'</span>'+
+    '<div class="lp-av">'+AVATAR+'</div>'+
+    '<h3 class="lp-h">Log in to see your tickets</h3>'+
+    '<p class="lp-t">Your tickets are saved in your Agathos account.</p>'+
+    '<div class="lp-btns"><span class="lp-in">Log In</span><span class="lp-up">Sign Up</span></div>'+
+    '<p class="lp-alt">'+BOUGHT+'</p>'+
+  '</div></div>';
+}
+
 /* ============ PAGE ============ */
 var ITEMS=[
-  {id:'sign-in',        t:'Sign in',                         d:'In order of importance: sign in first, then Facebook and Google, then the two ways in without a password: "First time here?" (new) and "Create an account".', draw:signIn},
-  {id:'get-link',       t:'Get a sign-in link',              d:'The Forgot Password page, reworded to fit both cases. "Get a sign-in link" and "Forgot Password?" both open it.', draw:getLink},
+  {id:'sign-in',        t:'Sign in',                         d:'In order of importance: sign in first, then Facebook and Google, then the two ways in without a password: "Bought a ticket?" (new) and "Create an account".', draw:signIn},
+  {id:'login-popup',    t:'Log in pop-up',                   d:'The pop-up Agathos shows when a page needs an account. Its words change with the page; this is the version for the tickets link in the email. New: words for tickets, and the same "Bought a ticket? Get a sign-in link" box as Sign in, on every version of the pop-up.', draw:loginPopup},
+  {id:'get-link',       t:'Get a sign-in link',              d:'The Forgot Password page, reworded to fit both cases. "Get a sign-in link" (on Sign in and on the pop-up) and "Forgot Password?" all open it.', draw:getLink},
   {id:'check-email',    t:'Check your email',                d:'Shown after "Send link". It says the same thing whether or not the email has an account.', draw:checkEmail},
   {id:'sign-in-email',  t:'Email: sign-in link',             d:'The reset email that Keycloak sends, in the Agathos email style. The button opens the set-password page, then signs the person in.', draw:linkMail},
   {id:'tickets-email',  t:'Email: tickets and account in one', d:'The tickets email template, for a new account. New: the "Your Agathos account" box and the button "Set Password & View Tickets". Existing accounts keep "View Your Tickets".', draw:ticketMail},
