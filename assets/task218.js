@@ -38,8 +38,10 @@ function field(label, val, o){
 }
 function social(){ return '<div class="kc-social">'+I.fb+I.g+'</div>'; }
 
-/* "Bought a ticket?" (Josias, 04/12/2026): on Sign in and on the log in pop-up */
-var BOUGHT='<b>Bought a ticket?</b><a>Get a sign-in link</a><span>We set up your account at checkout. Donated? This works too.</span>';
+/* Josias: "Bought a ticket?" on Sign in (04/12/2026); on the pop-up it repeats the page, so "Don't have your login details?" (round 4) */
+var LINK_SUB='<span>We set up your account when you purchased a ticket previously.</span>';
+var BOUGHT='<b>Bought a ticket?</b><a>Get a sign-in link</a>'+LINK_SUB;
+var NO_LOGIN='<b>Don\'t have your login details?</b><a>Get a sign-in link</a>'+LINK_SUB;
 
 /* by importance (team review, 13/11/2026): signing in, then Facebook and Google, then the two ways in without a password */
 function signIn(){
@@ -55,7 +57,7 @@ function signIn(){
 }
 function getLink(){
   return kc('<h1>Get a sign-in link</h1>'+
-    '<p class="kc-p">Enter your email. We\'ll send you a link to set a password and sign in.</p>'+
+    '<p class="kc-p">Enter your email used to purchase your tickets. We\'ll send you a link to set a password and sign in.</p>'+
     '<div class="kc-form">'+field('Email', EMAIL)+'</div>'+
     '<a class="kc-back">« Back to Login</a>'+
     '<div class="kc-submit">Send link</div>');
@@ -164,15 +166,15 @@ function loginPopup(){
     '<h3 class="lp-h">Log in to see your tickets</h3>'+
     '<p class="lp-t">Your tickets are saved in your Agathos account.</p>'+
     '<div class="lp-btns"><span class="lp-in">Log In</span><span class="lp-up">Sign Up</span></div>'+
-    '<p class="lp-alt">'+BOUGHT+'</p>'+
+    '<p class="lp-alt">'+NO_LOGIN+'</p>'+
   '</div></div>';
 }
 
 /* ============ PAGE ============ */
 var ITEMS=[
   {id:'sign-in',        t:'Sign in',                         d:'In order of importance: sign in first, then Facebook and Google, then the two ways in without a password: "Bought a ticket?" (new) and "Create an account".', draw:signIn},
-  {id:'login-popup',    t:'Log in pop-up',                   d:'The pop-up Agathos shows when a page needs an account. Its words change with the page; this is the version for the tickets link in the email. New: words for tickets, and the same "Bought a ticket? Get a sign-in link" box as Sign in, on every version of the pop-up.', draw:loginPopup},
-  {id:'get-link',       t:'Get a sign-in link',              d:'The Forgot Password page, reworded to fit both cases. "Get a sign-in link" (on Sign in and on the pop-up) and "Forgot Password?" all open it.', draw:getLink},
+  {id:'login-popup',    t:'Log in pop-up',                   d:'The pop-up Agathos shows when a page needs an account. Its words change with the page; this is the version for the tickets link in the email. New: words for tickets, and a "Don\'t have your login details? Get a sign-in link" box, on every version of the pop-up.', draw:loginPopup},
+  {id:'get-link',       t:'Get a sign-in link',              d:'The Forgot Password page, reworded for ticket buyers. "Get a sign-in link" (on Sign in and on the pop-up) and "Forgot Password?" all open it.', draw:getLink},
   {id:'check-email',    t:'Check your email',                d:'Shown after "Send link". It says the same thing whether or not the email has an account.', draw:checkEmail},
   {id:'sign-in-email',  t:'Email: sign-in link',             d:'The reset email that Keycloak sends, in the Agathos email style. The button opens the set-password page, then signs the person in.', draw:linkMail},
   {id:'tickets-email',  t:'Email: tickets and account in one', d:'The tickets email template, for a new account. New: the "Your Agathos account" box and the button "Set Password & View Tickets". Existing accounts keep "View Your Tickets".', draw:ticketMail},

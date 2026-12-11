@@ -44,7 +44,7 @@ Vì vậy solution dùng lại đúng luồng đó, chỉ thêm lối vào và �
 | # | Màn | Có gì | Dựa vào |
 |---|---|---|---|
 | 1 | Sign in | Một box "First time here?" ngay dưới tiêu đề, có nút "Get a sign-in link" (vòng 3: "Bought a ticket?", nằm cuối thẻ) | HTML và CSS production, khung Keycloak của Task 220 |
-| 1b | Popup force login (vòng 3) | Popup production khi trang cần đăng nhập, chữ cho ngữ cảnh mở vé từ email, thêm box "Bought a ticket? Get a sign-in link". Trên trang là Image 2, các ảnh sau lùi 1 số | 2 ảnh chụp production (Josias và anh gửi 04/12) |
+| 1b | Popup force login (vòng 3) | Popup production khi trang cần đăng nhập, chữ cho ngữ cảnh mở vé từ email, thêm box "Bought a ticket? Get a sign-in link" (vòng 4: "Don't have your login details? Get a sign-in link"). Trên trang là Image 2, các ảnh sau lùi 1 số | 2 ảnh chụp production (Josias và anh gửi 04/12) |
 | 2 | Get a sign-in link | Trang Forgot Password đổi chữ để hợp cả 2 trường hợp: nhập email, nhận link để đặt mật khẩu và đăng nhập | HTML và CSS production |
 | 3 | Check your email | Báo đã gửi link, cho biết thời hạn của link, có "send it again" và "« Back to Login" | Ảnh tham khảo của Josias, dựng theo theme Keycloak của Agathos |
 | 4 | Email chứa link | Tiêu đề, một câu, nút "Set Password & Sign In", thời hạn của link | Khung email thông báo (các email change request, không có ảnh banner) |
@@ -277,7 +277,7 @@ Bằng chứng: mã nguồn Keycloak, `services/.../resources/LoginActionsServic
 - **Chưa kiểm:** chưa chạy thử trên Keycloak của Agathos; chưa đọc quy tắc so khớp của `RedirectUtils.verifyRedirectUri` (wildcard...). Dev cần thử.
 
 ### Mặc định em chọn (anh đổi được)
-- **D16.** Câu phụ mới: "We set up your account at checkout. Donated? This works too."
+- **D16.** Câu phụ mới: "We set up your account at checkout. Donated? This works too." **Đã đổi ở vòng 4 (Josias):** "We set up your account when you purchased a ticket previously."
 - **D17.** Chữ của popup cho ngữ cảnh vé: "Log in to see your tickets" / "Your tickets are saved in your Agathos account."
 - **D18.** Box "Bought a ticket?" giống nhau ở mọi ngữ cảnh của popup (kể cả popup Create Event), không làm bản riêng cho từng trang.
 - **D19.** Popup đặt làm Image 2 (ngay sau Sign in, theo thứ tự luồng). Các ảnh sau lùi 1 số; số ảnh cũ team đã nhắc trong thread (vd. "Image 6" = checkout) giờ là Image 7.
@@ -308,3 +308,50 @@ Bằng chứng: mã nguồn Keycloak, `services/.../resources/LoginActionsServic
     - curl local: trang, file js, file css trả về 200; file js phục vụ ra có câu mới.
   - Chưa xem bằng mắt trên trình duyệt.
 - 04/12/2026: anh ra lệnh commit và push. 3 file (`assets/task218.js`, `assets/task218.css`, plan này) đưa lên main trong một commit, cùng với dòng log này. Vercel tự deploy.
+
+## Vòng 4: feedback của Josias trên Prototype v3 (anh gửi 11/12/2026)
+
+Anh gửi 4 ảnh từ thread GitLab #218 (Josias viết "6 days ago"):
+1. **Sign in:** *"Change subtitle copy to "We set up your account when you purchased a ticket previously." (remove "Donated?" onwards)"*
+2. **Popup force login:**
+   - *""Bought a ticket?" is a repeat since the user will only reach this screen if they bought a ticket."*
+   - *"Change copy to "Don't have your login details? Get a sign-in link""*
+   - *"Change subtitle copy to: "We set up your account when you purchased a ticket previously." (remove "Donated?" onwards)"*
+3. **Get a sign-in link:** *"Change copy to "Enter your email used to purchase your tickets." The rest of the sentence remains the same."*
+4. **Phần Update của issue:** mục 1 (#228) và mục 3 (ô đồng ý trong luồng mua vé) đã được tick xong. Mục 2 và 4 chưa tick. Ảnh này không có yêu cầu sửa nào.
+
+### Đã làm (chỉ `assets/task218.js`)
+- **Image 1 (Sign in):** câu phụ → **"We set up your account when you purchased a ticket previously."** Giữ "Bought a ticket? Get a sign-in link".
+- **Image 2 (popup):** "Bought a ticket?" → **"Don't have your login details?"**, giữ "Get a sign-in link". Câu phụ giống Image 1.
+  - Box ở popup giờ khác box ở Sign in, nên tách thành 2 biến (`BOUGHT`, `NO_LOGIN`) dùng chung câu phụ `LINK_SUB`.
+- **Image 3 (Get a sign-in link):** → **"Enter your email used to purchase your tickets. We'll send you a link to set a password and sign in."**
+- **Mô tả dưới khung:**
+  - Image 2: tả box mới. Vẫn ghi "on every version of the pop-up" (D18 giữ nguyên).
+  - Image 3: "reworded to fit both cases" → "reworded for ticket buyers", vì câu mới chỉ nói tới người mua vé.
+- Câu phụ mới không còn nhắc người donate (lý do gốc của D1), vì Josias bảo bỏ "Donated?".
+- Không sửa câu trong email vé (Image 6) "go to Sign in and choose **Bought a ticket?**". Sign in vẫn giữ đúng chữ đó.
+
+### Câu hỏi cho anh (em đã làm đúng chữ của Josias, chưa đổi gì theo các câu dưới)
+- **Q1.** Link "Forgot Password?" trên Sign in cũng mở trang Image 3, vì Keycloak chỉ có một trang reset. Vì vậy người thường quên mật khẩu giờ sẽ đọc "Enter your email used to purchase your tickets." Có cần báo Josias không?
+- **Q2.** D18 cho box hiện ở mọi phiên bản của popup, kể cả popup Create Event. Ở đó người dùng có thể chưa từng mua vé, mà câu phụ lại nói "when you purchased a ticket previously". Có giữ box ở popup Create Event không, hay chỉ để ở phiên bản popup vé?
+
+### Ước lượng thời gian
+| Bước | Ngày | Cộng dồn |
+|---|---|---|
+| 1. Sửa chữ ở Image 1, 2, 3 và mô tả dưới khung | 0.02 | 0.02 |
+| 2. Plan, bản nháp trả lời, kiểm tra bằng node | 0.02 | 0.04 |
+
+### Bản nháp trả lời Josias trên GitLab (tiếng Anh)
+> Updated, @josiasding: https://agathos-campaign-builder.vercel.app/task218
+> - Image 1 and 2: subtitle is now "We set up your account when you purchased a ticket previously."
+> - Image 2: "Don't have your login details? Get a sign-in link".
+> - Image 3: "Enter your email used to purchase your tickets. We'll send you a link to set a password and sign in."
+
+### Nhật ký vòng 4
+- 11/12/2026: đã sửa `assets/task218.js` và plan này.
+  - **Đã kiểm tra:**
+    - `node --check` không báo lỗi.
+    - Render bằng node: đủ 8 khung. Sign in có "Bought a ticket?" và câu phụ mới. Popup có "Don't have your login details?" và câu phụ mới. Image 3 có câu mới. Không còn "Donated?" hay "at checkout" ở 3 khung này. Thẻ div 146 mở / 146 đóng.
+    - curl local (cổng 3018, không cache): trang trả về 200, file js phục vụ ra có đủ 3 câu mới.
+  - Em không xem bằng mắt. Anh xem trên localhost.
+- 11/12/2026: anh ra lệnh commit và push. 2 file (`assets/task218.js`, plan này) đưa lên main trong một commit, cùng với dòng log này. Vercel tự deploy.
