@@ -138,10 +138,10 @@
 .co-l{font-size:12.5px;font-weight:600;color:#222;}
 .co-l em{font-style:normal;color:#D92D20;}
 .co-in{display:flex;align-items:center;height:41px;margin-top:6px;padding:0 13px;border:1px solid #767676;border-radius:4px;font-size:13.5px;color:#111;}
-.co-note{margin-top:10px;padding:9px 12px;border-left:3px solid #F5C26B;background:#FDF4E5;font-size:13px;color:#333;}
+.co-note{margin-top:10px;padding:9px 12px;border-left:3px solid #F5C26B;background:#FDF4E5;font-size:13px;font-weight:600;color:#333;}
 .co-note a{color:#354FA2;}
 /* the marketing box, inside the account note, ticked by default (team review, 13/11/2026) */
-.co-mk{display:flex;align-items:center;gap:9px;margin-top:8px;font-size:13px;color:#333;}
+.co-mk{display:flex;align-items:center;gap:9px;margin-top:8px;font-size:13px;font-weight:400;color:#333;}
 .co-mk i{flex:none;display:flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.5px solid #354FA2;border-radius:3px;background:#354FA2;color:#fff;}
 .co-mk i svg{width:11px;height:11px;}
 .co-sum{padding:6px 13px 14px;border-radius:6px;background:#F9FAFB;font-size:13px;}

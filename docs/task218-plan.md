@@ -355,3 +355,4 @@ Anh gửi 4 ảnh từ thread GitLab #218 (Josias viết "6 days ago"):
     - curl local (cổng 3018, không cache): trang trả về 200, file js phục vụ ra có đủ 3 câu mới.
   - Em không xem bằng mắt. Anh xem trên localhost.
 - 11/12/2026: anh ra lệnh commit và push. 2 file (`assets/task218.js`, plan này) đưa lên main trong một commit, cùng với dòng log này. Vercel tự deploy.
+- 11/12/2026, anh góp ý Image 7 (Get Tickets, bước 3): dòng đầu của khung báo tạo tài khoản ("We'll create an Agathos account…") trông giống hệt dòng ô marketing bên dưới, cần đậm hơn. Em đã sửa `assets/task218.css`: dòng đầu lên `font-weight:500`, dòng ô marketing giữ 400. Anh xem rồi bảo lên 600: đã đổi thành `font-weight:600`, bằng nhãn "Your name" / "Email" phía trên (Be Vietnam Pro 600 đã có font trong `assets/fonts`). Anh ra lệnh commit và push: 2 file (`assets/task218.css`, plan này) đưa lên main trong một commit, cùng với dòng log này. Vercel tự deploy.
