@@ -13,7 +13,7 @@
 
 <div class="t37-review" id="t37-review"></div>
 
-<!-- NAV (signed in, as in the screenshots) -->
+<!-- NAV: signed in, or a guest (as production, not logged in); the review bar switches them -->
 <header class="hp-nav" id="nav">
   <div class="hp-inner">
     <a href="home.html"><img class="logo" src="assets/img/home/agathos-logo.png" alt="agathos"></a>
@@ -35,6 +35,12 @@
     <div class="hp-nav-auth t37-auth">
       <button class="bell" type="button" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 4.5 1.8 6.5 1.8 6.5H4.2S6 14 6 9.5z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg></button>
       <a class="me" href="#"><img src="assets/img/task237/avatar-me.png" alt=""><span>leenguyen</span></a>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><i></i><i></i><i></i></button>
+    </div>
+    <div class="hp-nav-auth t37-guest">
+      <button class="lang" type="button" aria-label="Language: English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 4.2 6.2 4.2 9.5S14.8 18.5 12 21.5c-2.8-3-4.2-6.2-4.2-9.5S9.2 5.5 12 2.5z"/></svg>EN</button>
+      <a class="login" href="#">Log In</a>
+      <a class="signup" href="#">Sign Up</a>
       <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><i></i><i></i><i></i></button>
     </div>
   </div>

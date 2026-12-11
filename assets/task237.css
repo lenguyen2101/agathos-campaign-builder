@@ -25,6 +25,12 @@ html.t37-lock{overflow:hidden;}
 .t37-auth .me{display:inline-flex;align-items:center;gap:14px;color:#1F1F1F;font-size:16px;font-weight:500;}
 .t37-auth .me img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px #E5E7EB;}
 .t37-auth .me:hover{color:var(--hp-navy);}
+/* a guest sees EN, Log In, Sign Up, as production; the review bar switches */
+html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{display:none;}
+
+/* "Tax-deductible" on the project's give box, as production (review bar: Tax-deductible On) */
+.pp-give .t37-tax{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:3px 12px 3px 4px;border:1.5px solid #F2B21B;border-radius:999px;background:#FFFBEF;font-size:13.5px;font-weight:600;white-space:nowrap;color:#1F1F1F;}
+.pp-give .t37-tax svg{width:20px;height:20px;color:inherit;}
 
 /* phones on the review */
 .t37-phones{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;padding:40px var(--hp-gutter) 64px;background:#F5F6F8;}
@@ -36,7 +42,12 @@ html.t37-lock{overflow:hidden;}
 .dn-wrap{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(18,39,94,.5);animation:t37-fade .18s ease-out;}
 .dn{display:flex;flex-direction:column;width:min(1040px,100%);max-height:calc(100vh - 48px);border-radius:20px;background:#fff;box-shadow:0 30px 80px rgba(18,39,94,.35);overflow:hidden;animation:t37-pop .22s ease-out;color:#1F1F1F;}
 .dn-hd{flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 18px 16px 28px;border-bottom:1px solid var(--hp-line);}
-.dn-hd h2{font-size:22px;font-weight:700;color:#1F1F1F;}
+.dn-hd h2{flex:1;font-size:19px;font-weight:600;color:#1F1F1F;}
+.dn-hd h2:focus{outline:none;}
+.dn-back{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:0 6px 0 -12px;border:0;border-radius:50%;background:none;color:#2556B2;cursor:pointer;}
+.dn-back:hover{background:#EEF3FB;}
+.dn-back[hidden]{display:none;}
+.dn-back svg{width:24px;height:24px;}
 .dn-x{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:0;border-radius:50%;background:#F1F4F9;color:#1F1F1F;cursor:pointer;}
 .dn-x:hover{background:#E4EAF3;}
 .dn-x svg{width:20px;height:20px;}
@@ -65,6 +76,25 @@ html.t37-lock{overflow:hidden;}
 .dn-go{display:block;width:100%;height:56px;margin-top:14px;border:0;border-radius:10px;background:#2456B3;font:inherit;font-size:17px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 6px 16px rgba(36,86,179,.28);transition:background .15s;}
 .dn-go:hover{background:#1D4A9C;}
 .dn-go:disabled{background:#E0E0E0;box-shadow:none;cursor:not-allowed;}
+.dn-sum .r[hidden]{display:none;}
+.dn-sum .t{flex-wrap:wrap;}
+.dn-sum .t dt{white-space:nowrap;}
+.dn-sum .t dd{white-space:nowrap;}
+.dn-sum .t dd.long{font-size:23px;}
+/* TAX-DEDUCTIBLE: a soft pill on its own line under the amount; one line, never wrapped */
+.dn-sum .t dd.tx{display:flex;justify-content:flex-end;flex-basis:100%;margin-top:6px;font-size:inherit;letter-spacing:0;}
+.dn-sum .t dd.tx[hidden]{display:none;}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 5px;border-radius:999px;background:#E6F4EC;font-size:11.5px;font-weight:700;letter-spacing:.05em;line-height:1;white-space:nowrap;color:#18794E;}
+.tag svg{flex:none;width:15px;height:15px;}
+.dn-acts{display:contents;}
+/* a guest: the note, then Login/Sign Up to Donate, then Donate As Guest (production's order), under the total (D7) */
+.dn-note{margin-top:14px;font-size:13px;line-height:1.5;text-align:center;color:#4B5563;}
+.dn-note.in-main{display:none;}
+.dn-alt{display:block;width:100%;height:46px;margin-top:6px;border:0;border-radius:10px;background:none;font:inherit;font-size:16px;font-weight:700;color:#2556B2;cursor:pointer;}
+.dn-alt:hover{background:#EAF0FA;}
+.dn-alt:disabled{background:none;color:#B9C6DE;cursor:not-allowed;}
+.dn-out{display:block;width:100%;height:52px;margin-top:10px;border:1.5px solid #2456B3;border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:#2456B3;cursor:pointer;}
+.dn-out:hover{background:#F4F8FF;}
 
 /* left: amount, love gift, payment method */
 .dn-main{grid-column:1;grid-row:1 / 3;min-height:0;overflow:auto;padding:24px 32px 28px;}
@@ -138,6 +168,34 @@ html.t37-lock{overflow:hidden;}
 .dn-paysum .chg svg{width:16px;height:16px;}
 .dn-sheet{display:none;}
 
+/* ---------- the steps after the first screen (plan Part 2) ---------- */
+.dn-recap{display:none;}
+.dn-claim{max-width:540px;margin:0 auto;padding-top:8px;text-align:center;}
+.dn-claim-art{display:block;width:112px;height:112px;margin:0 auto 22px;}
+.dn-claim-box{padding:22px 24px;border-radius:16px;background:#FFF6E2;}
+.dn-claim-box h3{font-size:19px;font-weight:700;line-height:1.35;color:#1F1F1F;}
+.dn-claim-box p{margin-top:8px;font-size:14.5px;line-height:1.5;color:#374151;}
+.dn-claim-acts{margin-top:28px;}
+.dn-claim-acts .dn-go{margin-top:0;}
+.dn-info,.dn-cal{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5;text-align:left;}
+.dn-info{background:#EAF2FF;color:#1F4FA8;}
+.dn-info b{font-weight:700;}
+.dn-cal{background:#FFF4E2;color:#1F1F1F;}
+.dn-info svg,.dn-cal svg{flex:none;width:20px;height:20px;margin-top:1px;}
+.dn-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.dn-notes .dn-info,.dn-notes .dn-cal{margin-top:0;}
+.dn-lead{font-size:14.5px;line-height:1.55;color:#374151;}
+.dn-field{margin-top:22px;}
+.dn-in{display:block;width:100%;height:52px;padding:0 16px;border:1.5px solid #D5DCE8;border-radius:12px;background:#fff;font:inherit;font-size:16px;font-weight:500;color:#1F1F1F;outline:0;transition:border-color .15s,box-shadow .15s;}
+.dn-in:focus{border-color:#2556B2;box-shadow:0 0 0 4px rgba(37,86,178,.12);}
+.dn-in::placeholder{font-weight:400;color:#B8C0CC;}
+.dn-help{margin-top:6px;font-size:13px;line-height:1.45;color:#6B7280;}
+.dn-check{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:14px 16px;border:1.5px solid #E3E8F0;border-radius:12px;font-size:14.5px;line-height:1.45;color:#1F1F1F;cursor:pointer;transition:border-color .15s,background .15s;}
+.dn-field + .dn-check{margin-top:22px;}
+.dn-check:hover{border-color:#B9C9E8;}
+.dn-check.on{border-color:#2556B2;background:#F4F8FF;}
+.dn-check input{flex:none;width:20px;height:20px;margin:0;accent-color:#2556B2;cursor:pointer;}
+
 @keyframes t37-fade{from{opacity:0}to{opacity:1}}
 @keyframes t37-pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes t37-drop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -149,6 +207,10 @@ html.t37-lock{overflow:hidden;}
 
 @media (max-width:1100px) and (min-width:900px){
   .dn-body{grid-template-columns:minmax(0,1fr) 320px;}
+  /* the narrower column: the total line still fits one line up to S$12,345.50 */
+  .dn-sum .t dt{font-size:14px;}
+  .dn-sum .t dd{font-size:22px;}
+  .dn-sum .t dd.long{font-size:18px;}
 }
 @media (max-width:899px){
   .t37-auth .bell{margin-right:8px;}
@@ -159,16 +221,17 @@ html.t37-lock{overflow:hidden;}
   .dn-wrap{align-items:stretch;padding:20px 0 0;}
   .dn{width:100%;height:100%;max-height:none;border-radius:20px 20px 0 0;animation:t37-up .25s ease-out;}
   .dn-hd{padding:10px 10px 10px 18px;}
-  .dn-hd h2{font-size:20px;}
+  .dn-hd h2{font-size:17px;}
   .dn-x{width:36px;height:36px;}
   .dn-body{display:flex;flex-direction:column;overflow:auto;}
-  .dn-side{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;overflow:visible;padding:14px 18px;border-bottom:1px solid var(--hp-line);}
+  .dn-side{flex:none;min-height:auto;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;overflow:visible;padding:14px 18px;border-bottom:1px solid var(--hp-line);}
   .dn-art{border-radius:8px;}
   .dn-proj{margin-top:0;}
   .dn-proj b{font-size:15px;}
   .dn-proj .by{margin-top:2px;font-size:12.5px;}
   .dn-gg{display:none;}
-  .dn-main{overflow:visible;padding:18px 18px 22px;}
+  /* the body scrolls; the form keeps its full height (desktop's min-height:0 would let it shrink under the bar, out of reach) */
+  .dn-main{flex:none;min-height:auto;overflow:visible;padding:18px 18px 22px;}
   .dn-sec + .dn-sec{margin-top:22px;}
   .dn-amt{height:58px;}
   .dn-amt input{font-size:24px;}
@@ -197,13 +260,57 @@ html.t37-lock{overflow:hidden;}
   .dn-sheet-hd h3{font-size:18px;font-weight:700;}
   .dn-pm{grid-template-columns:20px 24px minmax(0,1fr);}
   .dn-pm .logos{grid-column:3;justify-content:flex-start;margin-top:6px;}
-  .dn-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:14px;margin-top:auto;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--hp-line);background:#fff;box-shadow:0 -8px 20px rgba(18,39,94,.06);}
+  .dn-foot{position:sticky;bottom:0;display:flex;align-items:center;gap:14px;margin-top:auto;padding:12px 18px calc(24px + env(safe-area-inset-bottom));border-top:1px solid var(--hp-line);background:#fff;box-shadow:0 -8px 20px rgba(18,39,94,.06);}
   .dn-sum{flex:1;min-width:0;padding:0;border:0;background:none;}
   .dn-sum .r{display:none;}
   .dn-sum .t{flex-direction:column;align-items:flex-start;gap:0;margin:0;padding:0;border:0;}
   .dn-sum .t dt{font-size:12.5px;font-weight:600;color:#6B7280;}
   .dn-sum .t dd{font-size:22px;}
   .dn-go{flex:none;width:auto;min-width:150px;height:50px;margin:0;padding:0 24px;}
+  .dn-back{width:36px;height:36px;margin:0 4px 0 -8px;}
+
+  /* a guest: the note ends the form; the bar stacks three rows (anh chose, 11/12/2026):
+     Total Donation … S$105, then Login/Sign Up to Donate, then Donate As Guest as an outlined button */
+  .dn-note.in-main{display:block;margin-top:18px;}
+  .dn-foot .dn-note{display:none;}
+  .dn.guest.st-form .dn-foot{flex-direction:column;align-items:stretch;gap:8px;}
+  .dn.guest.st-form .dn-sum{flex:none;}
+  .dn.guest.st-form .dn-sum .t{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;}
+  .dn.guest.st-form .dn-sum .t dt{font-size:14px;color:#4B5563;}
+  .dn.guest.st-form .dn-go{width:100%;min-width:0;height:48px;padding:0;font-size:16px;}
+  .dn-alt{height:46px;margin:0;border:1.5px solid #2456B3;border-radius:10px;background:#fff;color:#2456B3;}
+  .dn-alt:hover{background:#F4F8FF;}
+  .dn-alt:disabled{border-color:#D5DCE8;background:#fff;color:#AAB4C3;}
+  /* Claim Tax Deduction: the two buttons sit under its words, as on desktop; no total on this screen, as production */
+  .dn.st-claim .dn-foot{display:none;}
+  .dn-claim-acts{margin-top:24px;}
+  .dn-claim-acts .dn-go{display:block;width:100%;}
+  .dn-out{height:50px;}
+  /* the phone bar shows the total alone; the tag is in the totals box at the top of the step */
+  .dn-foot .dn-sum .t dd.tx{display:none;}
+
+  /* steps: the totals at the top, as production */
+  .dn-recap{display:block;margin:0 0 18px;padding:12px 14px;border-radius:12px;background:#F3F4F6;}
+  .dn-recap div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 0;font-size:13.5px;}
+  .dn-recap dt{font-weight:600;}
+  .dn-recap dt{white-space:nowrap;}
+  .dn-recap dd{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .dn-recap .hl dd{color:#2556B2;}
+  .dn-recap .t{flex-wrap:wrap;margin-top:4px;padding-top:8px;border-top:1px solid #E1E4EA;}
+  .dn-recap .t dd.tx{flex-basis:100%;justify-content:flex-end;margin-top:2px;}
+  .dn-sum .t dd.long{font-size:18px;}
+  .dn-recap .tag{padding:3px 8px 3px 4px;font-size:10.5px;}
+  .dn-recap .tag svg{width:13px;height:13px;}
+  .dn-claim{padding-top:4px;}
+  .dn-claim-art{width:96px;height:96px;margin-bottom:18px;}
+  .dn-claim-box{padding:18px;}
+  .dn-claim-box h3{font-size:17px;}
+  .dn-claim-box p{font-size:14px;}
+  .dn-notes{grid-template-columns:1fr;}
+  .dn-info,.dn-cal{font-size:13.5px;}
+  .dn-field{margin-top:18px;}
+  .dn-in{height:50px;}
+  .dn-check{padding:12px 14px;font-size:14px;}
 }
 @media (prefers-reduced-motion:reduce){
   .dn-wrap,.dn,.dn-sheet-bd,.dn-sheet-in,.dn-oin{animation:none;}

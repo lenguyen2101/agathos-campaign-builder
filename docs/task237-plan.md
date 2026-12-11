@@ -2,6 +2,8 @@
 
 **Trạng thái (11/12/2026):** anh duyệt plan theo mặc định D1–D6, xem và sửa qua nhiều vòng trên localhost, rồi ra lệnh commit và push lên main. Còn mở: Q1 (bộ 10/15/20 dùng ở đâu), chữ của 3 mức chờ team duyệt (D2).
 
+**Phần 2 (11/12/2026):** khách chưa đăng nhập và khai báo khấu trừ thuế. Anh duyệt (*"start đi em"*), em dựng xong trên localhost, anh sửa qua nhiều vòng, duyệt (*"ALL GOOD"*) rồi ra lệnh commit và push lên main. Còn mở: Q2, Q3, Q4.
+
 ## Nguồn
 
 - **Issue #237** "Improving representation of love gift tiering" (Josias):
@@ -134,6 +136,115 @@ Giữ nguyên chữ của production: "Donate", "Donation Amount", "Love Gift to
 | 4. Thanh review (bộ mức, Desktop/Phone) | 0.05 | 0.65 |
 | 5. Kiểm tra bằng node, plan, bản nháp trả lời Josias | 0.1 | 0.75 |
 
+## Phần 2: khách chưa đăng nhập và khai báo khấu trừ thuế
+
+### Nguồn
+- **Anh giao (11/12/2026):** *"mình còn case này, sẵn làm cho full flow ở task 237, đó là guest (ko login) cũng như là cái tax claim (nếu có chọn và nếu ko chọn)"*.
+- **5 ảnh production** (agathos.be/projects/HCSA-Community-Services-130753, chưa đăng nhập, desktop). Header chưa đăng nhập: "EN", "Log In", nút "Sign Up". Ô Give có pill "Tax-deductible".
+  1. **Modal "Donate" của khách:** giống bản đã đăng nhập ("Donation Amount:", "Love Gift to Agathos:", "Total Donation:", "Payment Method"). Thay nút Continue bằng:
+     - câu "By signing up, you help Project Owners manage donations responsibly and meet local fundraising requirements.";
+     - nút xanh "Login/Sign Up to Donate" (S$0 vẫn bấm được);
+     - chữ "Donate As Guest" màu nhạt (lúc S$0 và chưa chọn thanh toán).
+  2. **"Claim Tax Deduction"** (nút ‹, ✕):
+     - hình minh hoạ (thẻ và dấu ✓ trên vòng vàng);
+     - box kem: "Your donation is eligible for tax deduction" / "Enter your full name and tax reference number exactly as they appear on your NRIC/FIN";
+     - dải xanh: "Tax deductions apply to **Singapore taxpayers** only (NRIC/FIN holders).";
+     - nút "Apply for Tax Deduction" và nút viền "No Thanks, Continue".
+  3. **"Donate As Guest"** (nút ‹, ✕):
+     - box xám: "Total Donation: S$105", "Payment Method: Credit card";
+     - "We require your email address to notify you when your donation has been confirmed. We value your privacy and will not share your information with any third parties.";
+     - "Email", ô "Enter your email";
+     - ô tick "I want to stay updated about the project and its developments.";
+     - nút "Continue To Payment" (xám, chưa bấm được).
+  4–5. **"Tax Deduction Details"** (nút ‹, ✕):
+     - box xám: "Donation Amount: S$100", "Love Gift to Agathos: S$5", "Total Donation: [TAX-DEDUCTIBLE] S$105", "Payment Method: Credit Card";
+     - box xanh: "Fill in your details below for your donation to be recorded for tax deduction.";
+     - box kem có lịch: "Each payment's tax year depends on its charge date. Payments near the Dec/Jan cutoff may fall under different Years of Assessment.";
+     - "Full name (as per NRIC/FIN):", ô "Enter full name (as per NRIC/FIN)", dòng phụ "Must match your NRIC/FIN exactly.";
+     - "NRIC/FIN:", ô "Enter NRIC/FIN", dòng phụ "Used only for your donation's tax deduction records and will never be shown publicly.";
+     - "Email:", ô "Enter email address";
+     - ô tick "I confirm this information is accurate and consent to its use for my tax deduction" và ô tick "I want to stay updated about the project and its developments.";
+     - nút "Continue to Payment" (xám).
+
+### Luồng (em suy ra từ thứ tự 5 ảnh)
+- **Khách, project có khấu trừ thuế:** Donate → "Donate As Guest" → Claim Tax Deduction →
+  - "Apply for Tax Deduction" → Tax Deduction Details (có Email) → "Continue to Payment" → AXS;
+  - "No Thanks, Continue" → Donate As Guest (Email) → "Continue to Payment" → AXS.
+- **Khách, project không có khấu trừ thuế:** Donate → "Donate As Guest" → Donate As Guest (Email) → AXS.
+- **Đã đăng nhập:** chưa có ảnh (Q2). Mặc định em dựng: project có khấu trừ thuế thì Continue → Claim Tax Deduction → Apply → Tax Deduction Details **không có ô Email** (đã có email của tài khoản), No Thanks → AXS; project không có khấu trừ thuế thì như bây giờ.
+- "Login/Sign Up to Donate" và mọi bước "→ AXS" chỉ hiện thông báo, giống Continue hiện nay.
+
+### Thiết kế đề xuất
+- **Desktop, bước đầu của khách:** cột phải (dưới Total) có câu "By signing up…", nút "Login/Sign Up to Donate", rồi nút phụ "Donate As Guest". Nút này bấm được khi có số tiền và đã chọn thanh toán, giống điều kiện của Continue.
+- **Các bước sau nằm trong cùng panel**, không mở modal mới:
+  - Header: nút ‹ và tên bước ("Claim Tax Deduction", "Tax Deduction Details", "Donate As Guest").
+  - Cột trái: nội dung của bước.
+  - Cột phải giữ ảnh project, Giving Guarantee và phần tổng, thêm dòng "Payment Method". Trên đường Apply có tag "TAX-DEDUCTIBLE" cạnh Total như production (Q3).
+  - Nút của bước nằm ở góc dưới phải, như Continue bây giờ. Bước Claim có 2 nút: "Apply for Tax Deduction" và "No Thanks, Continue".
+    - **Sau khi xem, anh đổi (11/12/2026):** 2 nút của bước Claim nằm ngay dưới phần thông tin của bước (như production), không nằm ở cột phải. Các bước Email và Details vẫn để nút ở cột phải.
+  - Box xám tóm tắt của production không lặp lại trên desktop, vì cột phải đã có đủ.
+  - Ô nhập dùng kiểu ô của panel mới (như ô Donation Amount), không dùng gạch đứt của production. Chữ giữ đúng production.
+- **Điện thoại:** cùng các bước, phủ toàn màn hình.
+  - Bước đầu của khách: câu "By signing up…" nằm cuối form; thanh đáy có Total, nút "Login/Sign Up to Donate" và chữ "Donate As Guest" bên dưới.
+    - **Sau khi xem, anh không duyệt và chọn (11/12/2026):** thanh đáy xếp 3 hàng: "Total Donation … S$105", nút "Login/Sign Up to Donate" rộng hết, nút viền "Donate As Guest" rộng hết.
+  - Các bước sau: box tóm tắt gọn ở đầu bước (vì thanh đáy chỉ có Total), nút của bước dính ở đáy.
+- **Nút ‹** quay lại bước trước, giữ nguyên những gì đã nhập. ✕ đóng panel; mở lại thì về bước đầu, trống như bây giờ.
+- **Thanh review** thêm 2 nút chuyển: **Guest / Signed in** và **Tax-deductible: On / Off**. Khung điện thoại dùng theo.
+  - Guest: header đổi sang "EN", "Log In", "Sign Up" như production.
+  - Tax-deductible On: ô Give của trang project có pill "Tax-deductible" như production (đây là chỗ thứ 4 khác /task219).
+
+### Anh chọn giúp (em ghi mặc định)
+- **D7. Chỗ của các nút khách trên desktop:** cột phải dưới Total (mặc định), cho đúng quy tắc nút cuối nằm góc dưới phải. Hoặc: cuối form bên trái, như production.
+- **D8. Các bước sau:** cùng panel, đổi nội dung cột trái, cột phải giữ phần tổng (mặc định). Hoặc: mỗi bước một modal nhỏ như production (ít việc hơn khoảng 0.1 ngày, nhưng không khớp panel mới).
+- **D9. Bước Claim Tax Deduction:** giữ thành một bước riêng như production (mặc định), vì màn đầu đã nhiều thứ. Hoặc: một ô chọn "Claim tax deduction" ngay trong form, chọn thì xổ ô nhập ra. Bớt 1 lần bấm nhưng form dài thêm khoảng 300px trên điện thoại.
+- **D10. Trạng thái khi mở trang review:** Guest + Tax-deductible On (mặc định), để thấy ngay luồng mới. Link #/donate và khung điện thoại giữ như cũ.
+- **D11. Điều kiện bật "Continue to Payment":**
+  - Donate As Guest: email có dạng a@b.c.
+  - Tax Deduction Details: có họ tên, có NRIC/FIN, email hợp lệ (khách), đã tick ô "I confirm…".
+  - Ô "I want to stay updated…" không bắt buộc.
+  - Không kiểm dạng NRIC/FIN (Q4).
+- **Thống nhất chữ** (em làm luôn, không hỏi): production ghi lẫn "Credit card"/"Credit Card" và "Continue To Payment"/"Continue to Payment". Em dùng "Credit card" (như danh sách thanh toán) và "Continue to Payment" (cùng kiểu với "Apply for Tax Deduction").
+
+### Câu hỏi
+- **Q2.** Người đã đăng nhập có thấy bước Claim Tax Deduction không? Tax Deduction Details của họ có ô Email không? Chưa có câu trả lời thì em dựng theo mặc định ở trên.
+- **Q3.** Tag "TAX-DEDUCTIBLE" của production nằm cạnh Total, mà Total gồm cả Love Gift cho Agathos. Love Gift có được khấu trừ thuế không? Mặc định em giữ như production.
+- **Q4.** Production có kiểm dạng NRIC/FIN (ví dụ S1234567A) không? Mặc định em chỉ kiểm có nhập.
+
+### File sẽ sửa
+| File | Nội dung |
+|---|---|
+| `task237.html` | Thêm header chưa đăng nhập ("EN", "Log In", "Sign Up") |
+| `assets/task237.js` | Nút chuyển Guest/Signed in và Tax-deductible, pill trên ô Give, các nút khách, 3 bước mới, nút ‹, điều kiện bật nút |
+| `assets/task237.css` | Style 3 bước, nút khách, header chưa đăng nhập, bản điện thoại |
+| `assets/img/task237/tax-claim.png` | Hình minh hoạ bước Claim, cắt từ ảnh anh chụp |
+
+File của /task219 vẫn không sửa.
+
+### Kiểm tra khi xong
+- Script node (thêm vào script hiện có, 143 bước cũ vẫn phải qua):
+  - Guest + On: "Donate As Guest" chỉ bấm được khi có số tiền và cách thanh toán; vào Claim; Apply vào Details có Email; No Thanks vào bước Email.
+  - Guest + Off: "Donate As Guest" vào thẳng bước Email.
+  - Signed in + On: Continue vào Claim; Apply vào Details không có Email; No Thanks hiện thông báo AXS.
+  - Signed in + Off: như bây giờ.
+  - "Continue to Payment" chỉ bật khi đủ điều kiện D11.
+  - Số tiền ở mọi bước khớp bước đầu; tag "TAX-DEDUCTIBLE" chỉ có trên đường Apply.
+  - ‹ giữ dữ liệu đã nhập; ✕ rồi mở lại về bước đầu, trống.
+  - Header và pill đổi theo nút chuyển; khung điện thoại nhận đúng trạng thái.
+  - Chữ của 3 bước khớp từng chữ production (trừ 2 chỗ thống nhất ở trên).
+- `node --check`, curl local 200.
+
+### Ước lượng thời gian
+| Bước | Ngày | Cộng dồn |
+|---|---|---|
+| 1. Nút chuyển Guest/Signed in và Tax-deductible, header chưa đăng nhập, pill, truyền sang khung điện thoại | 0.1 | 0.1 |
+| 2. Nút khách ở bước đầu (desktop và điện thoại) | 0.1 | 0.2 |
+| 3. Khung bước trong panel: tiêu đề, nút ‹, dòng Payment Method, tag, nút theo bước | 0.1 | 0.3 |
+| 4. Bước Claim Tax Deduction | 0.1 | 0.4 |
+| 5. Bước Tax Deduction Details: 3 ô, 2 box, 2 ô tick, điều kiện bật nút | 0.15 | 0.55 |
+| 6. Bước Donate As Guest (Email) | 0.05 | 0.6 |
+| 7. Bản điện thoại của các bước | 0.1 | 0.7 |
+| 8. Kiểm tra bằng node, nhật ký, cập nhật bản nháp trả lời Josias | 0.1 | 0.8 |
+
 ## Nhật ký
 - 11/12/2026: anh gửi ảnh issue, em liệt kê ảnh cần chụp.
 - 11/12/2026: anh gửi 7 ảnh luồng donate của project. Viết plan này. Chưa sửa code, chưa commit.
@@ -172,7 +283,27 @@ Giữ nguyên chữ của production: "Donate", "Donation Amount", "Love Gift to
 - 11/12/2026, anh: *"tốt, cho quote cách tấm hình tầm 16px đi em, đang sát quá"* (ảnh desktop). Desktop: khe ảnh–chữ 20px lên 34px, dấu “ cách ảnh 16px, cách chữ 3px; cột chữ 460px, câu vẫn 2 dòng ("with" mở đầu dòng 2). Điện thoại chưa đổi, chờ anh chọn (cột chữ chỉ dư 3.5px). Chỉ sửa CSS. Chưa xem bằng mắt.
 - 11/12/2026, anh chọn *"M2"* cho điện thoại: chữ 14px xuống 13px, ảnh giữ 64×48, khe ảnh–chữ 15px lên 30px, dấu “ (24px, rộng 11.3px) cách ảnh 16px. Đo bằng file font: cột chữ 238px; "Join us in supporting more partners," ở 600/13px rộng 231.6px nên vừa 1 dòng; thêm "with" là 263.2px nên "with" xuống dòng 2. Chỉ sửa CSS. Chưa xem bằng mắt.
 - 11/12/2026, anh: *"commit và push"*. Commit và push lên main các sửa sau commit 31eefcd: câu team dạng trích dẫn, dấu “ cách ảnh 16px, chữ 13px trên điện thoại (M2), ô nhập Other Amount trong thẻ trên desktop. File: `assets/task237.js`, `assets/task237.css`, plan này.
+- 11/12/2026, anh gửi 5 ảnh production (khách chưa đăng nhập, Claim Tax Deduction, Donate As Guest, Tax Deduction Details): *"mình còn case này, sẵn làm cho full flow ở task 237, đó là guest (ko login) cũng như là cái tax claim (nếu có chọn và nếu ko chọn)"*. Viết Phần 2 của plan. Chưa sửa code, chưa commit.
+- 11/12/2026, anh: *"start đi em"* (duyệt Phần 2 theo mặc định D7–D11). Dựng:
+  - `task237.html`: header khách ("EN", "Log In", "Sign Up"), bật tắt theo nút Guest/Signed in.
+  - `assets/task237.js`: nút chuyển Account (Guest/Signed in) và Tax-deductible (On/Off) trên thanh review, truyền sang khung điện thoại (`?user=in`, `?tax=off`); pill "Tax-deductible" trên ô Give khi On; nút khách ở bước đầu; 3 bước mới trong cùng panel (tiêu đề, nút ‹, nội dung cột trái, nút theo bước); dòng "Payment Method" và tag "TAX-DEDUCTIBLE" ở phần tổng; box tóm tắt ở đầu bước trên điện thoại; điều kiện bật nút theo D11. Đổi bước chỉ thay tiêu đề, cột trái và nút, nên panel không chạy lại hiệu ứng mở.
+  - `assets/task237.css`: style các phần trên, bản điện thoại.
+  - `assets/img/task237/tax-claim.png`: hình minh hoạ bước Claim, cắt từ ảnh anh chụp.
+  - Nhãn ô nhập bỏ dấu ":" cuối ("Full name (as per NRIC/FIN)", "NRIC/FIN", "Email") cho cùng kiểu với "Donation Amount" của panel; phần còn lại giữ đúng chữ production. "Credit card" và "Continue to Payment" thống nhất như plan.
+- 11/12/2026, anh (ảnh bước Claim): *"UX chỗ này anh thấy chưa ổn bởi vì information 1 bên mà nút bấm 1 bên"*. 2 nút "Apply for Tax Deduction" và "No Thanks, Continue" chuyển vào ngay dưới dải xanh của bước Claim (desktop và điện thoại); cột phải của bước này chỉ còn phần tổng; trên điện thoại bước này không còn thanh đáy.
+- 11/12/2026, anh (ảnh tag TAX-DEDUCTIBLE bị xuống 2 dòng, "Total Donation" cũng xuống 2 dòng): *"UI pill ở đây xấu và thô quá, anh rất ghét chữ bị xuống hàng nhé"*. Tag thành pill xanh nhạt có dấu ✓, chữ xanh đậm, nằm một dòng riêng dưới số tổng (cả box tóm tắt trên điện thoại); "Total Donation", số tổng và tag không xuống dòng. Đo bằng file font:
+  - desktop cột 360px (rộng trong 276px): "Total Donation" + S$999.99 ở 28px cần 267.6px; từ S$1,000 số tổng dùng 23px, S$12,345.50 cần 274.1px;
+  - desktop màn 900–1100px (cột 320px, rộng trong 236px): nhãn 14px, số 22px, từ S$1,000 là 18px; S$999.99 cần khoảng 230px, S$12,345.50 khoảng 234px;
+  - điện thoại, box tóm tắt (rộng trong 326px): trước khi sửa, dòng Total có tag cần 336.3px với S$1,234.50, nên mới đưa tag xuống dòng riêng.
+- 11/12/2026, anh (ảnh thanh đáy điện thoại của khách): *"chỗ này trên mobile cũng không ổn luôn, anh sẽ ko duyệt đâu"*. Em hỏi 2 hướng (sheet khi bấm Continue / thanh đáy xếp 3 hàng), anh chọn **xếp 3 hàng**: "Total Donation … S$105" một hàng, nút "Login/Sign Up to Donate" rộng hết, nút viền "Donate As Guest" rộng hết. Thanh đáy cao khoảng 160px (ước từ CSS, chưa đo trên máy). Desktop giữ nguyên.
+- 11/12/2026, anh (ảnh khung điện thoại): *"sao anh ko scroll được nhỉ"*. Nguyên nhân: trên điện thoại vùng cuộn là `.dn-body` (xếp cột dọc), nhưng `.dn-main` và `.dn-side` vẫn giữ `min-height:0` của bản desktop, nên khi nội dung cao hơn màn hình chúng bị co lại thay vì đẩy vùng cuộn dài ra; phần cuối form (câu "By signing up…") nằm khuất sau thanh đáy, không cuộn tới được. Lỗi có từ trước Phần 2 nhưng chưa lộ vì form gần vừa màn hình; thanh đáy 3 hàng và câu ở cuối form làm nó lộ ra. Sửa: trên điện thoại `.dn-main` và `.dn-side` giữ đủ chiều cao (`flex:none;min-height:auto`). Chỉ sửa CSS; chưa xem bằng mắt.
+- 11/12/2026, anh (ảnh thanh đáy khách): *"Bản này tốt hơn rồi, em cho spacing bottom cách tầm 24px nha, đừng sát mép device quá"*. Thanh đáy trên điện thoại: khoảng dưới từ 12px lên 24px (cộng vùng an toàn của máy). Áp cho thanh đáy ở mọi bước (khách, đã đăng nhập, Email, Details) vì là cùng một thanh. Chỉ sửa CSS; chưa xem bằng mắt.
+- 11/12/2026, anh (ảnh thanh đáy bước Details trên điện thoại, tag dưới Total chen cạnh nút): *"Lỗi UI nè, remove pill ở dưới này đi vì ở trên đã có rồi"*. Nguyên nhân: luật ẩn tag ở thanh đáy điện thoại (`.dn-foot .tx`) yếu hơn luật hiện tag của desktop (`.dn-sum .t dd.tx{display:flex}`), nên tag vẫn hiện. Sửa: luật ẩn thành `.dn-foot .dn-sum .t dd.tx`; tag chỉ còn trong box tóm tắt ở đầu bước. Chỉ sửa CSS; chưa xem bằng mắt.
+- 11/12/2026, anh (ảnh tiêu đề "Tax Deduction Details" trên điện thoại): *"Title thô và bold quá, nhỏ lại và giảm weight"*. Tiêu đề panel ("Donate" và tên các bước, cùng một thành phần): điện thoại 20px xuống 17px, desktop 22px xuống 19px; độ đậm 700 xuống 600 ở cả hai. Chỉ sửa CSS; chưa xem bằng mắt.
+- Kiểm tra: script node **233/233 qua** (143 bước cũ chạy ở chế độ Signed in + Tax-deductible Off, tức luồng cũ, vẫn qua; thêm 90 bước cho Phần 2: 4 tổ hợp Guest/Signed in × On/Off, điều kiện bật nút, nút ‹ giữ dữ liệu, ✕ rồi mở lại về bước đầu, chữ production của 3 bước, pill trên trang project, nút chuyển giữ nhau trong link). `node --check` qua, CSS cân ngoặc, curl local trả về 200 cho trang, js, css và ảnh mới. Chưa xem bằng mắt.
+- 11/12/2026, anh: *"ALL GOOD. Commit và push đi em"*. Commit 5 file: `task237.html`, `assets/task237.js`, `assets/task237.css`, `assets/img/task237/tax-claim.png`, plan này.
 
 ## Bản nháp trả lời Josias (tiếng Anh, chờ anh duyệt)
-> Draft for the love gift tiers is on /task237. Each tier now shows the amount it adds, with the % beside it, and one line on what it supports; the team photo and message from the (i) pop-up sit above the tiers, and the payment method is picked in the same panel.
-> The three tier lines are drafts for the team to confirm. I couldn't find where 10/15/20 is used, so the page has a switch for both sets.
+> The love gift tiers and the full donate flow are on /task237. Each tier shows the amount it adds, with the % beside it and one line on what it supports, in a 2×2 inside the love gift box under the team's line; the payment method is picked in the same panel (a list on desktop, a sheet on phones), and the totals sit on the right with the button.
+> The guest flow and tax deduction run in the same panel: Donate As Guest, Claim Tax Deduction, Tax Deduction Details and the email step. The review bar switches between guest and signed in, and a tax-deductible project on or off.
+> Open: the three tier lines are drafts for the team; where 10/15/20 is used; whether signed-in donors see Claim Tax Deduction and an email field; whether the TAX-DEDUCTIBLE tag should sit on a total that includes the love gift.
