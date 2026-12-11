@@ -78,9 +78,12 @@ html.t37-lock{overflow:hidden;}
 
 /* the love gift box: the (i) pop-up, now part of the panel (plan D4), with the tiers inside it, 2 × 2 */
 .dn-lg{padding:12px;border:1px solid var(--hp-cream-line);border-radius:14px;background:var(--hp-cream);}
-.dn-team{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;}
+.dn-team{display:grid;grid-template-columns:96px minmax(0,1fr);gap:34px;align-items:center;}
 .dn-team img{display:block;width:96px;height:64px;border-radius:8px;object-fit:cover;object-position:50% 35%;}
-.dn-team p{font-size:14.5px;line-height:1.45;color:#4B5563;}
+/* the team's line, read as a quote: the words in navy, an opening quote mark hanging in the gap
+   (15px wide at 32px in this font, in a 34px gap: 16px from the photo, 3px from the words) */
+.dn-team p{position:relative;font-size:18px;font-weight:600;line-height:1.35;letter-spacing:-.01em;color:var(--hp-navy);}
+.dn-team p::before{content:"\201C";content:"\201C" / "";position:absolute;left:-18px;top:0;font-size:32px;font-weight:800;line-height:1;color:#F2B21B;}
 .dn-team p .nw{white-space:nowrap;}
 
 /* the tiers: the amount first, the % beside it, and what it helps with (plan D1, D2) */
@@ -97,13 +100,17 @@ html.t37-lock{overflow:hidden;}
 .dn-tier.on .pct{background:#DFE8F8;color:#2556B2;}
 .dn-tier .why{grid-column:1 / -1;font-size:13px;line-height:1.45;color:#4B5563;}
 .dn-why{display:none;}
-.dn-oin{display:flex;align-items:center;gap:8px;height:52px;margin-top:10px;padding:0 14px;border:1.5px solid #D5DCE8;border-radius:12px;background:#fff;animation:t37-drop .18s ease-out;transition:border-color .15s,box-shadow .15s;}
+.dn-oin{display:none;align-items:center;gap:8px;height:52px;margin-top:10px;padding:0 14px;border:1.5px solid #D5DCE8;border-radius:12px;background:#fff;animation:t37-drop .18s ease-out;transition:border-color .15s,box-shadow .15s;}
 .dn-oin[hidden]{display:none;}
 .dn-oin:focus-within{border-color:#2556B2;box-shadow:0 0 0 4px rgba(37,86,178,.12);}
 .dn-oin .cur{font-size:17px;font-weight:600;color:#9AA3B2;}
 .dn-oin input{flex:1;min-width:0;padding:0;border:0;outline:0;background:none;font:inherit;font-size:18px;font-weight:700;color:#1F1F1F;}
 .dn-oin input::placeholder{font-weight:500;color:#B8C0CC;}
 .dn-tier .lbl{font-size:15.5px;font-weight:600;}
+.dn-tier .oin{grid-column:1 / -1;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:1.5px solid #D5DCE8;border-radius:8px;background:#fff;cursor:text;}
+.dn-tier.other.on .oin{border-color:#2556B2;}
+.dn-tier .oin .cur{font-weight:600;color:#9AA3B2;}
+.dn-tier .oin input{width:100%;min-width:0;padding:0;border:0;outline:0;background:none;font:inherit;font-size:16px;font-weight:600;color:#1F1F1F;}
 
 /* payment method, in the panel instead of its own screen (plan D3).
    Desktop: a short list, one line each, so another method only adds a line (option A).
@@ -166,14 +173,17 @@ html.t37-lock{overflow:hidden;}
   .dn-amt{height:58px;}
   .dn-amt input{font-size:24px;}
   .dn-lg{padding:10px;}
-  .dn-team{grid-template-columns:72px minmax(0,1fr);gap:12px;}
-  .dn-team img{width:72px;height:54px;}
-  .dn-team p{font-size:14px;}
+  .dn-team{grid-template-columns:64px minmax(0,1fr);gap:30px;}
+  .dn-team img{width:64px;height:48px;}
+  .dn-team p{font-size:13px;letter-spacing:0;}
+  .dn-team p::before{left:-14px;font-size:24px;}
   .dn-tiers{gap:8px;margin-top:10px;}
   .dn-tier{grid-template-columns:18px minmax(0,1fr);gap:6px 8px;padding:10px 12px;}
   .dn-tier .dot{width:18px;height:18px;}
   .dn-tier .big{font-size:16px;}
   .dn-tier .why{display:none;}
+  .dn-tier .oin{display:none;}
+  .dn-oin{display:flex;}
   .dn-why{display:block;margin-top:10px;padding:10px 12px;border-radius:10px;background:#F7E8C2;font-size:13px;line-height:1.45;color:#1F1F1F;}
   .dn-why[hidden]{display:none;}
   .dn-tier .lbl{font-size:14.5px;}

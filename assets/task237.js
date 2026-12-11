@@ -215,8 +215,10 @@ function panel(){
         '<section class="dn-sec"><div class="dn-lbl" id="dn-lg-l">Love Gift to Agathos</div>'+
           '<div class="dn-lg"><div class="dn-team"><img src="assets/img/home/team.jpg" alt="The Agathos team"><p>Join us in supporting more partners, <span class="nw">with no platform fees.</span></p></div>'+
           '<div class="dn-tiers" role="radiogroup" aria-labelledby="dn-lg-l">'+[0,1,2].map(tierCard).join('')+
-            '<button type="button" class="dn-tier other'+(other?' on':'')+'" role="radio" aria-checked="'+other+'" data-act="tierOther">'+
-              '<span class="dot" aria-hidden="true"></span><span class="tt"><span class="lbl">Other Amount</span></span></button>'+
+            '<div class="dn-tier other'+(other?' on':'')+'" role="radio" aria-checked="'+other+'" tabindex="0" data-act="tierOther">'+
+              '<span class="dot" aria-hidden="true"></span><span class="tt"><span class="lbl">Other Amount</span></span>'+
+              /* desktop: the field sits in the card; phone: the card is like the others and the field drops in below */
+              '<span class="oin"><span class="cur">S$</span><input id="dn-other-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="0" value="'+h(S.other)+'"></span></div>'+
           '</div>'+
           /* the amount field drops in under the four options only once Other Amount is chosen */
           '<div class="dn-oin" id="dn-oin"'+(other?'':' hidden')+'><span class="cur">S$</span><input id="dn-other" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="Enter amount" value="'+h(S.other)+'"></div>'+
@@ -324,6 +326,8 @@ function renderWin(){
 function openWin(from){ opener=from||null; winOpen=true; renderWin(); var x=document.querySelector('.gg-win-x'); if(x) x.focus(); }
 function closeWin(){ winOpen=false; renderWin(); if(opener && opener.focus) opener.focus(); opener=null; }
 
+function narrow(){ return !!(window.matchMedia && window.matchMedia('(max-width:760px)').matches); }
+
 var toastT;
 function toast(msg){ var t=document.getElementById('t37-toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('show'); }, 2400); }
 
@@ -332,7 +336,7 @@ var ACT={
   close:function(){ go(S.child ? 'm' : ''); },
   scrim:function(t, ev){ if(ev.target===t) ACT.close(); },
   tier:function(t){ S.tier=+t.getAttribute('data-i'); update(); },
-  tierOther:function(){ S.tier='other'; update(); document.getElementById('dn-other').focus(); },
+  tierOther:function(){ S.tier='other'; update(); document.getElementById(narrow() ? 'dn-other' : 'dn-other-d').focus(); },
   pay:function(t){ var was=S.sheet; S.pay=t.getAttribute('data-v'); S.sheet=false; update(); if(was) document.getElementById('dn-paysum').focus(); },
   /* the sheet is still sliding in from below: a plain focus() would scroll the panel behind it (overflow:hidden still scrolls) */
   sheetOpen:function(){ S.sheet=true; update(); var x=document.querySelector('.dn-sheet .dn-x'); if(x) x.focus({preventScroll:true}); },
@@ -357,10 +361,16 @@ document.addEventListener('click', function(ev){
 });
 document.addEventListener('input', function(ev){
   if(ev.target.id==='dn-amt'){ var v=clean(ev.target.value); if(v!==ev.target.value) ev.target.value=v; S.amt=v; update(); }
-  if(ev.target.id==='dn-other'){ var o=clean(ev.target.value); if(o!==ev.target.value) ev.target.value=o; S.other=o; S.tier='other'; update(); }
+  if(ev.target.id==='dn-other' || ev.target.id==='dn-other-d'){
+    var o=clean(ev.target.value); if(o!==ev.target.value) ev.target.value=o; S.other=o; S.tier='other';
+    var twin=document.getElementById(ev.target.id==='dn-other' ? 'dn-other-d' : 'dn-other'); if(twin) twin.value=o;
+    update();
+  }
 });
-document.addEventListener('focusin', function(ev){ if(ev.target.id==='dn-other' && S.tier!=='other'){ S.tier='other'; update(); } });
+document.addEventListener('focusin', function(ev){ if((ev.target.id==='dn-other' || ev.target.id==='dn-other-d') && S.tier!=='other'){ S.tier='other'; update(); } });
 document.addEventListener('keydown', function(ev){
+  /* the Other Amount card holds a field on desktop, so it is a div: give it the keys a button has */
+  if((ev.key==='Enter' || ev.key===' ') && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-act')==='tierOther'){ ev.preventDefault(); ACT.tierOther(); return; }
   if(ev.key!=='Escape') return;
   if(winOpen) closeWin(); else if(S.open && S.sheet) ACT.sheetClose(); else if(S.open) ACT.close();
 });
