@@ -1,8 +1,8 @@
 # /task237: cách trình bày các mức Love Gift trong luồng Donate (GitLab #237)
 
-**Trạng thái (11/12/2026):** anh duyệt plan theo mặc định D1–D6, xem và sửa qua nhiều vòng trên localhost, rồi ra lệnh commit và push lên main. Còn mở: Q1 (bộ 10/15/20 dùng ở đâu), chữ của 3 mức chờ team duyệt (D2).
+**Trạng thái (11/12/2026):** anh duyệt plan theo mặc định D1–D6, xem và sửa qua nhiều vòng trên localhost, rồi ra lệnh commit và push lên main. Q1 huỷ: team đã giải quyết trên production (11/12/2026). Còn mở: chữ của 3 mức chờ team duyệt (D2).
 
-**Phần 2 (11/12/2026):** khách chưa đăng nhập và khai báo khấu trừ thuế. Anh duyệt (*"start đi em"*), em dựng xong trên localhost, anh sửa qua nhiều vòng, duyệt (*"ALL GOOD"*) rồi ra lệnh commit và push lên main. Còn mở: Q2, Q3, Q4.
+**Phần 2 (11/12/2026):** khách chưa đăng nhập và khai báo khấu trừ thuế. Anh duyệt (*"start đi em"*), em dựng xong trên localhost, anh sửa qua nhiều vòng, duyệt (*"ALL GOOD"*) rồi ra lệnh commit và push lên main. Q2, Q3, Q4 huỷ: team đã giải quyết trên production (11/12/2026).
 
 ## Nguồn
 
@@ -105,7 +105,7 @@ Giữ nguyên chữ của production: "Donate", "Donation Amount", "Love Gift to
 - **D6. Chỉ làm luồng donate project.** Luồng mua vé event chờ ảnh của anh.
 
 ### Câu hỏi
-- **Q1.** 10/15/20 dùng ở đâu? Project HCSA dùng 5/10/15. Trang review có nút chuyển cả 2 bộ, nên câu này không chặn việc dựng.
+- **Q1.** 10/15/20 dùng ở đâu? Project HCSA dùng 5/10/15. Trang review có nút chuyển cả 2 bộ, nên câu này không chặn việc dựng. **Huỷ (11/12/2026): team đã giải quyết trên production.**
 
 ## File sẽ tạo
 
@@ -206,9 +206,9 @@ Giữ nguyên chữ của production: "Donate", "Donation Amount", "Love Gift to
 - **Thống nhất chữ** (em làm luôn, không hỏi): production ghi lẫn "Credit card"/"Credit Card" và "Continue To Payment"/"Continue to Payment". Em dùng "Credit card" (như danh sách thanh toán) và "Continue to Payment" (cùng kiểu với "Apply for Tax Deduction").
 
 ### Câu hỏi
-- **Q2.** Người đã đăng nhập có thấy bước Claim Tax Deduction không? Tax Deduction Details của họ có ô Email không? Chưa có câu trả lời thì em dựng theo mặc định ở trên.
-- **Q3.** Tag "TAX-DEDUCTIBLE" của production nằm cạnh Total, mà Total gồm cả Love Gift cho Agathos. Love Gift có được khấu trừ thuế không? Mặc định em giữ như production.
-- **Q4.** Production có kiểm dạng NRIC/FIN (ví dụ S1234567A) không? Mặc định em chỉ kiểm có nhập.
+- **Q2.** Người đã đăng nhập có thấy bước Claim Tax Deduction không? Tax Deduction Details của họ có ô Email không? Chưa có câu trả lời thì em dựng theo mặc định ở trên. **Huỷ (11/12/2026): team đã giải quyết trên production.**
+- **Q3.** Tag "TAX-DEDUCTIBLE" của production nằm cạnh Total, mà Total gồm cả Love Gift cho Agathos. Love Gift có được khấu trừ thuế không? Mặc định em giữ như production. **Huỷ (11/12/2026): team đã giải quyết trên production.**
+- **Q4.** Production có kiểm dạng NRIC/FIN (ví dụ S1234567A) không? Mặc định em chỉ kiểm có nhập. **Huỷ (11/12/2026): team đã giải quyết trên production.**
 
 ### File sẽ sửa
 | File | Nội dung |
@@ -323,7 +323,7 @@ Phương án B: cộng thêm khoảng 0.25 ngày (bước xem lại cho các t�
 
 ### Câu hỏi
 
-- **Q5 (Product):** có muốn có mức tiền gợi ý cho project (C) không? Nếu có thì ai đặt số tiền và viết câu: Project Owner hay Agathos?
+- **Q5 (Product):** có muốn có mức tiền gợi ý cho project (C) không? Nếu có thì ai đặt số tiền và viết câu: Project Owner hay Agathos? **Huỷ (11/12/2026): team đã giải quyết trên production.**
 
 ## Nhật ký
 - 11/12/2026: anh gửi ảnh issue, em liệt kê ảnh cần chụp.
@@ -438,8 +438,10 @@ Phương án B: cộng thêm khoảng 0.25 ngày (bước xem lại cho các t�
   - Áp dụng cho cả desktop và 2 khung điện thoại. Chỉ sửa `task237.css`; `home.css` không đổi.
   - Ảnh production không lưu thành file nên em không đo được bóng bằng pixel; độ đậm em ước theo ảnh. Chưa xem bằng mắt.
 - 11/12/2026, anh: *"commit và push"*. Commit 3 file: `assets/task237.js`, `assets/task237.css`, plan này.
+- 11/12/2026, anh: *"Q1 Q2 Q3 Q4 Q5 cancel hết, team giải quyết trên production rồi. Prototype task237 em làm tốt rồi, lát anh họp với team"*. Đánh dấu Q1–Q5 huỷ; bỏ chúng khỏi bản nháp trả lời Josias. Còn mở: chữ của 3 mức (D2).
+- 11/12/2026, anh: *"commit và push đi"*. Commit riêng phần đánh dấu huỷ Q1–Q5, chỉ file plan này.
 
 ## Bản nháp trả lời Josias (tiếng Anh, chờ anh duyệt)
 > The love gift tiers and the full donate flow are on /task237. The donation to the project comes first; the love gift is one line under it, and Change opens the tiers in a drawer inside the panel (a sheet on phones), each tier with its amount, its % and one line on what it supports.
 > The guest flow and tax deduction run in the same panel: Donate As Guest, Claim Tax Deduction, Tax Deduction Details and the email step. The review bar switches between guest and signed in, and a tax-deductible project on or off.
-> Open: the three tier lines are drafts for the team; where 10/15/20 is used; whether signed-in donors see Claim Tax Deduction and an email field; whether the TAX-DEDUCTIBLE tag should sit on a total that includes the love gift.
+> Open: the three tier lines are drafts for the team.
