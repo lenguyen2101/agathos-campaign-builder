@@ -376,7 +376,7 @@ function cardUser(r){ return '<span class="cu"><a href="#" data-act="other">'+h(
 function cardRows(cols, r){
   return '<dl>'+cols.map(function(c){ return '<div><dt>'+(c[1]==='vd' ? 'Order details' : c[0])+'</dt><dd>'+(c[1]==='acct' ? cardUser(r) : cell(c,r))+'</dd></div>'; }).join('')+'</dl>';
 }
-function right(c){ return c[2]==='n' || c[2]==='sg' || c[2]==='q'; }
+function right(c){ return c[2]==='n' || c[2]==='sg'; }
 function oldSection(p, list){
   var ev=isEv(p), word=rowsWord(p), cols=oldColumns(p), pages=Math.max(1, Math.ceil(list.length/OLD_PER_PAGE));
   if(S.opage>pages) S.opage=pages;
@@ -468,7 +468,8 @@ function cell(c, r){
   if(r.offline && NO_PAYOUT[c[1]]) return '<span class="na">—</span>';
   if(c[1]==='vd') return '<a class="lnk" href="#" data-act="orderDetails">Details</a>';
   if(c[2]==='sg') return 'S$'+num(r.recv);
-  if(c[2]==='q') return String(r.qty);
+  /* each ticket type of the order on its own line, full name (#123, v7) */
+  if(c[2]==='q') return '<span class="tk-t">Total '+plural(r.qty,'ticket')+'</span>'+r.items.map(function(x){ return '<span class="tk"><b>'+x.qty+'x</b>'+h(r.p.tickets[x.tt].name)+'</span>'; }).join('');
   if(c[1]==='dt') return fmtDate(r.at)+', '+r.at.slice(11,16);
   if(c[1]==='cur') return 'SGD';
   if(c[1]==='st') return txStatus(r);
@@ -641,7 +642,7 @@ function reviewOn(i){
 }
 function renderReview(){
   if(V && V.review){ document.getElementById('fr-review').innerHTML=V.review(S.view, S.view==='manage' && isEv(cur()), S.tab); return; }
-  document.getElementById('fr-review').innerHTML='<span class="t">Financial report</span><span class="ver">Version 6</span>'+
+  document.getElementById('fr-review').innerHTML='<span class="t">Financial report</span><span class="ver">Version 7</span>'+
     '<nav class="fr-rtabs" aria-label="Screens">'+REVIEW.map(function(x,i){ return '<a href="'+x[1]+'"'+(reviewOn(i)?' class="on"':'')+'>'+x[0]+'</a>'; }).join('')+'</nav>'+
     '<div class="fr-rtabs fr-rcase" role="group" aria-label="Data"><span class="lbl">Data</span>'+CASES.map(function(c){
       var on=S.data===c[0];
@@ -672,8 +673,12 @@ function downloadCSV(){
   } else {
     sum=sum.concat([['Total '+amountLabel(p), t.recv.toFixed(2)], ['Total '+agathosLabel(p), t.ben.toFixed(2)], ['Total Processing fees (to Payment Service Provider)', t.fee.toFixed(2)], ['Total Net to you', t.net.toFixed(2)],
       ['Assigned to payout', c2(t.paid+t.await).toFixed(2)], ['Unassigned transactions', t.proc.toFixed(2)]]);
-    head=['Account','Date & time','Reference','Payment method','Currency',amountLabel(p),agathosLabel(p),'Processing fees','Net payout','Payout status'];
-    line=function(r){ return [r.user, r.at.replace('T',' '), r.ref, r.method, 'SGD', r.recv.toFixed(2), r.ben.toFixed(2), r.fee.toFixed(2), r.net.toFixed(2), r.st==='proc' ? 'Unassigned' : payoutLabel(r.per)]; };
+    /* an event: the tickets, then one column per ticket type with its count, so each type adds up (#123, v7) */
+    var tk=isEv(p) ? p.tickets : [];
+    var tkHead=tk.length ? ['Tickets'].concat(tk.map(function(x){ return x.name; })) : [];
+    var tkLine=function(r){ return tk.length ? [r.qty].concat(tk.map(function(x, i){ return r.items.reduce(function(s, it){ return s+(it.tt===i ? it.qty : 0); }, 0); })) : []; };
+    head=['Account','Date & time','Reference','Payment method','Currency'].concat(tkHead, [amountLabel(p),agathosLabel(p),'Processing fees','Net payout','Payout status']);
+    line=function(r){ return [r.user, r.at.replace('T',' '), r.ref, r.method, 'SGD'].concat(tkLine(r), [r.recv.toFixed(2), r.ben.toFixed(2), r.fee.toFixed(2), r.net.toFixed(2), r.st==='proc' ? 'Unassigned' : payoutLabel(r.per)]); };
   }
   var csv=sum.map(function(x){ return x.map(esc).join(','); }).concat(['', head.map(esc).join(',')], list.map(function(r){ return line(r).map(esc).join(','); })).join('\n');
   var a=document.createElement('a');

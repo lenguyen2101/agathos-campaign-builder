@@ -282,6 +282,13 @@ html.fr-full-on{overflow:hidden;}
 .fr-t code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--mp-ink);}
 .fr-t td.c1 b{display:block;font-weight:500;}
 .fr-t td.c1 .st{margin-top:6px;}
+/* an order's ticket types, one line each (#123, v7); the count in a light grey box, the grey of the list's count.
+   Fixed height and one minimum width, so the boxes of an order match and the names line up */
+.fr-t .tk-t{display:block;margin-bottom:4px;font-size:12px;color:var(--mp-sub);}
+.fr-t .tk{display:flex;align-items:baseline;gap:6px;}
+.fr-t .tk + .tk{margin-top:4px;}
+.fr-t .tk b,.fr-item dd .tk b{flex:none;box-sizing:border-box;min-width:30px;height:20px;padding:0 6px;border-radius:4px;background:#F0F1F3;
+  font-weight:500;line-height:20px;text-align:center;font-variant-numeric:tabular-nums;}
 .exp{display:flex;align-items:flex-start;gap:6px;padding:0;border:0;background:none;font:inherit;text-align:left;color:var(--mp-ink);cursor:pointer;}
 .exp > svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--mp-blue);transform:rotate(-90deg);transition:transform .15s;}
 .exp[aria-expanded="true"] > svg{transform:none;}
@@ -535,4 +542,7 @@ html.fr-full-on{overflow:hidden;}
   .fr-item dd .cu a{font-weight:500;color:var(--mp-blue);}
   .fr-item dd .cu > span{display:inline-flex;color:#000;}
   .fr-item dd .cu > .tag-promo{color:var(--mp-blue);}
+  .fr-item dd .tk{display:flex;justify-content:flex-end;align-items:baseline;gap:6px;color:var(--mp-ink);word-break:normal;}
+  .fr-item dd .tk + .tk{margin-top:4px;}
+  .fr-item dd .tk-t{margin-bottom:4px;font-size:12px;}
 }

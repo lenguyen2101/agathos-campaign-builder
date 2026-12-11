@@ -122,17 +122,26 @@ function buildRows(p, per){
     var method=pick(r, METHODS[p.psp]), intl=method!=='PayNow' && r()<.15;
     var qty=p.kind==='event' ? pick(r,[1,1,2,2,4]) : 0;
     var tt=p.kind==='event' ? Math.floor(r()*p.tickets.length) : -1;
-    var R=p.kind==='event' ? p.tickets[tt].price*qty : pick(r,GIFTS);
+    var items=p.kind==='event' ? ticketItems(p, per, i, qty, tt) : [];
+    var R=p.kind==='event' ? items.reduce(function(s, x){ return s+p.tickets[x.tt].price*x.qty; }, 0) : pick(r,GIFTS);
     var tip=p.tip && r()<p.tip ? c2(R*pick(r,[.05,.1,.12])) : 0;
     var ben=c2(R*p.ben), fee=p.ipc ? axsFee(R+tip) : procFee(p.psp, method, R);
     var ref=p.psp==='stripe' ? 'ch_3Q'+code(r,14,'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789') : p.psp==='2c2p' ? code(r,16,'0123456789') : 'AXS'+code(r,12,'0123456789');
-    var row={p:p, per:per, day:day, at:day+'T'+t, ref:ref, method:method, intl:intl, qty:qty, tt:tt, recv:R, tip:tip, ben:ben, fee:fee, net:c2(R-fee-ben)};
+    var row={p:p, per:per, day:day, at:day+'T'+t, ref:ref, method:method, intl:intl, qty:qty, items:items, recv:R, tip:tip, ben:ben, fee:fee, net:c2(R-fee-ben)};
     if(p.ipc){ row.paidAxs=c2(R+tip-fee); row.lg=c2(ben+tip); }
     else row.st=status(row);
     oldFields(row);
     out.push(row);
   }
   return out;
+}
+/* an order's tickets by type (#123, v7): some orders of 2 tickets or more hold two types, as on production.
+   Their own random numbers, so every other draw stays as it was and the projects keep every number */
+function ticketItems(p, per, i, qty, tt){
+  var q=rng(hash(p.id+per+'tickets'+i));
+  if(qty<2 || p.tickets.length<2 || q()>=.4) return [{tt:tt, qty:qty}];
+  var a=qty===2 ? 1 : pick(q,[1,2,3]), o=(tt+1)%p.tickets.length;
+  return [{tt:tt, qty:a}, {tt:o, qty:qty-a}].sort(function(x, y){ return x.tt-y.tt; });
 }
 /* what the production list shows besides the amounts (v5): the giver's account, the Tax Deduction tag of a
    donation whose giver asked for it (projects), the promotion code of an order (events). Drawn from the PSP
@@ -157,7 +166,7 @@ function offlineRows(p, per){
   if(q()>=.35) return [];
   var last=per===TODAY.slice(0,7) ? d(TODAY).d : monthDays(per), day=per+'-'+String(1+Math.floor(q()*last)).padStart(2,'0');
   var t=String(10+Math.floor(q()*8)).padStart(2,'0')+':'+String(Math.floor(q()*60)).padStart(2,'0'), u=pick(q, USERS);
-  return [{p:p, per:per, day:day, at:day+'T'+t, ref:'', method:'', intl:false, qty:0, tt:-1, recv:pick(q,[300,500,500,1000,2000]),
+  return [{p:p, per:per, day:day, at:day+'T'+t, ref:'', method:'', intl:false, qty:0, items:[], recv:pick(q,[300,500,500,1000,2000]),
     tip:0, ben:0, fee:0, net:0, offline:true, user:u[0], av:u[1], tax:false, promo:''}];
 }
 function byNewest(a,b){ return a.at<b.at ? 1 : -1; }
@@ -195,12 +204,12 @@ function totals(list){
   k.forEach(function(x){ t[x]=c[x]/100; });
   return t;
 }
-/* an event's sales by ticket type (team comment E1) */
+/* an event's sales by ticket type (team comment E1), counted from each order's tickets (v7) */
 function ticketSales(p, list){
   return p.tickets.map(function(tk, i){
-    var mine=list.filter(function(r){ return r.tt===i; }), q=0, a=0;
-    mine.forEach(function(r){ q+=r.qty; a+=cents(r.recv); });
-    return {name:tk.name, price:tk.price, qty:q, amount:a/100};
+    var q=0;
+    list.forEach(function(r){ r.items.forEach(function(x){ if(x.tt===i) q+=x.qty; }); });
+    return {name:tk.name, price:tk.price, qty:q, amount:c2(q*tk.price)};
   });
 }
 
