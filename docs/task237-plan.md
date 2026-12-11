@@ -245,6 +245,86 @@ File của /task219 vẫn không sửa.
 | 7. Bản điện thoại của các bước | 0.1 | 0.7 |
 | 8. Kiểm tra bằng node, nhật ký, cập nhật bản nháp trả lời Josias | 0.1 | 0.8 |
 
+## Phần 3: rà lại, đưa project lên trước và thu gọn Love Gift
+
+**Trạng thái (11/12/2026):** anh chọn **A** (*"em làm A đi"*). Em dựng xong trên localhost, anh sửa qua nhiều vòng rồi ra lệnh commit và push lên main.
+
+Nguồn: anh gửi 3 ảnh Give.asia: *"khoan khoan, quay lại 232 em ơi. Anh đang xem give asia, anh chưa thấy phần tip cho Give Asia nằm ở đâu cả. Họ focus vô project trước, trong khi mình làm 232, lại quá nặng về Love Gift to agathos -> điều này sẽ làm Project Owner ko vui. EM rà kĩ lại đi"*. Repo không có #232; em hiểu là #237.
+
+### Give.asia làm theo thứ tự nào (3 ảnh)
+
+1. **Bước 1, chỉ có project.**
+   - Trái: ảnh, logo, tên project, "Secure donation".
+   - Phải: "One-time / Monthly"; 4 mức tiền **cho project** (S$125 / S$100 / S$50 / S$25), mỗi mức một câu; ô "Other amount"; nút "Continue".
+   - **Không có tip.**
+2. **Bước 2, thông tin người donate:** "Full name", "Email address", "Donate anonymously", "Continue". **Không có tip.**
+3. **Bước 3, trang thanh toán.**
+   - "SGD 112.00" in lớn, rồi "You're purchasing" với mức đã chọn.
+   - **"Support Give.Asia with a tip ❤️" chỉ là một ô "SGD 12.00" chọn sẵn**, kèm một dòng chữ nhỏ "Charities rely on Give.Asia as a FREE platform…".
+   - Bên dưới là các nút thanh toán.
+   - Bấm vào ô tip thì một ngăn trượt mở ra từ bên phải: ảnh team "OUR PURPOSE", câu mời, 4 mức (SGD 9 / 12 / 21 / 26) mỗi mức một câu, và ô tự nhập.
+
+### Em đã học sai ở đâu
+
+- Thẻ mức có câu giải thích và ảnh team của Give.asia **chỉ nằm trong ngăn trượt**, phải bấm mới thấy. Em lại đưa chúng ra **màn đầu** (D1, D4).
+- Ở màn đầu của Give.asia, thẻ mức có câu là **cho số tiền donate vào project**, không phải cho tip.
+- Tip chỉ xuất hiện ở **bước cuối**, khi người donate đã chọn xong số tiền cho project.
+- Màn đầu của /task237 hiện nay:
+  - Project chỉ có **1 ô nhập** "Donation Amount".
+  - Love Gift có ảnh team, câu trích dẫn, **4 thẻ** (trên desktop mỗi thẻ có một câu) và ô "Other Amount".
+  - Project Owner nhìn vào sẽ thấy Agathos xin tiền cho mình nhiều hơn xin cho project.
+- Production đã gọn gần giống Give.asia: Love Gift là **1 dòng** (ô S$ và menu "5% ▾"), phần giải thích nằm sau nút (i). Production chỉ thiếu số tiền thật và một câu cho từng mức khi mở ra.
+
+### Phương án
+
+- **A (em đề xuất): Love Gift chỉ còn 1 dòng, chi tiết mở trong ngăn trượt.**
+  - **Màn đầu:**
+    - "Donation Amount" cho project đứng đầu và lớn nhất.
+    - Love Gift chỉ còn 1 dòng: "Love Gift to Agathos" với "S$5 (5%) ▾" chọn sẵn. Dưới đó là một dòng chữ nhỏ "Join us in supporting more partners, with no platform fees." (câu production đang để trong popup (i)).
+    - Sau đó là Payment Method.
+  - **Khi bấm dòng Love Gift:** desktop mở ngăn trượt từ bên phải như Give.asia; điện thoại mở sheet từ đáy, giống sheet chọn thanh toán. Ngăn này có ảnh team và 3 mức + Other (số tiền thật, % nhỏ, mỗi mức một câu). Chọn xong thì ngăn đóng và dòng Love Gift đổi số.
+  - **Giữ nguyên:**
+    - mức chọn sẵn như production (D5);
+    - câu cho từng mức (D2, vẫn chờ team duyệt);
+    - luồng khách và khấu trừ thuế (Phần 2).
+  - Không thêm bước nào.
+- **B: làm A, rồi dời dòng Love Gift xuống bước cuối trước khi thanh toán.** Đây là cách giống Give.asia nhất: người donate chọn tiền cho project trước, thấy Love Gift sau.
+  - Đổi lại: người đã đăng nhập, với project không có khấu trừ thuế, hiện đi thẳng từ màn đầu sang AXS. Họ sẽ phải qua thêm một bước "xem lại và thanh toán" (+1 lần bấm).
+  - Lần trước anh đã không chọn hướng chia bước (Y).
+- **C (tách riêng, cần team quyết): mức tiền gợi ý cho project**, như bước 1 của Give.asia (ví dụ S$25 / 50 / 100 / 125, mỗi mức một câu).
+  - Production chưa có các mức này, cũng chưa có chỗ để Project Owner nhập số tiền và câu.
+  - Đây là tính năng mới. Em không dựng khi team chưa quyết (Q5).
+
+### Anh chọn A, và cách mở ngăn chọn mức (11/12/2026)
+
+Anh gửi thêm ảnh Give.asia trên điện thoại: *"tôi thấy là khi edit thì họ mới hiện drawer (side popup). Lưu ý chúng ta đang modal popup sẵn, thì hãy mở ngăn trượt sao cho khéo léo"*. Ảnh đó có "Tip amount" là 1 ô "S$2 · EDIT" ngay dưới "Donation amount", và 1 dòng chữ nhỏ bên dưới.
+
+- **D12. Ngăn mở bên trong modal, không mở thêm một modal thứ hai.**
+  - **Desktop:** ngăn trượt từ mép phải, phủ đúng cột bên phải của panel (ảnh project, Giving Guarantee, tổng tiền). Ngăn rộng 360px, ở màn 900–1100px thì 320px. Form bên trái vẫn thấy, chỉ phủ một lớp mờ rất nhẹ; dòng Love Gift bên trái đổi số ngay khi chọn. Header của panel (tên bước, ×) giữ nguyên.
+  - **Điện thoại:** sheet mở từ đáy, giống sheet "Select Payment Method" anh đã duyệt (khoảng trống đáy 48px).
+- **D13. Chọn S$5 / S$10 / S$15 thì ngăn đóng ngay**, như khi chọn trong sheet thanh toán (anh chọn cách 1). Chọn Other Amount thì ngăn vẫn mở để gõ số. Ngăn cũng đóng bằng ×, phím Esc, hoặc bấm ra vùng mờ. Đóng xong, con trỏ về lại dòng Love Gift. (Bản đầu em để ngăn mở sau khi chọn; anh hỏi *"Tại sao chọn qua option khác thì nó vẫn giữ drawer nhỉ"*.)
+- **D14. Dòng Love Gift trong form:** nút "S$5 · 5% · Change ›". Chữ "Change ›" lấy từ dòng phương thức thanh toán của production. Chưa nhập số tiền thì dòng ghi "5%". Chọn Other thì ghi "Other", như menu production. Dưới dòng là câu "Join us in supporting more partners, with no platform fees."
+- **Trong ngăn:**
+  - Ảnh team, rồi các mức. Desktop không có tiêu đề và nút × (anh bỏ); điện thoại giữ tiêu đề "Love Gift to Agathos" và ×, như sheet chọn thanh toán.
+  - Desktop: mỗi mức một hàng, kèm câu của mức đó, như ngăn tip của Give.asia. Ô nhập Other Amount nằm trong thẻ, như anh dặn.
+  - Điện thoại: giữ 2×2 và câu của mức đang chọn trong khung vàng đậm. Ô Other Amount xổ ra khi chọn, như anh đã duyệt.
+  - Điện thoại khác desktop: chọn mức thì sheet vẫn mở để đổi; nút **Save** ở cuối lưu và đóng; ×, bấm ra ngoài hoặc Esc thì đóng và trả lại mức cũ.
+
+### Ước lượng thời gian (phương án A)
+
+| Bước | Ngày | Cộng dồn |
+|---|---|---|
+| 1. Dòng Love Gift 1 dòng ở màn đầu (desktop và điện thoại) | 0.1 | 0.1 |
+| 2. Ngăn trượt desktop và sheet điện thoại; chuyển 3 mức + Other vào đó | 0.15 | 0.25 |
+| 3. Sửa script kiểm (các bước kiểm Love Gift đổi chỗ) và chạy lại | 0.1 | 0.35 |
+| 4. Ghi plan, gửi link localhost | 0.05 | 0.4 |
+
+Phương án B: cộng thêm khoảng 0.25 ngày (bước xem lại cho các tổ hợp khách / đã đăng nhập và có / không khấu trừ thuế, cùng phần kiểm), tổng khoảng 0.65 ngày.
+
+### Câu hỏi
+
+- **Q5 (Product):** có muốn có mức tiền gợi ý cho project (C) không? Nếu có thì ai đặt số tiền và viết câu: Project Owner hay Agathos?
+
 ## Nhật ký
 - 11/12/2026: anh gửi ảnh issue, em liệt kê ảnh cần chụp.
 - 11/12/2026: anh gửi 7 ảnh luồng donate của project. Viết plan này. Chưa sửa code, chưa commit.
@@ -302,8 +382,64 @@ File của /task219 vẫn không sửa.
 - 11/12/2026, anh (ảnh tiêu đề "Tax Deduction Details" trên điện thoại): *"Title thô và bold quá, nhỏ lại và giảm weight"*. Tiêu đề panel ("Donate" và tên các bước, cùng một thành phần): điện thoại 20px xuống 17px, desktop 22px xuống 19px; độ đậm 700 xuống 600 ở cả hai. Chỉ sửa CSS; chưa xem bằng mắt.
 - Kiểm tra: script node **233/233 qua** (143 bước cũ chạy ở chế độ Signed in + Tax-deductible Off, tức luồng cũ, vẫn qua; thêm 90 bước cho Phần 2: 4 tổ hợp Guest/Signed in × On/Off, điều kiện bật nút, nút ‹ giữ dữ liệu, ✕ rồi mở lại về bước đầu, chữ production của 3 bước, pill trên trang project, nút chuyển giữ nhau trong link). `node --check` qua, CSS cân ngoặc, curl local trả về 200 cho trang, js, css và ảnh mới. Chưa xem bằng mắt.
 - 11/12/2026, anh: *"ALL GOOD. Commit và push đi em"*. Commit 5 file: `task237.html`, `assets/task237.js`, `assets/task237.css`, `assets/img/task237/tax-claim.png`, plan này.
+- 11/12/2026, anh gửi 3 ảnh Give.asia: *"Họ focus vô project trước … quá nặng về Love Gift to agathos … EM rà kĩ lại đi"*. Viết Phần 3: so lại thứ tự của Give.asia, chỉ ra chỗ em học sai (đưa nội dung trong ngăn trượt tip ra màn đầu), 3 phương án A/B/C. Chưa sửa code.
+- 11/12/2026, anh gửi ảnh Give.asia trên điện thoại ("Tip amount" 1 ô có EDIT): *"khi edit thì họ mới hiện drawer … hãy mở ngăn trượt sao cho khéo léo"*, rồi *"em làm A đi"*. Dựng A theo D12–D14:
+  - Box vàng ở màn đầu bỏ. Thay bằng 1 dòng Love Gift có "Change ›" và câu production bên dưới.
+  - Các mức chuyển vào ngăn: desktop trượt phủ cột phải của panel, điện thoại là sheet từ đáy.
+  - Viền thẻ mức đổi từ màu be (hợp với nền vàng) sang xám `#E3E8F0` như các dòng thanh toán, vì thẻ giờ nằm trên nền trắng.
+  - Đo bằng file font: dòng Love Gift trên điện thoại vừa 1 hàng ở máy 360px, kể cả trường hợp xấu "S$12,345.50 · Other" (cần 255.9px, có 293px). Ban đầu em định ghi "Other Amount" thì trường hợp đó cần 307.7px, không vừa, nên dùng "Other" như production.
+  - Kiểm tra: script node **254/254 qua** (trước là 233; các bước kiểm box vàng đổi thành kiểm dòng Love Gift và ngăn), curl local thấy js và css mới. Chưa xem bằng mắt.
+- 11/12/2026, anh (ảnh team trong ngăn bị cắt đầu và chân): *"Tăng height picture lên cho thấy đủ người"*. Ảnh team trong ngăn giờ hiện nguyên tấm, theo đúng tỉ lệ ảnh 1600 × 1027:
+  - desktop cao khoảng 203px (ngăn 360px), ở màn 900–1100px khoảng 177px; trước là 110px;
+  - điện thoại máy 375px cao khoảng 218px; trước là 96px.
+  - Ngăn desktop trên laptop thấp có thể phải cuộn một chút mới tới thẻ Other Amount.
+  - Chỉ sửa CSS. Chưa xem bằng mắt.
+- 11/12/2026, anh: *"Tại sao chọn qua option khác thì nó vẫn giữ drawer nhỉ"*. Em giải thích (D13 em tự chọn) và đưa 2 cách; anh chọn *"sửa cách 1"*:
+  - Chọn một mức thì ngăn đóng ngay, ở cả desktop lẫn điện thoại, và con trỏ về dòng Love Gift.
+  - Other Amount giữ ngăn mở để gõ số.
+  - Script node **257/257 qua** (thêm kiểm: chọn mức thì đóng, con trỏ về dòng Love Gift, Other giữ ngăn mở). curl local thấy js mới. Chưa xem bằng mắt.
+- 11/12/2026, anh: *"sao lúc đóng drawer ko có animation css gì vậy, nó cụt quá"*.
+  - Nguyên nhân: lúc mở có animation trượt vào, nhưng lúc đóng code bỏ ngăn ngay, không có bước trượt ra.
+  - Sửa: lúc đóng, ngăn ở lại 0.2 giây để chạy ngược animation mở, rồi mới mất. Desktop: trượt ra mép phải. Điện thoại: trượt xuống đáy. Vùng mờ nhạt dần. Mở lại giữa chừng thì dừng animation đóng.
+  - Sheet chọn thanh toán trên điện thoại cũng đóng cụt y như vậy. Đây là bản sinh đôi, nên em sửa luôn theo cùng cách.
+  - Máy bật giảm chuyển động thì đóng ngay, không có animation.
+- 11/12/2026, anh (ảnh khung Giving Guarantee trong panel): *"remove box này vì ko cần thiết, ở ngoài page có là đủ rồi"*. Bỏ khung Giving Guarantee khỏi panel Donate, cùng style của nó. Badge trên trang project giữ nguyên.
+  - Kiểm tra cho cả 2 việc: script node **260/260 qua**. Thêm kiểm lớp đóng của ngăn và sheet, và kiểm panel không còn khung. curl local thấy js và css mới. Chưa xem bằng mắt.
+- 11/12/2026, anh (ảnh đầu ngăn desktop): *"remove cái này trong side drawer"*.
+  - Bỏ tiêu đề "Love Gift to Agathos" và nút × trên đầu ngăn desktop. Ngăn đóng bằng cách chọn một mức, bấm ra vùng mờ, hoặc Esc.
+  - Mở ngăn thì con trỏ đặt vào mức đang chọn, vì trên desktop không còn nút ×.
+  - Sheet trên điện thoại giữ tiêu đề và ×, như sheet chọn thanh toán.
+  - Script node **260/260 qua**, curl local thấy css mới. Chưa xem bằng mắt.
+- 11/12/2026, anh (ảnh bước Claim và bước Donate): *"nếu được thì làm thêm css animation khi chuyển từ state này sang state khác"*.
+  - Khi đổi bước, nội dung cột trái trượt vào theo hướng đi: đi tới (Donate → Claim → Details / Email) từ bên phải, nút ‹ từ bên trái. Thời gian 0.26 giây.
+  - Nút của bước hiện dần lên. Dòng Payment Method và tag TAX-DEDUCTIBLE ở cột tóm tắt mờ dần vào khi xuất hiện.
+  - Cột trái không cho cuộn ngang, để lúc nội dung trượt vào không hiện thanh cuộn ngang. Máy bật giảm chuyển động thì không có animation.
+  - Script node **262/262 qua** (thêm kiểm hướng: đi tới và quay lại). curl local thấy js và css mới. Chưa xem bằng mắt.
+- 11/12/2026, anh (ảnh sheet trên điện thoại): *"Mobile thì nên khác Desktop chỗ này. Tức là có thể đổi option được và có button save ở cuối. Tăng spacing bottom khoảng 48px cho phần dưới thoáng hơn"*.
+  - Điện thoại: chọn mức không đóng sheet. Nút "Save" lưu và đóng. ×, bấm ra ngoài hoặc Esc thì trả lại mức và số Other Amount như lúc mở.
+  - Desktop giữ như cũ: chọn mức là đóng.
+  - Thanh Save đứng yên ở đáy sheet, có đường kẻ trên. Bên dưới là khoảng trống 48px, cộng vùng an toàn ở đáy máy nếu có. Ảnh và các mức cuộn phía trên nếu dài quá màn hình.
+  - Lý do khoảng trống dưới trông hẹp trong ảnh của anh: sheet dài hơn màn hình nên phần thân cuộn, và khoảng 48px nằm ở cuối phần cuộn.
+- 11/12/2026, anh (ảnh câu dưới dòng Love Gift trên điện thoại): *"dòng này trên mobile cho thẳng hết width đi, đừng có xuống hàng như bản cũ"*.
+  - Bỏ chỗ ngắt cố định trước "with".
+  - Đo bằng file font: ở 13px câu rộng 367.7px, trong khi điện thoại chỉ còn 354px (khung review 390px) hoặc 339px (máy 375px). Nên cỡ chữ trên điện thoại co theo bề rộng màn hình, tối đa 13px: khoảng 12.5px ở 390px, 11.9px ở 375px, 11.4px ở 360px. Câu nằm 1 dòng ở cả 3 cỡ.
+  - Desktop giữ 13.5px, vẫn 1 dòng.
+  - Kiểm tra cho cả 2 việc: script node **268/268 qua** (thêm kiểm Save và × trên điện thoại). curl local thấy js và css mới. Chưa xem bằng mắt.
+- 11/12/2026, anh (ảnh 2 khung điện thoại): *"tôi ko phải là app mà chỉ là web responsive nên chắc em add thêm chrome top thử xem sao"*.
+  - 2 khung điện thoại giờ có thanh trình duyệt ở trên: thanh trạng thái (9:41, sóng, wifi, pin) và thanh địa chỉ (ổ khoá, "agathos.be", ô số tab, nút ⋮).
+  - Trang web nằm bên dưới, cao 748px thay vì 844px. Khung ngoài vẫn 410 × 864px.
+  - Panel Donate mở bên trong trang, nằm dưới thanh địa chỉ, như web thật trên điện thoại.
+  - Thanh địa chỉ chỉ ghi tên miền, không bịa đường dẫn của project.
+  - Ảnh anh gửi lần này là bản trước khi sửa câu "Join us…": chữ trong ảnh cỡ 13px và ngắt trước "with", trong khi file đang chạy đã bỏ chỗ ngắt và co chữ.
+- 11/12/2026, anh (ảnh icon QR của PayNow): *"đổi icon QR Code khác cho đẹp hơn đi"*. Icon mới vẽ cùng kiểu với icon thẻ bên cạnh (màu `#1F1F1F`, góc bo): 3 góc định vị bo tròn có chấm giữa, và 5 chấm dữ liệu ở góc thứ tư. Em xuất icon ra ảnh bằng QuickLook để xem hình dáng.
+  - Kiểm tra cho cả 2 việc: script node **271/271 qua** (thêm kiểm thanh trình duyệt ở cả 2 khung). curl local thấy js và css mới. Chưa xem trang bằng mắt.
+- 11/12/2026, anh (ảnh thanh điều hướng production trên Chrome desktop): *"bổ sung thêm bóng nhẹ ở bottom cho pixel perfect với production"*.
+  - Thanh điều hướng của trang (logo, Log In, Sign Up, menu) có thêm bóng mờ nhẹ ở đáy, có sẵn ngay ở đầu trang như production: `0 2px 8px` màu đen 10%.
+  - Áp dụng cho cả desktop và 2 khung điện thoại. Chỉ sửa `task237.css`; `home.css` không đổi.
+  - Ảnh production không lưu thành file nên em không đo được bóng bằng pixel; độ đậm em ước theo ảnh. Chưa xem bằng mắt.
+- 11/12/2026, anh: *"commit và push"*. Commit 3 file: `assets/task237.js`, `assets/task237.css`, plan này.
 
 ## Bản nháp trả lời Josias (tiếng Anh, chờ anh duyệt)
-> The love gift tiers and the full donate flow are on /task237. Each tier shows the amount it adds, with the % beside it and one line on what it supports, in a 2×2 inside the love gift box under the team's line; the payment method is picked in the same panel (a list on desktop, a sheet on phones), and the totals sit on the right with the button.
+> The love gift tiers and the full donate flow are on /task237. The donation to the project comes first; the love gift is one line under it, and Change opens the tiers in a drawer inside the panel (a sheet on phones), each tier with its amount, its % and one line on what it supports.
 > The guest flow and tax deduction run in the same panel: Donate As Guest, Claim Tax Deduction, Tax Deduction Details and the email step. The review bar switches between guest and signed in, and a tax-deductible project on or off.
 > Open: the three tier lines are drafts for the team; where 10/15/20 is used; whether signed-in donors see Claim Tax Deduction and an email field; whether the TAX-DEDUCTIBLE tag should sit on a total that includes the love gift.

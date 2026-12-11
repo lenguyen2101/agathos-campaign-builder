@@ -35,7 +35,10 @@ var IC={
   guest:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#E4E4E7"/><circle cx="24" cy="24" r="22.5" fill="none" stroke="#F4F4F5" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="#A1A1AA"/><path d="M11 37c2.2-6 7-9 13-9s10.8 3 13 9a20 20 0 0 1-26 0z" fill="#A1A1AA"/></svg>',
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   card:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#1F1F1F"/><rect x="2.5" y="8.4" width="19" height="2.6" fill="#fff"/><rect x="5" y="14" width="5" height="2" rx="1" fill="#fff"/></svg>',
-  qr:'<svg viewBox="0 0 24 24" fill="#1F1F1F" aria-hidden="true"><path d="M3 3h7v7H3zm2 2v3h3V5zM14 3h7v7h-7zm2 2v3h3V5zM3 14h7v7H3zm2 2v3h3v-3zM14 14h3v3h-3zM18 14h3v3h-3zM14 18h3v3h-3zM18 18h3v3h-3z"/></svg>',
+  /* QR: three rounded finder corners with a dot each, and data dots in the fourth, drawn like the card icon */
+  qr:'<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#1F1F1F" stroke-width="1.8"><rect x="3.4" y="3.4" width="6.7" height="6.7" rx="1.8"/><rect x="13.9" y="3.4" width="6.7" height="6.7" rx="1.8"/><rect x="3.4" y="13.9" width="6.7" height="6.7" rx="1.8"/></g>'+
+    '<g fill="#1F1F1F"><rect x="5.6" y="5.6" width="2.3" height="2.3" rx=".6"/><rect x="16.1" y="5.6" width="2.3" height="2.3" rx=".6"/><rect x="5.6" y="16.1" width="2.3" height="2.3" rx=".6"/>'+
+    '<rect x="13" y="13" width="2.5" height="2.5" rx=".7"/><rect x="19" y="13" width="2.5" height="2.5" rx=".7"/><rect x="16" y="16" width="2.5" height="2.5" rx=".7"/><rect x="13" y="19" width="2.5" height="2.5" rx=".7"/><rect x="19" y="19" width="2.5" height="2.5" rx=".7"/></g></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
   info:'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#2556B2"/><rect x="9" y="8.6" width="2" height="6" rx="1" fill="#fff"/><circle cx="10" cy="6" r="1.2" fill="#fff"/></svg>',
   cal:'<svg viewBox="0 0 20 20" fill="none" stroke="#1F1F1F" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg>',
@@ -110,7 +113,7 @@ function infoWindow(open){
 }
 
 /* ---------- state ---------- */
-var S={tiers:'5', view:'desktop', child:false, open:false, booted:false, amt:'', tier:0, other:'', pay:'', sheet:false,
+var S={tiers:'5', view:'desktop', child:false, open:false, booted:false, amt:'', tier:0, other:'', pay:'', sheet:false, lg:false, lgSnap:null,
   guest:true, tax:true, sig:'', step:'form', email:'', name:'', nric:'', consent:false, news:false};
 
 /* ---------- money: whole cents, so the parts always add up ---------- */
@@ -276,7 +279,7 @@ function actsHtml(){
     '<button class="dn-alt" type="button" data-act="go" id="dn-go">Donate As Guest</button>';
   return '<button class="dn-go" type="button" data-act="go" id="dn-go">Continue</button>';
 }
-function dnClass(){ return 'dn st-'+S.step+(S.guest?' guest':'')+(S.sheet?' sheet':''); }
+function dnClass(){ return 'dn st-'+S.step+(S.guest?' guest':'')+(S.sheet?' sheet':'')+(S.lg?' lg':''); }
 function panel(){
   return '<div class="dn-wrap" data-act="scrim"><div class="'+dnClass()+'" role="dialog" aria-modal="true" aria-labelledby="dn-t">'+
     '<div class="dn-hd"><button class="dn-back" id="dn-back" type="button" data-act="back" aria-label="Back"'+(S.step==='form'?' hidden':'')+'>'+IC.back+'</button>'+
@@ -285,7 +288,6 @@ function panel(){
       '<aside class="dn-side">'+
         '<div class="dn-art"><img src="'+PROJECT.art+'" alt=""></div>'+
         '<div class="dn-proj"><b>'+PROJECT.name+'</b><span class="by">by <img src="'+PROJECT.avatar+'" alt="">'+PROJECT.by+'</span></div>'+
-        '<div class="dn-gg"><span class="ic">'+shieldFlat()+'</span><div><b>'+GG.title+'</b><p>'+GG.text+'</p></div></div>'+
       '</aside>'+
       '<div class="dn-main" id="dn-main">'+mainHtml()+'</div>'+
       '<div class="dn-foot">'+
@@ -296,6 +298,7 @@ function panel(){
           '<div class="t"><dt>Total Donation</dt><dd id="dn-s-tot"></dd><dd class="tx" id="dn-s-tag"'+(S.step==='details'?'':' hidden')+'>'+TAG+'</dd></div></dl>'+
         '<div class="dn-acts" id="dn-acts">'+actsHtml()+'</div>'+
       '</div>'+
+      lgDrawer()+
     '</div>'+
     '<div class="dn-sheet">'+
       '<div class="dn-sheet-bd" data-act="sheetClose"></div>'+
@@ -306,22 +309,43 @@ function panel(){
     '</div>'+
   '</div></div>';
 }
+/* the love gift tiers, opened from the line in the form. Desktop: it slides over the right column of the panel,
+   so no second modal opens on top of the first; phone: a sheet from the bottom, like Select Payment Method */
+function lgDrawer(){
+  var other=S.tier==='other';
+  return '<div class="dn-lgd">'+
+    '<div class="dn-lgd-bd" data-act="lgClose"></div>'+
+    '<div class="dn-lgd-in" role="dialog" aria-modal="true" aria-labelledby="dn-lgd-t">'+
+      '<div class="dn-lgd-hd"><h3 id="dn-lgd-t">Love Gift to Agathos</h3><button class="dn-x" type="button" data-act="lgClose" aria-label="Close">'+IC.close+'</button></div>'+
+      '<div class="dn-lgd-bdy"><img class="dn-lgd-art" src="assets/img/home/team.jpg" alt="The Agathos team">'+
+        '<div class="dn-tiers" role="radiogroup" aria-labelledby="dn-lgd-t">'+[0,1,2].map(tierCard).join('')+
+          '<div class="dn-tier other'+(other?' on':'')+'" role="radio" aria-checked="'+other+'" tabindex="0" data-act="tierOther">'+
+            '<span class="dot" aria-hidden="true"></span><span class="tt"><span class="lbl">Other Amount</span></span>'+
+            /* desktop: the field sits in the card; phone: the card is like the others and the field drops in below */
+            '<span class="oin"><span class="cur">S$</span><input id="dn-other-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="0" value="'+h(S.other)+'"></span></div>'+
+        '</div>'+
+        '<div class="dn-oin" id="dn-oin"'+(other?'':' hidden')+'><span class="cur">S$</span><input id="dn-other" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="Enter amount" value="'+h(S.other)+'"></div>'+
+        '<p class="dn-why" id="dn-why" aria-live="polite"></p></div>'+
+      /* phone: Save keeps the pick; ×, the shade or Esc put back what was there */
+      '<div class="dn-lgd-ft"><button type="button" class="dn-go" data-act="lgSave">Save</button></div>'+
+    '</div></div>';
+}
+/* the line in the form: the gift in dollars once there is an amount, with its % beside it */
+function lgRow(){
+  var a=amtCents(), other=S.tier==='other';
+  var big=other || a ? money(lgCents()) : pctOf(S.tier)+'%';
+  /* after a pick, production's menu reads "Other" */
+  var tag=other ? 'Other' : (a ? pctOf(S.tier)+'%' : '');
+  return '<span class="v"><b>'+big+'</b>'+(tag ? '<span class="pct">'+tag+'</span>' : '')+'</span><span class="chg">Change'+IC.right+'</span>';
+}
 /* the first screen: amount, love gift, payment method */
 function formMain(){
-  var other=S.tier==='other';
   return '<section class="dn-sec"><label class="dn-lbl" for="dn-amt">Donation Amount</label>'+
           '<div class="dn-amt"><span class="cur">S$</span><input id="dn-amt" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount" value="'+h(S.amt)+'"></div></section>'+
+        /* the love gift is one line, as Give.asia and production keep it; Change opens the tiers (plan Part 3, option A) */
         '<section class="dn-sec"><div class="dn-lbl" id="dn-lg-l">Love Gift to Agathos</div>'+
-          '<div class="dn-lg"><div class="dn-team"><img src="assets/img/home/team.jpg" alt="The Agathos team"><p>Join us in supporting more partners, <span class="nw">with no platform fees.</span></p></div>'+
-          '<div class="dn-tiers" role="radiogroup" aria-labelledby="dn-lg-l">'+[0,1,2].map(tierCard).join('')+
-            '<div class="dn-tier other'+(other?' on':'')+'" role="radio" aria-checked="'+other+'" tabindex="0" data-act="tierOther">'+
-              '<span class="dot" aria-hidden="true"></span><span class="tt"><span class="lbl">Other Amount</span></span>'+
-              /* desktop: the field sits in the card; phone: the card is like the others and the field drops in below */
-              '<span class="oin"><span class="cur">S$</span><input id="dn-other-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="0" value="'+h(S.other)+'"></span></div>'+
-          '</div>'+
-          /* the amount field drops in under the four options only once Other Amount is chosen */
-          '<div class="dn-oin" id="dn-oin"'+(other?'':' hidden')+'><span class="cur">S$</span><input id="dn-other" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="Enter amount" value="'+h(S.other)+'"></div>'+
-          '<p class="dn-why" id="dn-why" aria-live="polite"></p></div></section>'+
+          '<button type="button" class="dn-lgrow" id="dn-lgrow" data-act="lgOpen" aria-haspopup="dialog" aria-labelledby="dn-lg-l dn-lgrow"></button>'+
+          '<p class="dn-lgnote">Join us in supporting more partners, with no platform fees.</p></section>'+
         '<section class="dn-sec"><div class="dn-lbl" id="dn-pay-l">Payment Method</div>'+
           '<div class="dn-pay inl" role="radiogroup" aria-labelledby="dn-pay-l">'+payList()+'</div>'+
           '<button type="button" class="dn-paysum" id="dn-paysum" data-act="sheetOpen" aria-haspopup="dialog"></button>'+
@@ -342,7 +366,9 @@ function update(){
   document.getElementById('dn-s-payr').hidden=S.step==='form';
   document.getElementById('dn-s-tag').hidden=S.step!=='details';
   var g=document.getElementById('dn-go'); if(g) g.disabled=!canGo();
-  root.querySelector('.dn').classList.toggle('sheet', !!S.sheet);
+  var dnEl=root.querySelector('.dn');
+  dnEl.classList.toggle('sheet', !!S.sheet); if(S.sheet) dnEl.classList.remove('sheet-out');
+  dnEl.classList.toggle('lg', !!S.lg); if(S.lg) dnEl.classList.remove('lg-out');
   root.querySelectorAll('.dn-check').forEach(function(el){ var c=el.querySelector('input'); el.classList.toggle('on', !!(c && c.checked)); });
   if(S.step!=='form') return;
   [0,1,2].forEach(function(i){
@@ -362,11 +388,14 @@ function update(){
   document.getElementById('dn-oin').hidden=S.tier!=='other';
   var w=document.getElementById('dn-why'); w.textContent=S.tier==='other' ? '' : WHY[S.tier]; w.hidden=S.tier==='other';
   var ps=document.getElementById('dn-paysum'); ps.innerHTML=paySum(); ps.classList.toggle('empty', !S.pay);
+  document.getElementById('dn-lgrow').innerHTML=lgRow();
 }
-/* a new step: only the title, the left column and the buttons change, so the panel does not replay its opening */
-function step(name){
-  S.step=name; S.sheet=false;
+/* a new step: only the title, the left column and the buttons change, so the panel does not replay its opening.
+   The new content slides in from the side it comes from: forward from the right, Back from the left */
+function step(name, dir){
+  S.step=name; S.sheet=false; S.lg=false; S.lgSnap=null;
   var root=document.getElementById('t37-dn'), dn=root.querySelector('.dn');
+  dn.classList.toggle('go-fwd', dir!=='back'); dn.classList.toggle('go-back', dir==='back');
   ['form','claim','details','email'].forEach(function(k){ dn.classList.toggle('st-'+k, k===name); });
   document.getElementById('dn-t').textContent=STEP_T[name];
   document.getElementById('dn-back').hidden=name==='form';
@@ -376,7 +405,7 @@ function step(name){
   update();
   document.getElementById('dn-t').focus({preventScroll:true});
 }
-function back(){ step(S.step==='claim' || !S.tax ? 'form' : 'claim'); }
+function back(){ step(S.step==='claim' || !S.tax ? 'form' : 'claim', 'back'); }
 
 /* ---------- review bar ---------- */
 function review(){
@@ -389,10 +418,19 @@ function review(){
     '<div class="t37-seg" role="group" aria-label="Tax-deductible project"><span class="lbl">Tax-deductible</span>'+o('tax','1',S.tax,'On')+o('tax','0',!S.tax,'Off')+'</div>'+
     '<nav class="t37-seg" aria-label="View"><span class="lbl">View</span>'+v('desktop','Desktop')+v('phone','Phone')+'</nav>';
 }
+/* a phone browser around each frame: Agathos is a responsive website, not an app, so the page sits under the status bar
+   and the address bar, and the Donate panel opens inside the page, below them */
+var BROWSER='<div class="t37-sbar" aria-hidden="true"><span class="tm">9:41</span><span class="ic">'+
+    '<svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>'+
+    '<svg viewBox="0 0 16 12"><path d="M8 12l2.3-2.7a3.4 3.4 0 0 0-4.6 0zM3.2 6.6a7 7 0 0 1 9.6 0l-1.7 2a4.4 4.4 0 0 0-6.2 0zM.4 3.4a11 11 0 0 1 15.2 0l-1.7 2a8.4 8.4 0 0 0-11.8 0z"/></svg>'+
+    '<svg viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4a2 2 0 0 0 0-4z" opacity=".45"/></svg>'+
+  '</span></div>'+
+  '<div class="t37-abar" aria-hidden="true"><span class="url"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>agathos.be</span>'+
+    '<span class="tabs">1</span><svg class="more" viewBox="0 0 4 16"><circle cx="2" cy="2.5" r="1.6"/><circle cx="2" cy="8" r="1.6"/><circle cx="2" cy="13.5" r="1.6"/></svg></div>';
 function phones(){
   return '<div class="t37-phones">'+
-    '<figure class="t37-phone"><iframe src="task237.html#/m'+q()+'" title="Project page on a phone"></iframe><figcaption>Project page</figcaption></figure>'+
-    '<figure class="t37-phone"><iframe src="task237.html#/m/donate'+q()+'" title="Donate on a phone, S$100 entered"></iframe><figcaption>Donate, S$100 entered</figcaption></figure>'+
+    '<figure class="t37-phone"><div class="t37-dev">'+BROWSER+'<iframe src="task237.html#/m'+q()+'" title="Project page on a phone"></iframe></div><figcaption>Project page</figcaption></figure>'+
+    '<figure class="t37-phone"><div class="t37-dev">'+BROWSER+'<iframe src="task237.html#/m/donate'+q()+'" title="Donate on a phone, S$100 entered"></iframe></div><figcaption>Donate, S$100 entered</figcaption></figure>'+
   '</div>';
 }
 function q(){
@@ -412,7 +450,7 @@ function route(){
   S.view=path==='phone' ? 'phone' : 'desktop';
   var open=/(^|\/)donate$/.test(path);
   /* the second phone frame loads with S$100 entered; opening the panel from Give starts empty, as production */
-  if(open && !S.open){ S.amt=S.child && !S.booted ? '100' : ''; S.tier=0; S.other=''; S.pay=''; S.sheet=false;
+  if(open && !S.open){ S.amt=S.child && !S.booted ? '100' : ''; S.tier=0; S.other=''; S.pay=''; S.sheet=false; S.lg=false; S.lgSnap=null;
     S.step='form'; S.email=''; S.name=''; S.nric=''; S.consent=false; S.news=false; }
   S.booted=true;
   S.open=open && S.view!=='phone';
@@ -449,16 +487,35 @@ function narrow(){ return !!(window.matchMedia && window.matchMedia('(max-width:
 var toastT;
 function toast(msg){ var t=document.getElementById('t37-toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('show'); }, 2400); }
 
+/* closing a layer: it stays on screen while it slides away (the reverse of its opening), then goes */
+var outT={};
+function shut(cls){
+  var root=document.getElementById('t37-dn'), dnEl=root && root.querySelector('.dn'); if(!dnEl) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  dnEl.classList.add(cls+'-out'); clearTimeout(outT[cls]);
+  outT[cls]=setTimeout(function(){ dnEl.classList.remove(cls+'-out'); }, 220);
+}
 var ACT={
   give:function(){ go(S.child ? 'm/donate' : 'donate'); },
   close:function(){ go(S.child ? 'm' : ''); },
   scrim:function(t, ev){ if(ev.target===t) ACT.close(); },
-  tier:function(t){ S.tier=+t.getAttribute('data-i'); update(); },
+  /* a tier closes the drawer at once, as a pick in Select Payment Method does; Other Amount keeps it open to type */
+  /* desktop: a tier closes the drawer at once, as a pick in Select Payment Method does; Other Amount keeps it open to type.
+     Phone: the sheet stays open to change the pick, and Save closes it */
+  tier:function(t){ S.tier=+t.getAttribute('data-i'); if(S.lg && !S.lgSnap) ACT.lgClose(); else update(); },
   tierOther:function(){ S.tier='other'; update(); document.getElementById(narrow() ? 'dn-other' : 'dn-other-d').focus(); },
-  pay:function(t){ var was=S.sheet; S.pay=t.getAttribute('data-v'); S.sheet=false; update(); if(was) document.getElementById('dn-paysum').focus(); },
+  pay:function(t){ var was=S.sheet; S.pay=t.getAttribute('data-v'); S.sheet=false; update(); if(was){ shut('sheet'); document.getElementById('dn-paysum').focus(); } },
   /* the sheet is still sliding in from below: a plain focus() would scroll the panel behind it (overflow:hidden still scrolls) */
   sheetOpen:function(){ S.sheet=true; update(); var x=document.querySelector('.dn-sheet .dn-x'); if(x) x.focus({preventScroll:true}); },
-  sheetClose:function(){ S.sheet=false; update(); document.getElementById('dn-paysum').focus(); },
+  sheetClose:function(){ S.sheet=false; update(); shut('sheet'); document.getElementById('dn-paysum').focus(); },
+  /* the tiers: picking a tier closes it; ×, Esc or the shade close it too */
+  /* focus goes to the chosen option (the desktop drawer has no ×); no scroll while it slides in */
+  lgOpen:function(){ S.lg=true; S.lgSnap=narrow() ? {tier:S.tier, other:S.other} : null; update(); var o=document.querySelector('.dn-lgd .dn-tier.on'); if(o) o.focus({preventScroll:true}); },
+  lgClose:function(){
+    if(S.lgSnap){ S.tier=S.lgSnap.tier; S.other=S.lgSnap.other;
+      ['dn-other','dn-other-d'].forEach(function(id){ var f=document.getElementById(id); if(f) f.value=S.other; }); }
+    S.lgSnap=null; S.lg=false; update(); shut('lg'); document.getElementById('dn-lgrow').focus(); },
+  lgSave:function(){ S.lgSnap=null; ACT.lgClose(); },
   /* Continue (signed in), Donate As Guest, Continue to Payment: the flow in plan Part 2 */
   go:function(){
     if(!canGo()) return;
@@ -510,7 +567,7 @@ document.addEventListener('keydown', function(ev){
   /* the Other Amount card holds a field on desktop, so it is a div: give it the keys a button has */
   if((ev.key==='Enter' || ev.key===' ') && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-act')==='tierOther'){ ev.preventDefault(); ACT.tierOther(); return; }
   if(ev.key!=='Escape') return;
-  if(winOpen) closeWin(); else if(S.open && S.sheet) ACT.sheetClose(); else if(S.open) ACT.close();
+  if(winOpen) closeWin(); else if(S.open && S.sheet) ACT.sheetClose(); else if(S.open && S.lg) ACT.lgClose(); else if(S.open) ACT.close();
 });
 window.addEventListener('hashchange', render);
 
