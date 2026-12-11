@@ -122,6 +122,61 @@ var I = {
   sparkle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg>'
 };
 
+/* ---------- spot illustrations (v1.5): decorative, drawn in the Agathos palette ---------- */
+var ART = (function(){
+  var N='#12275E', B='#2C50A8', S='#37B9FF', G='#FFC838', W='#fff', L='#DCEBFF';
+  function blob(c){ return '<path d="M60 8c25 0 47 15 48 41 1 27-21 45-48 45S11 79 12 51C13 24 35 8 60 8z" fill="'+c+'"/>'; }
+  function star(x,y,s,c){ return '<path d="M'+x+' '+(y-s)+'Q'+x+' '+y+' '+(x+s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+s)+'Q'+x+' '+y+' '+(x-s)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-s)+'z" fill="'+c+'"/>'; }
+  function dot(x,y,r,c){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'; }
+  var st=' stroke="'+N+'" stroke-width="2.5"', st2=' stroke="'+N+'" stroke-width="2"';
+  function svg(inner){ return '<svg viewBox="0 0 120 100" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+inner+'</svg>'; }
+  var blue='#EAF1FF', cream='#FFF1D2';
+  return {
+    mail: svg(blob(blue)+'<rect x="40" y="20" width="40" height="40" rx="4" fill="'+W+'"'+st+'/><path d="M47 30h20M47 37h26" stroke="'+B+'" stroke-width="2.5"/>'+
+      '<rect x="28" y="42" width="64" height="40" rx="6" fill="'+W+'"'+st+'/><path d="M29 45l31 22 31-22"'+st+'/><circle cx="60" cy="67" r="7" fill="'+G+'"'+st2+'/>'+
+      star(98,24,6,G)+star(20,36,4,S)+dot(102,62,2.5,S)),
+    people: svg(blob(cream)+'<circle cx="74" cy="40" r="10" fill="'+L+'"'+st+'/><path d="M56 80c0-12 8-20 18-20s18 8 18 20z" fill="'+L+'"'+st+'/>'+
+      '<circle cx="50" cy="45" r="11" fill="'+W+'"'+st+'/><path d="M29 84c0-13 9-22 21-22s21 9 21 22z" fill="'+G+'"'+st+'/>'+
+      '<path d="M62 30c-6-4-8-9-6-12 2-2 5-2 6 1 1-3 4-3 6-1 2 3 0 8-6 12z" fill="'+S+'"/>'+star(98,30,5,G)+dot(20,40,2.5,S)),
+    building: svg(blob(cream)+'<path d="M60 10v12"'+st2+'/><path d="M60 10h13l-3 4 3 4H60" fill="'+G+'"'+st2+'/><path d="M30 42l30-20 30 20z" fill="'+W+'"'+st+'/>'+
+      '<rect x="34" y="42" width="52" height="7" fill="'+L+'"'+st+'/><path d="M41 49v27M53 49v27M67 49v27M79 49v27" stroke="'+N+'" stroke-width="5"/><path d="M41 49v27M53 49v27M67 49v27M79 49v27" stroke="'+W+'" stroke-width="1.2"/>'+
+      '<rect x="30" y="76" width="60" height="8" rx="2" fill="'+W+'"'+st+'/>'+star(98,34,5,S)+star(20,58,4,G)),
+    contact: svg(blob(blue)+'<rect x="24" y="26" width="56" height="60" rx="8" fill="'+W+'"'+st+'/><circle cx="52" cy="48" r="10" fill="'+L+'"'+st+'/><path d="M36 78c0-9 7-15 16-15s16 6 16 15" fill="'+L+'"'+st+'/>'+
+      '<path d="M80 16h20a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H89l-6 6v-6h-3a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z" fill="'+G+'"'+st+'/>'+dot(84,27,1.8,N)+dot(90,27,1.8,N)+dot(96,27,1.8,N)+star(18,30,4,S)),
+    idcard: svg(blob(blue)+'<rect x="20" y="28" width="74" height="50" rx="7" fill="'+W+'"'+st+'/><path d="M21 40h72"'+st2+'/><rect x="28" y="48" width="18" height="20" rx="3" fill="'+L+'"'+st2+'/>'+
+      '<path d="M54 52h28M54 60h20" stroke="'+B+'" stroke-width="2.5"/><path d="M93 58l11 4v8c0 7-5 11-11 14-6-3-11-7-11-14v-8z" fill="'+G+'"'+st+'/><path d="M88 70l3.5 3.5L98 67"'+st+'/>'+star(22,20,5,G)+dot(104,40,2.5,S)),
+    docs: svg(blob(cream)+'<rect x="42" y="18" width="44" height="56" rx="5" fill="'+L+'"'+st+' transform="rotate(8 64 46)"/><rect x="30" y="24" width="44" height="56" rx="5" fill="'+W+'"'+st+'/>'+
+      '<path d="M38 36h24M38 44h28M38 52h20" stroke="'+B+'" stroke-width="2.5"/><circle cx="76" cy="76" r="11" fill="'+G+'"'+st+'/><path d="M71 76l3.5 3.5L82 72"'+st+'/>'+star(98,24,5,S)+dot(20,70,2.5,G)),
+    shield: svg(blob(cream)+'<path d="M60 14l26 10v22c0 18-12 30-26 38-14-8-26-20-26-38V24z" fill="'+W+'"'+st+'/><path d="M60 24l17 6.5V46c0 12-8 21-17 26-9-5-17-14-17-26V30.5z" fill="'+L+'"/>'+
+      '<path d="M50 48l7 7 14-14" stroke="'+N+'" stroke-width="3"/>'+star(96,26,6,G)+star(22,40,4,S)+dot(98,70,2.5,S)),
+    bank: svg(blob(blue)+'<path d="M28 40l32-18 32 18z" fill="'+W+'"'+st+'/><path d="M43 40v30M60 40v30M77 40v30" stroke="'+N+'" stroke-width="6"/><path d="M43 40v30M60 40v30M77 40v30" stroke="'+W+'" stroke-width="1.5"/>'+
+      '<rect x="28" y="70" width="64" height="8" rx="2" fill="'+W+'"'+st+'/><circle cx="92" cy="74" r="12" fill="'+G+'"'+st+'/><circle cx="92" cy="74" r="6.5"'+st2+'/>'+star(22,28,5,G)+dot(100,32,2.5,S)),
+    checklist: svg(blob(cream)+'<rect x="32" y="20" width="54" height="66" rx="7" fill="'+W+'"'+st+'/><rect x="49" y="14" width="20" height="10" rx="4" fill="'+G+'"'+st2+'/>'+
+      '<circle cx="44" cy="38" r="5" fill="'+L+'"'+st2+'/><path d="M41.5 38l2 2 3.5-3.5"'+st2+'/><circle cx="44" cy="52" r="5" fill="'+L+'"'+st2+'/><path d="M41.5 52l2 2 3.5-3.5"'+st2+'/><circle cx="44" cy="66" r="5" fill="'+W+'"'+st2+'/>'+
+      '<path d="M54 38h22M54 52h18M54 66h20" stroke="'+B+'" stroke-width="2.5"/>'+star(98,30,5,S)+dot(22,72,2.5,G)),
+    heart: svg(blob(cream)+'<path d="M60 82C31 65 28 41 42 33c9-5 16 0 18 6 2-6 9-11 18-6 14 8 11 32-18 49z" fill="'+G+'"'+st+'/><path d="M45 43c2-4 6-6 9-5" stroke="'+W+'" stroke-width="3"/>'+
+      '<path d="M94 32c-5-3-7-7-5-10 2-2 4-1 5 1 1-2 3-3 5-1 2 3 0 7-5 10z" fill="'+S+'"/>'+star(24,30,5,S)+dot(98,64,2.5,G)),
+    calendar: svg(blob(blue)+'<rect x="28" y="26" width="64" height="58" rx="8" fill="'+W+'"'+st+'/><path d="M28 34a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8v6H28z" fill="'+L+'"'+st+'/><path d="M44 20v12M76 20v12" stroke="'+N+'" stroke-width="3"/>'+
+      dot(42,54,3,L)+dot(54,54,3,L)+dot(66,54,3,L)+dot(78,54,3,L)+dot(42,68,3,L)+dot(54,68,3,L)+dot(78,68,3,L)+star(66,68,8,G)+star(100,22,5,G)+dot(20,60,2.5,S)),
+    plane: svg(blob(blue)+'<path d="M16 76c16-6 22 10 36-2" stroke="'+B+'" stroke-width="2" stroke-dasharray="3 6"/><path d="M44 54L98 22 78 84 66 62z" fill="'+W+'"'+st+'/>'+
+      '<path d="M98 22L66 62l12 22z" fill="'+G+'"'+st2+'/><path d="M66 62l-4 18 10-11z" fill="'+L+'"'+st2+'/>'+star(28,28,6,G)+star(104,64,4,S)+dot(40,86,2.5,G)),
+    rocket: svg(blob(cream)+'<g transform="rotate(32 60 52)"><path d="M54 70c0 8 6 16 6 16s6-8 6-16z" fill="'+G+'"'+st2+'/><path d="M60 14c12 10 16 26 14 48H46c-2-22 2-38 14-48z" fill="'+W+'"'+st+'/>'+
+      '<circle cx="60" cy="38" r="7" fill="'+S+'"'+st2+'/><path d="M46 50l-10 14h10zM74 50l10 14H74z" fill="'+G+'"'+st+'/><rect x="51" y="62" width="18" height="7" rx="2" fill="'+L+'"'+st2+'/></g>'+
+      star(22,28,6,G)+star(98,22,4,S)+dot(24,74,2.5,S)+dot(102,58,2.5,G)),
+    bulb: svg(blob(cream)+'<path d="M60 6v6M30 18l4 4M90 18l-4 4M20 44h6M94 44h6" stroke="'+S+'" stroke-width="2.5"/><path d="M60 18c16 0 26 12 24 26-1 8-7 13-10 18v6H46v-6c-3-5-9-10-10-18-2-14 8-26 24-26z" fill="'+G+'"'+st+'/>'+
+      '<path d="M53 54l3.5-5 3.5 5 3.5-5 3.5 5"'+st2+'/><rect x="48" y="68" width="24" height="8" rx="2" fill="'+W+'"'+st2+'/><rect x="51" y="76" width="18" height="6" rx="2" fill="'+L+'"'+st2+'/>'),
+    page: svg(blob(blue)+'<rect x="20" y="20" width="80" height="62" rx="7" fill="'+W+'"'+st+'/><path d="M21 32h78"'+st2+'/>'+dot(28,26,1.8,N)+dot(34,26,1.8,N)+dot(40,26,1.8,N)+
+      '<rect x="28" y="40" width="32" height="24" rx="3" fill="'+L+'"/><path d="M30 62l9-9 6 5 5-4 8 8z" fill="'+S+'"/>'+dot(52,47,3,G)+
+      '<path d="M68 44h24M68 51h18" stroke="'+B+'" stroke-width="2.5"/><rect x="68" y="57" width="20" height="8" rx="4" fill="'+G+'"/><path d="M28 73h62" stroke="'+L+'" stroke-width="3"/>'+star(106,16,5,G)),
+    target: svg(blob(cream)+'<circle cx="56" cy="54" r="28" fill="'+W+'"'+st+'/><circle cx="56" cy="54" r="19" fill="'+L+'"'+st2+'/><circle cx="56" cy="54" r="10" fill="'+W+'"'+st2+'/><circle cx="56" cy="54" r="4" fill="'+G+'"'+st2+'/>'+
+      '<path d="M56 54l32-32" stroke="'+N+'" stroke-width="3"/><path d="M88 22V11M88 22h11" stroke="'+G+'" stroke-width="4"/>'+star(22,26,5,S)+dot(100,72,2.5,S))
+  };
+})();
+/* which illustration heads each step's card */
+var STEP_ART={account:'mail', type:'people', start:'heart', docs:'idcard', contact:'contact', payout:'bank', review:'checklist',
+  orgdetails:'building', orgcontact:'contact', orgcause:'heart', orgdocs:'docs', risk:'shield',
+  'build/proposal':'bulb', 'build/page':'page', 'build/goal':'target', 'build/team':'people', 'build/launch':'rocket'};
+
 /* ---------- form primitives ---------- */
 function field(o){
   var v=get(o.k); if(v==null) v='';
@@ -154,7 +209,7 @@ function choice(o){
   var v=get(o.k);
   return '<div class="ob-field" data-field="'+o.k+'">'+(o.label?'<label>'+h(o.label)+(o.req?'<span class="req">*</span>':'')+'</label>':'')+
     '<div class="ob-choice'+(o.cols===3?' cols-3':'')+'" data-choice="'+o.k+'"'+(o.req?' data-req="1"':'')+'>'+o.options.map(function(op){
-      return '<label class="'+(v===op.v?'on':'')+'"><input type="radio" name="'+o.k+'" value="'+op.v+'"'+(v===op.v?' checked':'')+'>'+(op.ic?'<div class="ic">'+op.ic+'</div>':'')+'<div class="body"><div class="t">'+h(op.t)+'</div><p>'+h(op.d)+'</p></div></label>';
+      return '<label class="'+(v===op.v?'on':'')+'"><input type="radio" name="'+o.k+'" value="'+op.v+'"'+(v===op.v?' checked':'')+'>'+(op.ic?'<div class="ic'+(op.art?' art':'')+'">'+op.ic+'</div>':'')+'<div class="body"><div class="t">'+h(op.t)+'</div><p>'+h(op.d)+'</p></div></label>';
     }).join('')+'</div>'+(o.hint?'<div class="hint">'+o.hint+'</div>':'')+'<div class="msg">Please choose one</div></div>';
 }
 function chips(o){
@@ -185,7 +240,7 @@ function checkbox(o){
   return '<div class="ob-field" data-field="'+o.k+'"><label class="ob-check-box'+(o.plain?' plain':'')+(v?' on':'')+'"><input type="checkbox" data-k="'+o.k+'" data-bool="1"'+(o.req?' data-req="1"':'')+(v?' checked':'')+'><div><div class="t">'+o.t+'</div>'+(o.d?'<div class="d">'+o.d+'</div>':'')+'</div></label><div class="msg">'+h(o.msg||'Please confirm')+'</div></div>';
 }
 function actions(o){
-  return '<div class="ob-actions">'+(o.back?'<button class="ob-btn ghost" type="button" data-go="'+o.back+'">← Back</button>':'<span></span>')+
+  return '<div class="ob-actions'+(o.skip?' has-skip':'')+'">'+(o.back?'<button class="ob-btn ghost" type="button" data-go="'+o.back+'">← Back</button>':'<span></span>')+
     '<div class="r"><span class="ob-saved">Saved automatically</span>'+(o.skip?'<button class="ob-btn text" type="button" data-act="'+o.skip+'">Skip for now</button>':'')+
     '<button class="ob-btn '+(o.tone||'primary')+'" type="button" data-act="'+(o.act||'next')+'"'+(o.disabled?' disabled':'')+'>'+h(o.next||'Continue')+(o.noArrow?'':' →')+'</button></div></div>';
 }
@@ -217,15 +272,20 @@ function validate(root){
 function shell(o){
   var idx=-1; o.steps.forEach(function(s,i){ if(s.id===o.cur) idx=i; });
   var pct=Math.round(((idx+1)/o.steps.length)*100);
-  var rail='<aside class="ob-rail"><div class="ob-progress"><div class="t">'+h(o.steps[idx]?o.steps[idx].lbl:'')+'<span>Step '+(idx+1)+' of '+o.steps.length+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div><ol class="ob-steps">'+
+  var ring='<svg class="ring" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle cx="22" cy="22" r="18"/><circle class="v" cx="22" cy="22" r="18" stroke-dasharray="'+(113.1*pct/100).toFixed(1)+' 113.1"/></svg>';
+  var rail='<aside class="ob-rail"><div class="ob-progress">'+ring+'<div class="t">'+h(o.steps[idx]?o.steps[idx].lbl:'')+'<span>Step '+(idx+1)+' of '+o.steps.length+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div></div><ol class="ob-steps">'+
     o.steps.map(function(s,i){
-      var done=o.done[s.id] && i!==idx, cls=done?'done':(i===idx?'current':'');
+      var done=o.done[s.id] && i!==idx, cls=done?'done'+(i===idx-1?' prev':''):(i===idx?'current':'');
       return '<li class="ob-step '+cls+'"'+(done?' data-go="'+s.id+'"':'')+'><span class="dot">'+(done?I.check:(i+1))+'</span><span><span class="lbl">'+h(s.lbl)+'</span>'+(s.sub?'<span class="sub">'+h(s.sub)+'</span>':'')+'</span></li>';
-    }).join('')+'</ol>'+(o.note?'<div class="ob-rail-note">'+o.note+'</div>':'')+'</aside>';
-  return '<div class="ob-wrap"><div class="ob-head"><span class="hp-kicker">'+h(o.kicker)+'</span><h1>'+h(o.h1)+'</h1><p>'+o.p+'</p></div><div class="ob-layout">'+rail+'<div>'+o.card+'</div></div></div>';
+    }).join('')+'</ol>'+(o.note?'<div class="ob-rail-note"><span class="ic">'+(o.noteIc||I.info)+'</span><div>'+o.note+'</div></div>':'')+'</aside>';
+  var art=STEP_ART[o.cur], card=o.card, open='<div class="ob-card">';
+  if(art && card.indexOf(open)===0) card='<div class="ob-card has-art"><div class="ob-art">'+ART[art]+'</div>'+card.slice(open.length);
+  return '<div class="ob-wrap"><div class="ob-head ob-hero"><div class="tx"><span class="hp-kicker">'+h(o.kicker)+'</span><h1>'+h(o.h1)+'</h1><p>'+o.p+'</p></div>'+HERO_DECOR+'</div><div class="ob-layout">'+rail+'<div class="ob-pane">'+card+'</div></div></div>';
 }
+var HERO_DECOR='<svg class="ob-hero-decor" viewBox="0 0 280 180" fill="none" aria-hidden="true" focusable="false"><circle cx="214" cy="52" r="62" fill="#FFE5A0"/><circle cx="252" cy="148" r="40" fill="#DCEBFF"/><circle cx="132" cy="150" r="14" fill="#fff"/>'+
+  '<path d="M70 168c40-58 96-6 140-58" stroke="#E9C77D" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M168 24Q168 36 180 36Q168 36 168 48Q168 36 156 36Q168 36 168 24z" fill="#FFC838"/><path d="M110 92Q110 99 117 99Q110 99 110 106Q110 99 103 99Q110 99 110 92z" fill="#37B9FF"/></svg>';
 function center(o){
-  return '<div class="ob-wrap"><div class="ob-center"><div class="ob-head">'+(o.kicker?'<span class="hp-kicker">'+h(o.kicker)+'</span>':'')+'<h1>'+h(o.h1)+'</h1>'+(o.p?'<p>'+o.p+'</p>':'')+'</div>'+o.body+'</div></div>';
+  return '<div class="ob-wrap"><div class="ob-center'+(o.wide?' wide':'')+'"><div class="ob-head">'+(o.kicker?'<span class="hp-kicker">'+h(o.kicker)+'</span>':'')+'<h1>'+h(o.h1)+'</h1>'+(o.p?'<p>'+o.p+'</p>':'')+'</div>'+o.body+'</div></div>';
 }
 
 /* ============================================================================
@@ -261,12 +321,12 @@ function startPath(path, replace){
 function viewBegin(){
   var name=firstName(S.auth.name), u=PATHS[S.path] && unfinished();
   var resume = u ? '<div class="ob-banner info ob-resume"><div class="ic">'+I.clock+'</div><div><b>Continue where you left off</b><p>'+h(kicker())+' · next step: '+h(u.lbl)+'</p></div><button class="ob-btn primary sm" type="button" data-go="'+u.id+'">Continue →</button></div>' : '';
-  var cards=STEP0.map(function(c){ var p=PATHS[c[0]]; return '<button class="ob-path" type="button" data-act="pickPath" data-path="'+c[0]+'"><span class="ic">'+c[1]+'</span><span class="t"><b>'+h(p.t)+'</b><span>'+h(p.d)+'</span></span><span class="chev">'+I.chev+'</span></button>'; }).join('');
+  var cards=STEP0.map(function(c){ var p=PATHS[c[0]]; return '<button class="ob-path" type="button" data-act="pickPath" data-path="'+c[0]+'"><span class="ph"><img src="assets/img/onboarding/path-'+c[0]+'.jpg" alt=""></span><span class="ic">'+c[1]+'</span><span class="t"><b>'+h(p.t)+'</b><span>'+h(p.d)+'</span></span><span class="chev">'+I.chev+'</span></button>'; }).join('');
   var tree='<div class="ob-structure"><b>How pages fit together</b><div class="ob-tree">'+
-    '<div class="node"><span>Organisation page</span><div class="kids"><i>Projects</i><i>Events</i></div></div>'+
-    '<div class="node"><span>Individual</span><div class="kids"><i>Projects</i><i>Events</i></div></div></div>'+
+    '<div class="node"><span><em>'+I.building+'</em>Organisation page</span><div class="kids"><i><em>'+I.heart+'</em>Projects</i><i><em>'+I.calendar+'</em>Events</i></div></div>'+
+    '<div class="node"><span><em>'+I.user+'</em>Individual</span><div class="kids"><i><em>'+I.heart+'</em>Projects</i><i><em>'+I.calendar+'</em>Events</i></div></div></div>'+
     '<p>An organisation page shows all of its projects and events. To raise funds for running costs, start a project.</p></div>';
-  return center({kicker:'Get started', h1:S.auth.loggedIn&&name?'What would you like to do, '+h(name)+'?':'What would you like to do?', p:'Pick one to start. You can come back for the others any time.', body:expiryBanner()+resume+'<div class="ob-paths">'+cards+'</div>'+tree});
+  return center({kicker:'Get started', h1:S.auth.loggedIn&&name?'What would you like to do, '+h(name)+'?':'What would you like to do?', p:'Pick one to start. You can come back for the others any time.', wide:1, body:expiryBanner()+resume+'<div class="ob-paths">'+cards+'</div>'+tree});
 }
 
 /* ============================================================================
@@ -327,7 +387,7 @@ function s1Head(){
 function s1Shell(cur, card, noteHtml){
   var head=s1Head();
   var defaultNote = S.update ? '' : '<b>Leave any time</b>Your progress is saved as you go. The link we email you brings you straight back here.';
-  return shell({steps:s1Steps(), cur:cur, done:S.s1.done, kicker:head.kicker, h1:head.h1, p:head.p, card:card, note:noteHtml!=null?noteHtml:defaultNote});
+  return shell({steps:s1Steps(), cur:cur, done:S.s1.done, kicker:head.kicker, h1:head.h1, p:head.p, card:card, note:noteHtml!=null?noteHtml:defaultNote, noteIc:I.clock});
 }
 function s1Advance(cur){
   var st=s1Steps(), i=-1; st.forEach(function(s,k){ if(s.id===cur) i=k; });
@@ -387,8 +447,8 @@ function viewAccount(){
 function viewType(){
   var card='<div class="ob-card"><h2>Who is raising the funds?</h2><p class="lead">This decides which documents we ask for next.</p>'+formErr()+
     choice({k:'s1.type', req:1, options:[
-      {v:'charity', ic:I.building, t:'A registered charity or nonprofit', d:'You have a registration number and can show charitable status — for example an IRAS letter in Singapore.'},
-      {v:'individual', ic:I.user, t:'An individual or informal group', d:'Raising for a personal cause, a community need or someone you care about.'}
+      {v:'charity', ic:ART.building, art:1, t:'A registered charity or nonprofit', d:'You have a registration number and can show charitable status — for example an IRAS letter in Singapore.'},
+      {v:'individual', ic:ART.contact, art:1, t:'An individual or informal group', d:'Raising for a personal cause, a community need or someone you care about.'}
     ]})+actions({back:s1Back('type'), next:'Continue'})+'</div>';
   return s1Shell('type', card);
 }
@@ -564,7 +624,7 @@ function viewReview(){
 
 function viewSubmitted(){
   var email=S.s1.contact.email||(S.s1.org&&S.s1.org.email)||S.s1.account.email||S.auth.email;
-  var body='<div class="ob-card ob-result"><div class="ic">'+I.clock+'</div><h2>Submitted — we\'re on it</h2><p class="lead">A member of our team will verify your submission and get back to you within <b>1–2 business days</b> at '+h(email)+'.</p>'+
+  var body='<div class="ob-card ob-result"><div class="ic art">'+ART.plane+'</div><h2>Submitted — we\'re on it</h2><p class="lead">A member of our team will verify your submission and get back to you within <b>1–2 business days</b> at '+h(email)+'.</p>'+
     '<div class="ob-next">'+({
       cause:[['We verify','1–2 business days. We\'ll only write if something is unclear.'],['You propose a project','A short form. We\'ll call to talk it through.'],['You build and launch','Once the project is approved, build the page and choose when it goes live.']],
       org:[['We verify','1–2 business days. We\'ll only write if something is unclear.'],['You set up your page','A banner, your logo, and who you are.'],['You publish it','Now, on a date you pick, or keep it as a draft.']],
@@ -722,7 +782,7 @@ function s2Shell(cur, card){
   var head = prop
     ? {kicker:'Raise funds for a cause', h1:'Propose your project', p:'A short proposal first. Once we\'ve talked it through and approved it, you build the page.'}
     : {kicker:'Build your project page', h1:'Now the good part', p:'Your project is approved. Tell the story, set a goal if you want one, and choose when to go live.'};
-  return shell({steps:S2_STEPS, cur:cur, done:S.s2.done, kicker:head.kicker, h1:head.h1, p:head.p, card:card, note:noteHtml});
+  return shell({steps:S2_STEPS, cur:cur, done:S.s2.done, kicker:head.kicker, h1:head.h1, p:head.p, card:card, note:noteHtml, noteIc:I.shield});
 }
 function s2Advance(cur){
   var i=-1; S2_STEPS.forEach(function(s,k){ if(s.id===cur) i=k; });
@@ -816,8 +876,8 @@ function viewLaunch(){
 function viewDone(){
   var c=s2Project()||{name:S.s2.basics.name};
   var slug=(c.name||'project').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
-  var body='<div class="ob-card ob-result"><div class="ic ok">'+I.sparkle+'</div><h2>Your project is live</h2><p class="lead">Share it with the people who care most first — the first few gifts set the pace for everyone after.</p>'+
-    '<div class="ob-link-box"><span>agathos.be/p/'+h(slug)+'</span><button class="ob-btn ghost sm" type="button" data-act="copyLink">Copy link</button></div>'+
+  var body='<div class="ob-card ob-result"><div class="ic art">'+ART.rocket+'</div><h2>Your project is live</h2><p class="lead">Share it with the people who care most first — the first few gifts set the pace for everyone after.</p>'+
+    '<div class="ob-link-box"><em class="lk">'+I.lock+'</em><span>agathos.be/p/'+h(slug)+'</span><button class="ob-btn ghost sm" type="button" data-act="copyLink">Copy link</button></div>'+
     '<div class="acts"><a class="ob-btn primary" href="#">View project page</a><a class="ob-btn ghost" href="#/dashboard">Go to my dashboard</a></div></div>'+
     '<div class="ob-card"><div class="ob-recog"><div class="av" style="background:var(--hp-gold);color:var(--hp-navy)">'+I.star+'</div><div class="t"><h2 style="margin-top:0">Apply for the Agathos Trustmark</h2><p>A badge of trust for donors. Project owners with a good track record can earn it — it lifts donor confidence, visibility on the platform, and signals transparency.</p></div></div>'+
     '<div class="ob-actions"><span></span><div class="r"><a class="ob-btn text" href="#/dashboard">Not now</a><a class="ob-btn gold" href="#">Apply for Trustmark →</a></div></div></div>';
@@ -999,7 +1059,30 @@ function render(){
   var dn=main.querySelector('.dash-nav'); if(dn){ var toEnd=function(){ dn.scrollLeft=dn.scrollWidth; }; toEnd(); document.fonts.ready.then(toEnd); }
   renderNav(); renderDemo();
   var key=location.hash;
-  if(key!==lastRoute){ window.scrollTo(0,0); lastRoute=key; closeModal(); }
+  if(key!==lastRoute){
+    main.classList.remove('go-fwd','go-back','go-fade'); void main.offsetWidth; main.classList.add('go-'+stepDir(lastRoute, key));
+    if(r==='build' && p[1]==='done') confetti();
+    window.scrollTo(0,0); lastRoute=key; closeModal();
+  } else {
+    /* a re-render on the same step (a choice, an upload) must not replay the slide */
+    main.classList.remove('go-fwd','go-back','go-fade');
+  }
+  /* phones: the wizard's buttons stick to the bottom, so the demo pill moves up */
+  document.body.classList.toggle('ob-sticky', !!main.querySelector('.ob-layout .ob-card > .ob-actions'));
+}
+/* forward or back inside one list of steps slides the card; anything else fades in */
+function stepDir(from, to){
+  var a=(from||'').replace(/^#\/?/,''), b=(to||'').replace(/^#\/?/,'');
+  var lists=[s1Steps().map(function(x){ return x.id; }), S2_STEPS.map(function(x){ return x.id; })];
+  for(var k=0;k<lists.length;k++){ var i=lists[k].indexOf(a), j=lists[k].indexOf(b); if(i>=0 && j>=0 && i!==j) return j>i?'fwd':'back'; }
+  return 'fade';
+}
+function confetti(){
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c=['#FFC838','#37B9FF','#2C50A8','#12275E','#DCEBFF'], box=document.createElement('div'), out='';
+  for(var i=0;i<42;i++){ out+='<i style="left:'+((i*37)%100)+'%;background:'+c[i%c.length]+';width:'+(6+(i%3)*2)+'px;animation-delay:'+((i*53)%17/10).toFixed(1)+'s;--r:'+((i*71)%360)+'deg"></i>'; }
+  box.className='ob-confetti'; box.setAttribute('aria-hidden','true'); box.innerHTML=out; document.body.appendChild(box);
+  setTimeout(function(){ box.remove(); }, 4200);
 }
 window.addEventListener('hashchange', render);
 
@@ -1298,8 +1381,16 @@ function mailModal(m){
 }
 
 /* the build reviewers are looking at, and what changed in each one */
-var VERSION='v1.4', VERSION_DATE='16 Oct 2026';
+var VERSION='v1.5', VERSION_DATE='11 Dec 2026';
 var CHANGELOG=[
+  {v:'v1.5', date:'11 Dec 2026', items:[
+    'Look and feel only: no field, wording or step has changed.',
+    'Each step opens with an illustration. The page head sits on a cream panel, and the step list is a card with a progress ring.',
+    'Step 0: the two choices are photo cards. "How pages fit together" is drawn as a small diagram.',
+    'Submitted shows the three next steps as a timeline. A project going live gets confetti.',
+    'Moving between steps slides the card forward or back.',
+    'On a phone the progress bar and the step buttons stay on screen while you scroll.'
+  ]},
   {v:'v1.4', date:'16 Oct 2026', items:[
     'Step 0 has two choices: raise funds for a cause, or host an event. An organisation is added inside either one, as before.',
     'The organisation page no longer takes donations for running costs. Running costs are raised as a project, as on the live site. "How pages fit together" says so.',
