@@ -1,0 +1,381 @@
+/* ============================================================================
+   Agathos — love gift tiers in the Donate flow (/task237, GitLab #237).
+     #/              review: the project page from /task219; "Give" opens the new Donate panel
+     #/donate        the same, with the panel open
+     #/phone         review: two phone frames (the page, and the panel with S$100 entered)
+     #/m, #/m/donate the pages inside those frames
+     ?tiers=10       the 10/15/20 tiers (default 5/10/15, as on the HCSA project in the screenshots)
+   Words come from production: the Donate modal and its (i) pop-up.
+   The line under each tier is a draft for the team (plan D2).
+   ============================================================================ */
+(function(){
+'use strict';
+
+function h(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+var TIERS={'5':[5,10,15], '10':[10,15,20]};
+var WHY=['Keeps Agathos free of platform fees for every cause.',
+         'Helps our team check and support each project on Agathos.',
+         'Helps us bring more partners and causes onto Agathos.'];
+var PROJECT={name:'Sayang Kalimantan 2026', by:'wallytham', art:'assets/img/task237/slide-kalimantan.png', avatar:'assets/img/task219/avatar-wally.png'};
+var GG={title:'Our Giving Guarantee', text:'Give with confidence. Every donation is protected for 12 months.'};
+
+var IC={
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/></svg>',
+  crumb:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg>',
+  clock:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v4.2l2.6 1.6"/></svg>',
+  person:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3.5 17.5c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/></svg>',
+  bookmark:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h9v14l-4.5-3.2L5.5 17z"/></svg>',
+  share:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2.5"/><circle cx="5.5" cy="10" r="2.5"/><circle cx="14.5" cy="15.5" r="2.5"/><path d="M7.7 8.8l4.6-2.9M7.7 11.2l4.6 2.9"/></svg>',
+  down:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>',
+  right:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 5l5 5-5 5"/></svg>',
+  guest:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#E4E4E7"/><circle cx="24" cy="24" r="22.5" fill="none" stroke="#F4F4F5" stroke-width="3"/><circle cx="24" cy="19" r="7" fill="#A1A1AA"/><path d="M11 37c2.2-6 7-9 13-9s10.8 3 13 9a20 20 0 0 1-26 0z" fill="#A1A1AA"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  card:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="#1F1F1F"/><rect x="2.5" y="8.4" width="19" height="2.6" fill="#fff"/><rect x="5" y="14" width="5" height="2" rx="1" fill="#fff"/></svg>',
+  qr:'<svg viewBox="0 0 24 24" fill="#1F1F1F" aria-hidden="true"><path d="M3 3h7v7H3zm2 2v3h3V5zM14 3h7v7h-7zm2 2v3h3V5zM3 14h7v7H3zm2 2v3h3v-3zM14 14h3v3h-3zM18 14h3v3h-3zM14 18h3v3h-3zM18 18h3v3h-3z"/></svg>'
+};
+function shieldFlat(){
+  return '<svg viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M16 2l12 4.5v9c0 8.6-5.4 14-12 17.1C9.4 29.5 4 24.1 4 15.5v-9z" fill="#FFC838"/><path d="M16 2l12 4.5v9c0 8.6-5.4 14-12 17.1z" fill="#F2B21B"/><path d="M10.5 16.5l3.8 3.8 7.4-7.8" stroke="#12275E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+
+/* ---------- the Giving Guarantee info window, copied from /task219 (copy, illustrations, markup);
+   its styles come from task219.css. The project page badge opens it. ---------- */
+var COPY={
+  title:'Our Giving Guarantee',
+  intro:'Your generosity matters. Whilst every effort is made to ensure integrity, if fraud is proven, we will return your donation, no questions asked.',
+  short:'If fraud is proven, we will return your donation, no questions asked.',
+  months:['Protected for 12 months','If a donation is found to be misused, you can request a refund within 12 months of the date you made the donation.'],
+  where:['Wherever You Give','The donation is covered by our guarantee regardless of where the donation is made around the world and where your donation is directed.'],
+  mail:'support@agathos.be'
+};
+var uid=0;
+function gold(id){ return '<linearGradient id="'+id+'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE59A"/><stop offset="1" stop-color="#FFC838"/></linearGradient><linearGradient id="'+id+'b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A90F"/><stop offset="1" stop-color="#C48A04"/></linearGradient>'; }
+function shield(){
+  var id='gs'+(++uid), body='M70 14l46 17v35c0 33-21 54-46 66-25-12-46-33-46-66V31z';
+  return '<svg class="gg-shield" viewBox="0 0 140 150" fill="none" aria-hidden="true"><defs>'+gold(id)+'</defs>'+
+    '<path d="'+body+'" fill="url(#'+id+'b)" transform="translate(0 8)"/>'+
+    '<path d="'+body+'" fill="url(#'+id+'a)"/>'+
+    '<path d="M70 27l34 12.5v26.5c0 25-15.5 41-34 50.5-18.5-9.5-34-25.5-34-50.5V39.5z" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/>'+
+    '<path d="M51 70l13 13 26-28" stroke="#12275E" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<ellipse cx="48" cy="40" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-30 48 40)"/>'+
+    '<path d="M124 18l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" fill="#37B9FF"/><path d="M14 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC838"/><circle cx="20" cy="30" r="3" fill="#FFC838" opacity=".8"/>'+
+  '</svg>';
+}
+function icCalendar(){
+  var id='gc'+(++uid);
+  return '<svg class="gg-shield" viewBox="0 0 90 90" fill="none" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3F6FB"/></linearGradient></defs>'+
+    '<rect x="18" y="22" width="62" height="60" rx="12" fill="#BFD1F0"/>'+
+    '<rect x="12" y="16" width="62" height="60" rx="12" fill="url(#'+id+')" stroke="#E6ECF7"/>'+
+    '<path d="M12 28a12 12 0 0 1 12-12h38a12 12 0 0 1 12 12v6H12z" fill="#12275E"/>'+
+    '<rect x="25" y="9" width="7" height="16" rx="3.5" fill="#37B9FF"/><rect x="54" y="9" width="7" height="16" rx="3.5" fill="#37B9FF"/>'+
+    '<text x="43" y="66" text-anchor="middle" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="900" font-size="26" fill="#12275E">12</text>'+
+    '<path d="M82 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFC838"/></svg>';
+}
+function icGlobe(){
+  var id='gl'+(++uid);
+  return '<svg class="gg-shield" viewBox="0 0 90 90" fill="none" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD3FF"/><stop offset="1" stop-color="#37B9FF"/></linearGradient></defs>'+
+    '<circle cx="42" cy="50" r="31" fill="#1FA9F5"/><circle cx="42" cy="45" r="31" fill="url(#'+id+')"/>'+
+    '<g stroke="#fff" stroke-width="2.5" opacity=".85"><ellipse cx="42" cy="45" rx="13" ry="31"/><path d="M11 45h62M16 30h52M16 60h52"/></g>'+
+    '<ellipse cx="27" cy="25" rx="7" ry="4" fill="#fff" opacity=".5" transform="rotate(-30 27 25)"/>'+
+    '<path d="M70 12c-6 0-10.5 4.5-10.5 10.2C59.5 29.5 70 38 70 38s10.5-8.5 10.5-15.8C80.5 16.5 76 12 70 12z" fill="#E9A90F" transform="translate(0 3)"/>'+
+    '<path d="M70 12c-6 0-10.5 4.5-10.5 10.2C59.5 29.5 70 38 70 38s10.5-8.5 10.5-15.8C80.5 16.5 76 12 70 12z" fill="#FFC838"/>'+
+    '<circle cx="70" cy="22" r="4" fill="#12275E"/></svg>';
+}
+var CLOSE='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+var MAIL='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3 5.5l7 5.5 7-5.5"/></svg>';
+
+/* ---------- info window: the version 2 home page banner, opened from the project page badge ---------- */
+function infoWindow(open){
+  return '<div class="gg-win'+(open?'':' is-inline')+'"'+(open?' role="dialog" aria-modal="true" aria-labelledby="gg-win-t"':'')+'>'+
+    (open?'<button class="gg-win-x" type="button" data-act="winClose" aria-label="Close">'+CLOSE+'</button>':'<span class="gg-win-x" aria-hidden="true">'+CLOSE+'</span>')+
+    '<div class="gg-win-main">'+
+      '<div class="top"><div class="fig gg-float">'+shield()+'</div><h2'+(open?' id="gg-win-t"':'')+'>'+COPY.title+'</h2></div>'+
+      '<p>'+COPY.intro+'</p>'+
+      '<div class="big"><b>100%</b><span>of your donation is refunded if a project is found to be fraudulent.</span></div>'+
+    '</div>'+
+    '<div class="gg-win-side">'+
+      '<div class="gg-point"><div class="ic">'+icCalendar()+'</div><div><h3>'+COPY.months[0]+'</h3><p>'+COPY.months[1]+'</p></div></div>'+
+      '<div class="gg-point"><div class="ic">'+icGlobe()+'</div><div><h3>'+COPY.where[0]+'</h3><p>'+COPY.where[1]+'</p></div></div>'+
+    '</div>'+
+    '<div class="gg-win-foot">'+MAIL+'<span>Have a question or need a refund? Contact us at <a href="mailto:'+COPY.mail+'">'+COPY.mail+'</a>.</span></div>'+
+  '</div>';
+}
+
+/* ---------- state ---------- */
+var S={tiers:'5', view:'desktop', child:false, open:false, booted:false, amt:'', tier:0, other:'', pay:'', sheet:false};
+
+/* ---------- money: whole cents, so the parts always add up ---------- */
+function num(s){ var x=parseFloat(s); return isFinite(x) && x>0 ? x : 0; }
+function amtCents(){ return Math.round(num(S.amt)*100); }
+function pctOf(i){ return TIERS[S.tiers][i]; }
+function lgCents(){
+  if(S.tier==='other') return Math.round(num(S.other)*100);
+  return Math.round(num(S.amt)*pctOf(S.tier));
+}
+function totalCents(){ return amtCents()+lgCents(); }
+/* S$105, S$1.85, S$1,250: whole dollars without decimals, as production writes them */
+function money(c){
+  var x=c/100;
+  return 'S$'+(c%100===0 ? x.toLocaleString('en-SG') : x.toLocaleString('en-SG',{minimumFractionDigits:2, maximumFractionDigits:2}));
+}
+function ready(){ return amtCents()>0 && !!S.pay; }
+/* typing: digits and one point, two decimals at most */
+function clean(v){
+  v=String(v).replace(/[^\d.]/g,'');
+  var i=v.indexOf('.');
+  if(i>=0) v=v.slice(0,i+1)+v.slice(i+1).replace(/\./g,'').slice(0,2);
+  return v.replace(/^0+(?=\d)/,'');
+}
+
+/* ---------- project page: the one in /task219, copied as it is (its script keeps it private).
+   Give opens the Donate panel; the badge opens the info window, as in /task219. ---------- */
+function ggMini(){
+  return '<a class="pp-ggm" href="#" data-act="winOpen" aria-haspopup="dialog"><span class="ic">'+shieldFlat()+'</span>'+
+    '<div><b>'+GG.title+'</b><p>'+GG.text+'</p><span class="more">Learn more'+IC.right+'</span></div></a>';
+}
+function project(){
+  var donations=[['S$100','29/10/2026'],['S$215','28/10/2026'],['S$200','28/10/2026']];
+  return '<div class="pp"><div class="pp-inner">'+
+    '<nav class="pp-crumb" aria-label="Breadcrumb"><a href="home.html" aria-label="Home">'+IC.home+'</a>'+IC.crumb+'<a href="home.html#causes">Support a Cause</a>'+IC.crumb+'<span>Sayang Kalimantan 2026</span></nav>'+
+    '<div class="pp-cols"><div class="pp-left">'+
+      '<div class="pp-media"><img src="assets/img/task237/slide-kalimantan.png" alt="Help Kalimantan Breathe and Fight the Fires"></div>'+
+      '<div class="pp-head"><h1>Sayang Kalimantan 2026</h1>'+
+        '<div class="pp-by">by <img src="assets/img/task219/avatar-wally.png" alt=""><span>wallytham</span></div>'+
+        '<div class="pp-acts"><a href="#">'+IC.bookmark+'Bookmark</a><a href="#">'+IC.share+'Share</a></div>'+
+        '<div class="pp-chips"><span class="pp-chip hum"><img src="assets/img/task219/icon-humanitarian.png" alt="">Humanitarian</span><span class="pp-chip trust"><img src="assets/img/task219/icon-trustmark.png" alt="">agathos Trustmark</span></div></div>'+
+      '<div class="pp-tabs"><span class="on">Project</span><span>Updates</span><span>Contributions</span></div>'+
+      '<div class="pp-sec intro"><div class="lbl">Introduction</div>'+
+        '<h3>We’re suffering from the haze in Singapore, but there are those in greater danger.</h3>'+
+        '<p>The conditions in Kalimantan are deadly.</p>'+
+        '<p><b>PM 2.5</b> levels have been over <b>1000</b> regularly for weeks due to the fires.</p>'+
+        '<p><b>RISKS</b>: Children and the elderly are most vulnerable to toxic exposure that can lead to strokes, trigger respiratory issues and increase risks of cancer and heart disease.</p>'+
+        '<h3>Let’s be a good neighbour and help them.</h3>'+
+        '<p><b>Please adopt a Place of Safety for $700. We aim to build 40 more haze shelters to protect the vulnerable.</b></p></div>'+
+      '<div class="pp-sec bg"><div class="lbl">Background &amp; Context</div>'+
+        '<p>Wally &amp; his team at Big Red Button have been pioneering the work of Haze Shelters in Indonesia since 2015. With our partner, Ranu Welum Foundation, we have 23 shelters in operation. In total we are taking care of up to 600 individuals at any given time.</p></div>'+
+    '</div><div class="pp-right">'+
+      '<div class="pp-give">'+
+        '<div class="days">'+IC.clock+'<span><b>33 days</b> to go</span></div>'+
+        '<div class="row"><div class="raised"><b>S$73,612</b><span>Raised</span></div><div class="donors">'+IC.person+'<b>243</b></div></div>'+
+        '<div class="pct">92.02% of S$80,000</div><div class="track"><i style="width:92.02%"></i></div>'+
+        '<a class="give" href="#/donate" data-act="give">Give</a>'+
+        '<div class="brk"><span>Breakdown of total raised</span>'+IC.down+'</div>'+
+      '</div>'+ggMini()+
+      '<div class="pp-card pp-recent"><h3>Recent Donations</h3>'+donations.map(function(d){
+        return '<div class="don"><span class="av">'+IC.guest+'</span><div><b>guest</b><span class="amt">'+d[0]+'</span></div><span class="dt">'+d[1]+'</span></div>';
+      }).join('')+'<a class="more" href="#">Show More</a></div>'+
+      '<div class="pp-card pp-who"><h3>Who We Are</h3><div class="pro"><img src="assets/img/task219/avatar-wally.png" alt=""><div><b>Wally Tham</b><span>@wallytham</span></div></div>'+
+        '<p>Wally Tham is an intervention designer, filmmaker and organisational development practitioner whose work focuses on communities, humanitarian issues and social change.</p></div>'+
+    '</div></div>'+
+  '</div></div>';
+}
+
+/* ---------- the Donate panel ----------
+   Desktop: two columns. Left, what the donor gives to and the totals with Continue; right, the amount,
+   the love gift and the payment method. Phone: one column, the total and Continue stay at the bottom. */
+function tierCard(i){
+  var on=S.tier===i;
+  return '<button type="button" class="dn-tier'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-act="tier" data-i="'+i+'">'+
+    '<span class="dot" aria-hidden="true"></span>'+
+    '<span class="tt"><span class="big" data-big="'+i+'"></span><span class="pct" data-pct="'+i+'"></span></span>'+
+    '<span class="why">'+WHY[i]+'</span></button>';
+}
+/* payment method. Desktop: a short list, one line each, so another method only adds a line (option A).
+   Phone: one line that opens "Select Payment Method" from the bottom, with production's words (option B). */
+var PAY=[
+  {v:'card', name:'Credit card', ic:'card', note:'', logos:[['mastercard','Mastercard'],['visa','Visa'],['amex','American Express'],['unionpay','UnionPay'],['jcb','JCB']]},
+  {v:'paynow', name:'PayNow', ic:'qr', note:'For Singapore Only', logos:[['paynow','PayNow']]}
+];
+function payRow(m){
+  var on=S.pay===m.v;
+  return '<button type="button" class="dn-pm'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" data-act="pay" data-v="'+m.v+'">'+
+    '<span class="dot" aria-hidden="true"></span><span class="pm-ic">'+IC[m.ic]+'</span>'+
+    '<span class="pm-n"><span class="nm">'+m.name+'</span><small>'+(m.note ? m.note+' · ' : '')+'Powered By <b>AXS</b></small></span>'+
+    '<span class="logos">'+m.logos.map(function(l){ return '<img'+(l[0]==='paynow'?' class="pn"':'')+' src="assets/img/task237/pay-'+l[0]+'.png" alt="'+l[1]+'">'; }).join('')+'</span></button>';
+}
+function payList(){ return PAY.map(payRow).join(''); }
+function paySum(){
+  var m=PAY.filter(function(x){ return x.v===S.pay; })[0];
+  if(!m) return '<span class="ph">Click here to select payment method</span>';
+  return '<span class="pm-ic">'+IC[m.ic]+'</span><span class="pm-n"><span class="nm">'+m.name+'</span><small>Powered By <b>AXS</b></small></span><span class="chg">Change'+IC.right+'</span>';
+}
+function panel(){
+  var other=S.tier==='other';
+  return '<div class="dn-wrap" data-act="scrim"><div class="dn" role="dialog" aria-modal="true" aria-labelledby="dn-t">'+
+    '<div class="dn-hd"><h2 id="dn-t">Donate</h2><button class="dn-x" type="button" data-act="close" aria-label="Close">'+IC.close+'</button></div>'+
+    '<div class="dn-body">'+
+      '<aside class="dn-side">'+
+        '<div class="dn-art"><img src="'+PROJECT.art+'" alt=""></div>'+
+        '<div class="dn-proj"><b>'+PROJECT.name+'</b><span class="by">by <img src="'+PROJECT.avatar+'" alt="">'+PROJECT.by+'</span></div>'+
+        '<div class="dn-gg"><span class="ic">'+shieldFlat()+'</span><div><b>'+GG.title+'</b><p>'+GG.text+'</p></div></div>'+
+      '</aside>'+
+      '<div class="dn-main">'+
+        '<section class="dn-sec"><label class="dn-lbl" for="dn-amt">Donation Amount</label>'+
+          '<div class="dn-amt"><span class="cur">S$</span><input id="dn-amt" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount" value="'+h(S.amt)+'"></div></section>'+
+        '<section class="dn-sec"><div class="dn-lbl" id="dn-lg-l">Love Gift to Agathos</div>'+
+          '<div class="dn-lg"><div class="dn-team"><img src="assets/img/home/team.jpg" alt="The Agathos team"><p>Join us in supporting more partners, <span class="nw">with no platform fees.</span></p></div>'+
+          '<div class="dn-tiers" role="radiogroup" aria-labelledby="dn-lg-l">'+[0,1,2].map(tierCard).join('')+
+            '<button type="button" class="dn-tier other'+(other?' on':'')+'" role="radio" aria-checked="'+other+'" data-act="tierOther">'+
+              '<span class="dot" aria-hidden="true"></span><span class="tt"><span class="lbl">Other Amount</span></span></button>'+
+          '</div>'+
+          /* the amount field drops in under the four options only once Other Amount is chosen */
+          '<div class="dn-oin" id="dn-oin"'+(other?'':' hidden')+'><span class="cur">S$</span><input id="dn-other" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="Enter amount" value="'+h(S.other)+'"></div>'+
+          '<p class="dn-why" id="dn-why" aria-live="polite"></p></div></section>'+
+        '<section class="dn-sec"><div class="dn-lbl" id="dn-pay-l">Payment Method</div>'+
+          '<div class="dn-pay inl" role="radiogroup" aria-labelledby="dn-pay-l">'+payList()+'</div>'+
+          '<button type="button" class="dn-paysum" id="dn-paysum" data-act="sheetOpen" aria-haspopup="dialog"></button>'+
+        '</section>'+
+      '</div>'+
+      '<div class="dn-foot">'+
+        '<dl class="dn-sum"><div class="r"><dt>Donation Amount</dt><dd id="dn-s-amt"></dd></div>'+
+          '<div class="r"><dt>Love Gift to Agathos</dt><dd id="dn-s-lg"></dd></div>'+
+          '<div class="t"><dt>Total Donation</dt><dd id="dn-s-tot"></dd></div></dl>'+
+        '<button class="dn-go" type="button" data-act="go" id="dn-go">Continue</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="dn-sheet">'+
+      '<div class="dn-sheet-bd" data-act="sheetClose"></div>'+
+      '<div class="dn-sheet-in" role="dialog" aria-modal="true" aria-labelledby="dn-sheet-t">'+
+        '<div class="dn-sheet-hd"><h3 id="dn-sheet-t">Select Payment Method</h3><button class="dn-x" type="button" data-act="sheetClose" aria-label="Close">'+IC.close+'</button></div>'+
+        '<div class="dn-pay sh" role="radiogroup" aria-labelledby="dn-sheet-t">'+payList()+'</div>'+
+      '</div>'+
+    '</div>'+
+  '</div></div>';
+}
+/* the parts that follow the amount, the tier and the payment method; the inputs keep focus while typing */
+function update(){
+  var root=document.getElementById('t37-dn'); if(!root || !S.open) return;
+  var a=amtCents();
+  [0,1,2].forEach(function(i){
+    var big=root.querySelector('[data-big="'+i+'"]'), pct=root.querySelector('[data-pct="'+i+'"]');
+    big.textContent=a ? money(Math.round(num(S.amt)*pctOf(i))) : pctOf(i)+'%';
+    pct.textContent=a ? pctOf(i)+'%' : '';
+    pct.hidden=!a;
+  });
+  root.querySelectorAll('.dn-tier').forEach(function(el){
+    var on=el.getAttribute('data-act')==='tierOther' ? S.tier==='other' : S.tier===+el.getAttribute('data-i');
+    el.classList.toggle('on', on); el.setAttribute('aria-checked', on);
+  });
+  root.querySelectorAll('.dn-pm').forEach(function(el){
+    var on=S.pay===el.getAttribute('data-v'); el.classList.toggle('on', on); el.setAttribute('aria-checked', on);
+  });
+  document.getElementById('dn-s-amt').textContent=money(a);
+  document.getElementById('dn-s-lg').textContent=money(lgCents());
+  document.getElementById('dn-s-tot').textContent=money(totalCents());
+  document.getElementById('dn-go').disabled=!ready();
+  /* phone: the cards show the amount only; the line of the chosen tier sits once under them */
+  document.getElementById('dn-oin').hidden=S.tier!=='other';
+  var w=document.getElementById('dn-why'); w.textContent=S.tier==='other' ? '' : WHY[S.tier]; w.hidden=S.tier==='other';
+  var ps=document.getElementById('dn-paysum'); ps.innerHTML=paySum(); ps.classList.toggle('empty', !S.pay);
+  root.querySelector('.dn').classList.toggle('sheet', !!S.sheet);
+}
+
+/* ---------- review bar ---------- */
+function review(){
+  var t=function(k, label){ return '<button type="button" data-act="tiers" data-v="'+k+'" aria-pressed="'+(S.tiers===k)+'"'+(S.tiers===k?' class="on"':'')+'>'+label+'</button>'; };
+  var v=function(k, label){ return '<a href="#/'+(k==='phone'?'phone':'')+q()+'"'+(S.view===k?' class="on"':'')+'>'+label+'</a>'; };
+  return '<span class="t">Task #237</span><span class="s">Love gift tiers in Donate</span>'+
+    '<div class="t37-seg" role="group" aria-label="Love gift tiers"><span class="lbl">Tiers</span>'+t('5','5 · 10 · 15%')+t('10','10 · 15 · 20%')+'</div>'+
+    '<nav class="t37-seg" aria-label="View"><span class="lbl">View</span>'+v('desktop','Desktop')+v('phone','Phone')+'</nav>';
+}
+function phones(){
+  return '<div class="t37-phones">'+
+    '<figure class="t37-phone"><iframe src="task237.html#/m'+q()+'" title="Project page on a phone"></iframe><figcaption>Project page</figcaption></figure>'+
+    '<figure class="t37-phone"><iframe src="task237.html#/m/donate'+q()+'" title="Donate on a phone, S$100 entered"></iframe><figcaption>Donate, S$100 entered</figcaption></figure>'+
+  '</div>';
+}
+function q(){ return S.tiers==='10' ? '?tiers=10' : ''; }
+
+/* ---------- routing and render ---------- */
+function route(){
+  var parts=location.hash.replace(/^#\/?/,'').split('?'), path=parts[0], query=parts[1]||'';
+  S.tiers=/(?:^|&)tiers=10(?:&|$)/.test(query) ? '10' : '5';
+  S.child=/^m(\/|$)/.test(path);
+  S.view=path==='phone' ? 'phone' : 'desktop';
+  var open=/(^|\/)donate$/.test(path);
+  /* the second phone frame loads with S$100 entered; opening the panel from Give starts empty, as production */
+  if(open && !S.open){ S.amt=S.child && !S.booted ? '100' : ''; S.tier=0; S.other=''; S.pay=''; S.sheet=false; }
+  S.booted=true;
+  S.open=open && S.view!=='phone';
+}
+var lastFocus=null;
+function render(){
+  route();
+  document.documentElement.classList.toggle('t37-child', S.child);
+  var rv=document.getElementById('t37-review');
+  rv.innerHTML=S.child ? '' : review();
+  document.getElementById('t37').innerHTML=S.view==='phone' ? phones() : project();
+  var dn=document.getElementById('t37-dn'), was=!!dn.firstChild;
+  dn.innerHTML=S.open ? panel() : '';
+  document.documentElement.classList.toggle('t37-lock', S.open);
+  if(S.open){
+    update();
+    if(!was){ lastFocus=document.activeElement; var f=document.getElementById('dn-amt'); if(f && !S.child) f.focus(); }
+  } else if(was && lastFocus && lastFocus.focus){ lastFocus.focus(); }
+}
+function go(path){ location.hash='#/'+path+q(); }
+
+var winOpen=false, opener=null, winHost=document.createElement('div');
+document.body.appendChild(winHost);
+function renderWin(){
+  winHost.innerHTML = winOpen ? '<div class="gg-win-wrap" data-act="winBackdrop">'+infoWindow(true)+'</div>' : '';
+  document.documentElement.classList.toggle('gg-lock', winOpen);
+}
+function openWin(from){ opener=from||null; winOpen=true; renderWin(); var x=document.querySelector('.gg-win-x'); if(x) x.focus(); }
+function closeWin(){ winOpen=false; renderWin(); if(opener && opener.focus) opener.focus(); opener=null; }
+
+var toastT;
+function toast(msg){ var t=document.getElementById('t37-toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('show'); }, 2400); }
+
+var ACT={
+  give:function(){ go(S.child ? 'm/donate' : 'donate'); },
+  close:function(){ go(S.child ? 'm' : ''); },
+  scrim:function(t, ev){ if(ev.target===t) ACT.close(); },
+  tier:function(t){ S.tier=+t.getAttribute('data-i'); update(); },
+  tierOther:function(){ S.tier='other'; update(); document.getElementById('dn-other').focus(); },
+  pay:function(t){ var was=S.sheet; S.pay=t.getAttribute('data-v'); S.sheet=false; update(); if(was) document.getElementById('dn-paysum').focus(); },
+  /* the sheet is still sliding in from below: a plain focus() would scroll the panel behind it (overflow:hidden still scrolls) */
+  sheetOpen:function(){ S.sheet=true; update(); var x=document.querySelector('.dn-sheet .dn-x'); if(x) x.focus({preventScroll:true}); },
+  sheetClose:function(){ S.sheet=false; update(); document.getElementById('dn-paysum').focus(); },
+  go:function(){ if(ready()) toast('Opens the AXS payment page, as today'); },
+  winOpen:openWin,
+  winClose:closeWin,
+  winBackdrop:function(t, ev){ if(ev.target===t) closeWin(); },
+  tiers:function(t){
+    var k=t.getAttribute('data-v');
+    location.hash=location.hash.split('?')[0]+(k==='10' ? '?tiers=10' : '');
+  }
+};
+document.addEventListener('click', function(ev){
+  var t=ev.target.closest('[data-act]');
+  if(t && ACT[t.getAttribute('data-act')]){
+    if(t.tagName==='A') ev.preventDefault();
+    ACT[t.getAttribute('data-act')](t, ev); return;
+  }
+  /* placeholder links in the nav, page and footer would clear the route */
+  var a=ev.target.closest('a'); if(a && a.getAttribute('href')==='#') ev.preventDefault();
+});
+document.addEventListener('input', function(ev){
+  if(ev.target.id==='dn-amt'){ var v=clean(ev.target.value); if(v!==ev.target.value) ev.target.value=v; S.amt=v; update(); }
+  if(ev.target.id==='dn-other'){ var o=clean(ev.target.value); if(o!==ev.target.value) ev.target.value=o; S.other=o; S.tier='other'; update(); }
+});
+document.addEventListener('focusin', function(ev){ if(ev.target.id==='dn-other' && S.tier!=='other'){ S.tier='other'; update(); } });
+document.addEventListener('keydown', function(ev){
+  if(ev.key!=='Escape') return;
+  if(winOpen) closeWin(); else if(S.open && S.sheet) ACT.sheetClose(); else if(S.open) ACT.close();
+});
+window.addEventListener('hashchange', render);
+
+/* nav (same behaviour as the homepage) */
+(function(){
+  var nav=document.getElementById('nav');
+  nav.addEventListener('click', function(ev){
+    var b=ev.target.closest('.burger'); if(!b) return;
+    var open=nav.classList.toggle('open'); b.setAttribute('aria-expanded', open?'true':'false');
+  });
+})();
+
+/* for the node check */
+window.T37={S:S, TIERS:TIERS, WHY:WHY, money:money, lgCents:lgCents, totalCents:totalCents, amtCents:amtCents, ready:ready, clean:clean, panel:panel, project:project, update:update, render:render};
+render();
+})();
