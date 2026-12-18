@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agathos redesign concept · Donate</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<link rel="stylesheet" href="assets/redesign-donate.css">
+</head>
+<body class="rd">
+<div id="rd-app"></div>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;padding:24px">This concept page needs JavaScript to render.</p></noscript>
+
+<!-- Page markup. Template syntax is described at the top of assets/redesign.js. -->
+<script type="text/html" id="rd-page">
+<div class="agx gv">
+  <div class="bk" aria-hidden="true">
+    <div class="bk-hd"><img src="assets/img/redesign/agathos-logo.png" alt=""><span>Support a Cause</span><span>Join an Event</span><span>About Us</span><span>News Highlights</span><span>FAQ</span></div>
+    <div class="bk-in">
+      <div class="bk-ph"><img src="assets/img/redesign/nepal-flood-town.jpg" alt=""></div>
+      <div class="bk-t">Nepal Flash Flood Relief Program</div>
+    </div>
+  </div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="stage">
+    <div class="pv">
+      <b>Concept preview. These switches are not part of the design.</b>
+      <span class="pvg"><i>Account</i><button class="{{guestCls}}" onClick="{{setGuest}}" aria-pressed="{{guest}}">Guest</button><button class="{{userCls}}" onClick="{{setUser}}" aria-pressed="{{user}}">Signed in</button></span>
+      <span class="pvg"><i>Tax-deductible</i><button class="{{taxOnCls}}" onClick="{{setTaxOn}}" aria-pressed="{{taxOn}}">On</button><button class="{{taxOffCls}}" onClick="{{setTaxOff}}" aria-pressed="{{taxOff}}">Off</button></span>
+    </div>
+    <section class="panel" role="dialog" aria-label="{{title}}">
+      <header class="{{phdCls}}">
+        <rd-if value="{{canBack}}">
+          <button class="ib" onClick="{{back}}" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5L7 10l5.500 5.500" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </rd-if>
+        <h2>{{title}}</h2>
+        <a class="ib" href="redesign-project.html" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></a>
+      </header>
+      <div class="pbody">
+        <div class="pmain">
+          <rd-if value="{{isForm}}">
+            <div class="mproj">
+              <span class="th"><img src="assets/img/redesign/nepal-flood-town.jpg" alt=""></span>
+              <span><span class="sname" style="display:block">Nepal Flash Flood Relief Program</span><span class="sby"><span>by</span><img src="assets/img/redesign/owner-nepal.jpg" alt=""><b>NCF Nepal</b></span></span>
+            </div>
+            <div class="blk">
+              <label class="fd">
+                <span class="fl">Donation Amount</span>
+                <span class="{{amtCls}}"><span>S$</span><input type="text" inputmode="decimal" value="{{amount}}" placeholder="Enter amount" onChange="{{setAmount}}" aria-label="Donation Amount in Singapore dollars"></span>
+              </label>
+              <rd-if value="{{errAmount}}">
+                <p class="err" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>Enter a donation amount to continue.</span></p>
+              </rd-if>
+              <rd-if value="{{taxNone}}">
+                <p class="hint"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 3.500h12v15l-2-1.500-2 1.500-2-1.500-2 1.500-2-1.500-2 1.500z" stroke="#354FA2" stroke-width="1.700" stroke-linejoin="round"/><path d="M8 8h6M8 11.500h4" stroke="#354FA2" stroke-width="1.700" stroke-linecap="round"/></svg><span>Gifts of <b>{{minText}} or more</b> to this project qualify for tax deduction.</span></p>
+              </rd-if>
+              <rd-if value="{{taxBelow}}">
+                <p class="hint warn"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="8.500" stroke="#354FA2" stroke-width="1.700"/><path d="M11 10v5" stroke="#354FA2" stroke-width="1.800" stroke-linecap="round"/><circle cx="11" cy="7" r="1.100" fill="#354FA2"/></svg><span><b>Add {{taxGap}} more to qualify for tax deduction.</b> The minimum for this project is {{minText}}.</span></p>
+              </rd-if>
+              <rd-if value="{{taxOk}}">
+                <p class="hint ok"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="9.500" fill="#354FA2"/><path d="M6.800 11.300l2.800 2.800 5.600-6" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>This gift qualifies for tax deduction.</b> The minimum for this project is {{minText}}.</span></p>
+              </rd-if>
+            </div>
+            <div class="blk">
+              <span class="fl">Love Gift to Agathos</span>
+              <button class="row" onClick="{{openDrawer}}" aria-label="Change Love Gift to Agathos">
+                <b>{{lgMain}}</b>
+                <rd-if value="{{hasLgChip}}"><i class="pc">{{lgChip}}</i></rd-if>
+                <span class="chg">Change <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 2.500L9.500 7 5 11.500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <p class="note">Join us in supporting more partners, with no platform fees.</p>
+            </div>
+            <div class="blk">
+              <span class="fl">Payment Method</span>
+              <div class="od">
+                <rd-for list="{{pays}}" as="p">
+                  <button class="{{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}">
+                    <span class="dot"><i></i></span>
+                    <span class="ot"><b>{{p.name}}</b><small>{{p.pre}}Powered By <em>AXS</em></small></span>
+                    <span class="lg"><rd-if value="{{p.isCard}}"><span class="logos"><img src="assets/img/redesign/pay-mastercard.png" alt="Mastercard"><img src="assets/img/redesign/pay-visa.png" alt="Visa"><img src="assets/img/redesign/pay-amex.png" alt="American Express"><img src="assets/img/redesign/pay-unionpay.png" alt="UnionPay"><img src="assets/img/redesign/pay-jcb.png" alt="JCB"></span></rd-if>
+                    <rd-if value="{{p.isPaynow}}"><span class="logos"><img class="wide" src="assets/img/redesign/pay-paynow.png" alt="PayNow"></span></rd-if></span>
+                  </button>
+                </rd-for>
+              </div>
+              <div class="om">
+                <rd-if value="{{payNone}}">
+                  <button class="{{payRowCls}}" onClick="{{openPay}}">Click here to select payment method</button>
+                </rd-if>
+                <rd-if value="{{payChosen}}">
+                  <button class="row" onClick="{{openPay}}" aria-label="Change payment method">
+                    <span class="ot"><b>{{payName}}</b><small>{{payPre}}Powered By <em>AXS</em></small></span>
+                    <span class="chg">Change <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 2.500L9.500 7 5 11.500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  </button>
+                </rd-if>
+              </div>
+              <rd-if value="{{errPay}}">
+                <p class="err" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>Choose a payment method to continue.</span></p>
+              </rd-if>
+            </div>
+          </rd-if>
+          <rd-if value="{{isClaim}}">
+            <div class="claim">
+              <div class="cl-art"><svg class="dl" viewBox="0 0 120 110" fill="none" stroke="#354FA2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M34 14 l50 -2 l2 78 l-9 -6 l-9 7 l-9 -7 l-9 7 l-9 -7 l-8 6 z" fill="#F7CE54" stroke="none"/><path d="M28 9 l52 -2 l2 80 l-9 -7 l-9 7 l-9 -7 l-9 7 l-9 -7 l-9 7 z" fill="#FFFFFF"/><path d="M39 26 l30 -1 M39 39 l30 -1 M39 52 l17 0" stroke-width="2.2"/><circle cx="89" cy="77" r="18" fill="#5FB5F9" stroke="none"/><path d="M86 56 c-12 0 -20 9 -19 20 c1 11 10 18 20 17 c11 -1 18 -10 17 -20 c-1 -10 -9 -17 -21 -16"/><path d="M76 75 l8 8 l13 -15" stroke-width="3"/><path d="M104.0 24.0 l-4.8 -7.2 M111.2 21.6 l0.8 -8.8 M117.6 25.6 l6.4 -5.6"/></svg></div>
+              <div class="cl-box">
+                <h3>Your donation is eligible for tax deduction</h3>
+                <p>Enter your full name and tax reference number exactly as they appear on your NRIC/FIN</p>
+              </div>
+              <p class="inf"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="9.500" fill="#354FA2"/><path d="M11 10v5.200" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="6.800" r="1.200" fill="#FFFFFF"/></svg><span>Tax deductions apply to <b>Singapore taxpayers</b> only (NRIC/FIN holders).</span></p>
+              <div class="acts">
+                <button class="btn btn-p" onClick="{{apply}}">Apply for Tax Deduction</button>
+                <button class="btn btn-o" onClick="{{noThanks}}">No Thanks, Continue</button>
+              </div>
+            </div>
+          </rd-if>
+          <rd-if value="{{isDetails}}">
+            <div class="om">
+              <div class="recap">
+                <div class="sr"><span>Donation Amount</span><b>{{amountText}}</b></div>
+                <div class="sr"><span>Love Gift to Agathos</span><b>{{lgText}}</b></div>
+                <div class="sr"><span>Payment Method</span><b>{{payName}}</b></div>
+                <div class="st"><span>Total Donation</span><b>{{totalText}}</b></div>
+                <div class="tagl"><span class="tag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#354FA2"/><path d="M4.800 8.200l2.100 2.100 4.200-4.500" stroke="#FFFFFF" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>Tax-deductible</span></div>
+              </div>
+            </div>
+            <ul class="nl">
+              <li><span class="ni b"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 7.200v4.300" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/><circle cx="8" cy="4.400" r="1.150" fill="currentColor"/></svg></span><span>Fill in your details below for your donation to be recorded for tax deduction.</span></li>
+              <li><span class="ni y"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="3.200" width="12" height="10.800" rx="2.200" stroke="currentColor" stroke-width="1.600"/><path d="M2 6.800h12M5.200 1.600v3M10.800 1.600v3" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg></span><span>Each payment’s tax year depends on its charge date. Payments near the Dec/Jan cutoff may fall under different Years of Assessment.</span></li>
+            </ul>
+            <label class="fd">
+              <span class="fl">Full name (as per NRIC/FIN)</span>
+              <input class="{{nameCls}}" type="text" value="{{name}}" placeholder="Enter full name (as per NRIC/FIN)" onChange="{{setName}}">
+            </label>
+            <rd-if value="{{errName}}">
+              <p class="err" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>Enter your full name as it appears on your NRIC/FIN.</span></p>
+            </rd-if>
+            <rd-if value="{{okName}}"><span class="help">Must match your NRIC/FIN exactly.</span></rd-if>
+            <label class="fd" style="margin-top:20px">
+              <span class="fl">NRIC/FIN</span>
+              <input class="{{nricCls}}" type="text" value="{{nric}}" placeholder="Enter NRIC/FIN" onChange="{{setNric}}">
+            </label>
+            <rd-if value="{{errNric}}">
+              <p class="err" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>{{nricMsg}}</span></p>
+            </rd-if>
+            <span class="help">Used only for your donation’s tax deduction records and will never be shown publicly.</span>
+            <rd-if value="{{guest}}">
+              <label class="fd" style="margin-top:20px">
+                <span class="fl">Email</span>
+                <input class="{{emailCls}}" type="email" value="{{email}}" placeholder="Enter email address" onChange="{{setEmail}}">
+              </label>
+              <rd-if value="{{errEmailD}}">
+                <p class="err" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>{{emailMsg}}</span></p>
+              </rd-if>
+            </rd-if>
+            <div class="cks">
+              <div class="ckw">
+                <label class="{{consentCls}}"><input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}"><span>I confirm this information is accurate and consent to its use for my tax deduction</span></label>
+                <rd-if value="{{errConsent}}">
+                  <p class="err" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>Tick this box so your donation can be recorded for tax deduction.</span></p>
+                </rd-if>
+              </div>
+              <div class="ckw">
+                <label class="ck"><input type="checkbox" checked="{{updates}}" onChange="{{toggleUpdates}}"><span>I want to stay updated about the project and its developments.</span></label>
+              </div>
+            </div>
+          </rd-if>
+          <rd-if value="{{isEmail}}">
+            <div class="om">
+              <div class="recap">
+                <div class="sr"><span>Donation Amount</span><b>{{amountText}}</b></div>
+                <div class="sr"><span>Love Gift to Agathos</span><b>{{lgText}}</b></div>
+                <div class="sr"><span>Payment Method</span><b>{{payName}}</b></div>
+                <div class="st"><span>Total Donation</span><b>{{totalText}}</b></div>
+              </div>
+            </div>
+            <p class="lead">We require your email address to notify you when your donation has been confirmed. We value your privacy and will not share your information with any third parties.</p>
+            <label class="fd">
+              <span class="fl">Email</span>
+              <input class="{{emailECls}}" type="email" value="{{email}}" placeholder="Enter your email" onChange="{{setEmail}}">
+            </label>
+            <rd-if value="{{errEmailE}}">
+              <p class="err" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>{{emailMsg}}</span></p>
+            </rd-if>
+            <div class="cks">
+              <div class="ckw">
+                <label class="ck"><input type="checkbox" checked="{{updates}}" onChange="{{toggleUpdates}}"><span>I want to stay updated about the project and its developments.</span></label>
+              </div>
+            </div>
+          </rd-if>
+          <rd-if value="{{isPay}}">
+            <div class="pay">
+              <div class="art"><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 8 l19 7 l-1 16 c-1 12 -8 19 -18 23 c-10 -4 -17 -12 -17 -24 l0 -15 z" fill="#F7CE54" stroke="none"/><path d="M27 5 l20 7 l-1 17 c-1 12 -8 19 -19 23 c-10 -4 -17 -11 -17 -24 l1 -16 z"/><path d="M19 27 l6 7 l12 -14" stroke-width="3"/></svg></div>
+              <h3>Next, you pay on the AXS page</h3>
+              <p>{{payLine}}</p>
+              <small>This concept stops here. The AXS payment page is outside the redesign.</small>
+              <button class="btn btn-o" onClick="{{restart}}">Start again</button>
+            </div>
+          </rd-if>
+        </div>
+        <aside class="{{sideCls}}">
+          <div class="od">
+            <div class="sph"><img src="assets/img/redesign/nepal-flood-town.jpg" alt="Flooded town in Nepal"></div>
+            <div class="sname">Nepal Flash Flood Relief Program</div>
+            <div class="sby"><span>by</span><img src="assets/img/redesign/owner-nepal.jpg" alt=""><b>NCF Nepal</b></div>
+          </div>
+          <div class="sum">
+            <div class="sr"><span>Donation Amount</span><b>{{amountText}}</b></div>
+            <div class="sr"><span>Love Gift to Agathos</span><b>{{lgText}}</b></div>
+            <rd-if value="{{showPayRow}}"><div class="sr"><span>Payment Method</span><b>{{payName}}</b></div></rd-if>
+            <div class="st"><span>Total Donation</span><b>{{totalText}}</b></div>
+            <rd-if value="{{showTag}}"><div class="tagl"><span class="tag"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#354FA2"/><path d="M4.800 8.200l2.100 2.100 4.200-4.500" stroke="#FFFFFF" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>Tax-deductible</span></div></rd-if>
+          </div>
+          <rd-if value="{{isForm}}">
+            <div class="acts">
+              <rd-if value="{{formErr}}">
+                <p class="serr" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>{{formErrText}}</span></p>
+              </rd-if>
+              <rd-if value="{{guest}}">
+                <p class="fine">By signing up, you help Project Owners manage donations responsibly and meet local fundraising requirements.</p>
+                <button class="btn btn-p" onClick="{{goLogin}}">Login/Sign Up to Donate</button>
+                <button class="btn btn-o" onClick="{{goGuest}}">Donate As Guest</button>
+              </rd-if>
+              <rd-if value="{{user}}">
+                <button class="btn btn-p" onClick="{{goUser}}">Continue</button>
+              </rd-if>
+            </div>
+          </rd-if>
+          <rd-if value="{{isDetails}}">
+            <div class="acts">
+              <rd-if value="{{detErr}}">
+                <p class="serr" role="alert"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="7.500" stroke="currentColor" stroke-width="1.800"/><path d="M9 5.200v4.400" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="9" cy="12.600" r="1.100" fill="currentColor"/></svg><span>{{detErrText}}</span></p>
+              </rd-if>
+              <button class="btn btn-p" onClick="{{submitDetails}}">Continue to Payment</button>
+            </div>
+          </rd-if>
+          <rd-if value="{{isEmail}}">
+            <div class="acts">
+              <button class="btn btn-p" onClick="{{submitEmail}}">Continue to Payment</button>
+            </div>
+          </rd-if>
+        </aside>
+      </div>
+      <rd-if value="{{drawer}}">
+        <div class="dw">
+          <div class="drw" role="dialog" aria-label="Love Gift to Agathos">
+            <div class="dhd"><svg class="dl" viewBox="0 0 60 56" fill="none" stroke="#354FA2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32.0 49.5 c-10.3 -8.0 -19.5 -16.1 -19.5 -25.3 c0.0 -11.5 14.9 -13.8 19.5 -3.4 c4.6 -10.3 19.5 -8.0 19.5 3.4 c0.0 9.2 -9.2 17.2 -19.5 25.3 z" fill="#F7CE54" stroke="none"/><path d="M29.0 46.5 c-10.9 -7.5 -20.1 -15.5 -19.5 -25.9 c0.6 -10.9 14.9 -13.8 19.8 -2.9 c4.6 -10.9 19.5 -8.0 19.3 3.4 c0.0 9.8 -9.2 17.8 -18.4 24.1"/></svg><h3>Love Gift to Agathos</h3><button class="ib" onClick="{{closeDrawer}}" aria-label="Close Love Gift options"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div>
+            <div class="dph"><img src="assets/img/redesign/team.jpg" alt="The Agathos team"></div>
+            <rd-for list="{{tiers}}" as="t">
+              <button class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}">
+                <span class="dot"><i></i></span>
+                <span class="ta"><b>{{t.main}}</b><rd-if value="{{t.hasPct}}"><i class="pc">{{t.pct}}</i></rd-if></span>
+                <span class="tl2">{{t.line}}</span>
+              </button>
+            </rd-for>
+            <div class="{{otherCls}}">
+              <button class="tb" onClick="{{pickOther}}" aria-pressed="{{otherOn}}"><span class="dot"><i></i></span><b>Other Amount</b></button>
+              <label class="oin"><span>S$</span><input type="text" inputmode="decimal" value="{{otherVal}}" placeholder="0" onChange="{{setOther}}" aria-label="Other Love Gift amount in Singapore dollars"></label>
+              <rd-if value="{{otherDone}}"><button class="btn btn-s btn-sm" onClick="{{closeDrawer}}">Use this amount</button></rd-if>
+            </div>
+            <div class="dsave om"><button class="btn btn-p" onClick="{{saveDrawer}}">Save</button></div>
+          </div>
+        </div>
+      </rd-if>
+      <rd-if value="{{paySheet}}">
+        <div class="dw">
+          <div class="drw" role="dialog" aria-label="Select Payment Method">
+            <div class="dhd" style="grid-template-columns:1fr 40px"><h3>Select Payment Method</h3><button class="ib" onClick="{{closePay}}" aria-label="Close payment methods"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg></button></div>
+            <rd-for list="{{pays}}" as="p">
+              <button class="{{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}">
+                <span class="dot"><i></i></span>
+                <span class="ot"><b>{{p.name}}</b><small>{{p.pre}}Powered By <em>AXS</em></small></span>
+                <span class="lg"><rd-if value="{{p.isCard}}"><span class="logos"><img src="assets/img/redesign/pay-mastercard.png" alt="Mastercard"><img src="assets/img/redesign/pay-visa.png" alt="Visa"><img src="assets/img/redesign/pay-amex.png" alt="American Express"></span></rd-if>
+                <rd-if value="{{p.isPaynow}}"><span class="logos"><img class="wide" src="assets/img/redesign/pay-paynow.png" alt="PayNow"></span></rd-if></span>
+              </button>
+            </rd-for>
+          </div>
+        </div>
+      </rd-if>
+    </section>
+  </div>
+</div>
+</script>
+
+<script src="assets/redesign.js"></script>
+<script src="assets/redesign-donate.js"></script>
+</body>
+</html>

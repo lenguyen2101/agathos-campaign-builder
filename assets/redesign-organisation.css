@@ -1,0 +1,71 @@
+/* Agathos redesign concept: Organisation page styles. Shared styles are in redesign.css. */
+body{margin:0}
+
+.agx .cover{display:block;height:300px;border-radius:28px;margin-top:8px}
+.agx .idr{display:grid;grid-template-columns:136px minmax(0,1fr) auto;column-gap:26px;align-items:start;padding:0 28px}
+.agx .lg{display:block;width:136px;height:136px;border-radius:50%;background:#FFFFFF;border:5px solid #FFFFFF;box-shadow:0 12px 30px rgba(53,79,162,0.18);overflow:hidden;margin-top:-68px;position:relative;z-index:2}
+.agx .lg img{width:100%;height:100%;object-fit:contain;padding:14px}
+.agx .idx{padding-top:22px;min-width:0}
+.agx .idx .h1{font-size:44px;line-height:1.1;letter-spacing:-0.03em}
+.agx .loc1{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:15.5px;line-height:1.4;color:#646E85}
+.agx .loc1 svg{flex:none}
+.agx .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.agx .tags .chip{height:34px;padding:0 14px;font-size:13.5px}
+.agx .idr > .btn{margin-top:24px}
+.agx .about{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:44px;margin-top:36px;padding:36px 40px 36px}
+.agx .about .h2{font-size:30px;line-height:1.15}
+.agx .ab-t{margin-top:16px;font-size:16.5px;line-height:27px;color:#1F2433;overflow:hidden}
+.agx .ab-t p + p{margin-top:27px}
+.agx .ab-t.clamp{max-height:216px}
+.agx .more{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;margin-top:14px;font-size:15.5px;font-weight:700;color:#354FA2}
+.agx .ab-r{border-left:1px solid #E4EAF3;padding-left:44px;min-width:0}
+.agx .side-h{margin:0;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:21px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#354FA2}
+.agx .ctl{margin-top:18px}
+.agx .ct + .ct{margin-top:18px}
+.agx .ct{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;align-items:start}
+.agx .ct i{display:block;width:36px;height:36px;flex:none;margin-top:2px}
+.agx .ct span{display:block;min-width:0;font-size:15.5px;line-height:1.45;font-weight:500;color:#1F2433;overflow-wrap:anywhere}
+.agx .ct small{display:block;font-size:13px;line-height:1.4;font-weight:400;color:#646E85;margin-bottom:1px}
+.agx .lks{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:20px;border-top:1px solid #E4EAF3}
+.agx .lkc{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #C9D2E6;font-size:14px;font-weight:600;color:#354FA2;white-space:nowrap;transition:border-color .2s}
+.agx .lkc:hover{border-color:#354FA2}
+.agx .ptabs{display:flex;gap:6px;margin-top:52px;border-bottom:2px solid #E4EAF3}
+.agx .ptab{display:inline-flex;align-items:center;gap:9px;border:0;background:none;padding:14px 18px 14px;margin-bottom:-2px;border-bottom:3px solid transparent;font-size:18px;font-weight:600;white-space:nowrap;transition:color .25s,border-color .25s}
+.agx .ptab i{display:inline-block;min-width:26px;height:24px;padding:0 8px;border-radius:999px;background:#EAF5FE;color:#354FA2;font-size:12.5px;line-height:24px;font-weight:700;font-style:normal;text-align:center}
+.agx .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.agx .cc{padding:10px}
+.agx .cc .ph{display:block;height:181px}
+.agx .cc .meta{margin-bottom:12px}
+.agx .cb{display:block;padding:18px 10px 12px}
+.agx .ctt{display:block;font-size:19px;line-height:26px;font-weight:600;letter-spacing:-0.02em;color:#354FA2;height:52px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.agx .cc .bar{display:block;margin-top:18px}
+.agx .cr{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-size:14px;color:#646E85;white-space:nowrap}
+.agx .cr .num{font-size:24px;line-height:1}
+.agx .cr em{margin-left:auto;font-style:normal;font-weight:600;color:#354FA2;font-variant-numeric:lining-nums}
+.agx .empty{margin-top:32px;padding:44px 24px 48px;border-radius:28px;background:#F5FAFF;text-align:center}
+.agx .empty .art{display:block;width:170px;margin:0 auto}
+.agx .empty b{display:block;margin-top:12px;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;color:#354FA2}
+.agx .empty p{margin-top:8px;font-size:15.5px;color:#646E85}
+.agx.m .cover{height:auto;border-radius:16px;margin-top:4px}
+.agx.m .cover img{height:auto}
+.agx.m .idr{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;padding:0 4px}
+.agx.m .lg{order:1;flex:none;width:88px;height:88px;margin-top:-30px;border-width:4px}
+.agx.m .lg img{padding:9px}
+.agx.m .idr > .btn{order:2;flex:none;margin-top:12px}
+.agx.m .idx{order:3;flex:none;width:100%;padding-top:14px}
+.agx.m .idx .h1{font-size:30px;line-height:1.12}
+.agx.m .loc1{font-size:15px}
+.agx.m .tags{margin-top:14px}
+.agx.m .about{grid-template-columns:minmax(0,1fr);padding:24px 20px 24px;margin-top:26px}
+.agx.m .about .h2{font-size:26px}
+.agx.m .ab-t{font-size:16px;line-height:26px}
+.agx.m .ab-t p + p{margin-top:26px}
+.agx.m .ab-t.clamp{max-height:182px}
+.agx.m .ab-r{border-left:0;padding-left:0;border-top:1px solid #E4EAF3;margin-top:24px;padding-top:24px}
+.agx.m .ptabs{margin-top:36px}
+.agx.m .ptab{font-size:16.5px;padding:12px 14px}
+.agx.m .pgrid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:22px}
+.agx.m .cc{padding:8px}
+.agx.m .cc .ph{height:168px;border-radius:18px}
+.agx.m .cb{padding:14px 8px 10px}
+.agx.m .empty{margin-top:22px;padding:32px 18px 36px;border-radius:24px}
