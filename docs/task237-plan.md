@@ -446,7 +446,11 @@ Phương án B: cộng thêm khoảng 0.25 ngày (bước xem lại cho các t�
   - **Dòng "Join us…" lên trên**: chọn cách "dưới chữ Love Gift", nằm giữa nhãn và ô Love Gift.
   - **Đoạn giới thiệu Agathos trên ảnh team**: thêm đoạn ngắn trên ảnh team trong ngăn chọn mức (desktop và điện thoại), có nhãn vàng "Placeholder copy · the team's text is pending". Chữ tạm lấy câu của team trên trang chủ, chờ copy thật.
   - "Other copy changes pending": chưa có gì để sửa.
-  - Chỉ sửa `assets/task237.js`, `assets/task237.css` và plan này. Kiểm tra bằng jsdom ở 1280px và 390px: **32/32 qua** (làm tròn, tổng tiền, thứ tự dòng Join us, đoạn giới thiệu nằm trên ảnh, ô Other điền sẵn và đồng bộ 2 ô, giữ số đã gõ, số mặc định theo bộ 10%). Có bản xem thử trên claude.ai cho anh. Chưa xem bằng mắt trên trình duyệt thật. Chưa commit, chưa push (phiên này không có quyền GitHub).
+  - Chỉ sửa `assets/task237.js`, `assets/task237.css` và plan này. Kiểm tra bằng jsdom ở 1280px và 390px: **32/32 qua** (làm tròn, tổng tiền, thứ tự dòng Join us, đoạn giới thiệu nằm trên ảnh, ô Other điền sẵn và đồng bộ 2 ô, giữ số đã gõ, số mặc định theo bộ 10%). Có bản xem thử trên claude.ai cho anh. Chưa xem bằng mắt trên trình duyệt thật. Sau khi anh kết nối GitHub, em đẩy lên nhánh `task237-josias-round`.
+- 18/12/2026, anh: *"mà 237 em code kĩ mobile responsive chưa"*. Em đo trên Chromium ở 320, 375, 390px: không màn nào tràn ngang, còn 2 chỗ chưa đẹp. Anh: *"Sửa luôn"*.
+  - Dòng "Join us…" (đã dời lên dưới chữ Love Gift) rớt 2 dòng ở 375/390px, chữ "fees." lẻ một mình; ở 320px chữ co còn ~11px vì công thức co chữ tính cho chỗ cũ. Giờ trên điện thoại cỡ 13px cố định, ngắt 2 dòng đều nhau (`text-wrap:balance`). Desktop vẫn 13.5px, 1 dòng.
+  - Ở 320px trong sheet, "10%" rớt xuống dưới "S$10" và "Other Amount" ngắt 2 dòng (có từ trước). Thêm `@media (max-width:360px)`: thẻ mức gọn hơn (padding, chấm 16px, số 15px, nhãn % 11.5px, "Other Amount" 13px không ngắt). Đo lại: số và % cùng 1 dòng, "Other Amount" 1 dòng ở cả 320/375/390.
+  - Anh: *"xong thì commit push merge vô main luôn đi"*.
 
 ## Bản nháp trả lời Josias (tiếng Anh, chờ anh duyệt)
 > The love gift tiers and the full donate flow are on /task237. The donation to the project comes first; the love gift is one line under it, and Change opens the tiers in a drawer inside the panel (a sheet on phones), each tier with its amount, its % and one line on what it supports.

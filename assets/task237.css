@@ -285,8 +285,8 @@ html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{dis
   .dn-amt input{font-size:24px;}
   .dn-lgrow{min-height:52px;padding:8px 14px;}
   .dn-lgrow b{font-size:17px;}
-  /* one line across the phone: the sentence is 28.3 × the font size wide in this font, so the size follows the screen (13px at most) */
-  .dn-lgnote{font-size:min(13px, calc((100vw - 36px) / 28.4));}
+  /* under the Love Gift label (Josias, 18/12) the line wraps on a phone: 13px, two even lines, no word left alone */
+  .dn-lgnote{font-size:13px;text-wrap:balance;}
   /* the drawer is a sheet from the bottom here, over the whole panel, like Select Payment Method */
   .dn-body{position:static;}
   .dn.lg .dn-lgd{z-index:5;display:flex;flex-direction:column;justify-content:flex-end;}
@@ -376,6 +376,16 @@ html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{dis
   .dn-field{margin-top:18px;}
   .dn-in{height:50px;}
   .dn-check{padding:12px 14px;font-size:14px;}
+}
+/* small phones (320px): the tier cards keep the amount and its % on one line, and "Other Amount" on one line */
+@media (max-width:360px){
+  .dn-tiers{gap:6px;}
+  .dn-tier{grid-template-columns:16px minmax(0,1fr);gap:6px;padding:10px 9px;}
+  .dn-tier .dot{width:16px;height:16px;}
+  .dn-tier .tt{gap:2px 5px;}
+  .dn-tier .big{font-size:15px;}
+  .dn-tier .pct{padding:1px 6px;font-size:11.5px;}
+  .dn-tier .lbl{font-size:13px;white-space:nowrap;}
 }
 @media (prefers-reduced-motion:reduce){
   .dn-wrap,.dn,.dn-sheet-bd,.dn-sheet-in,.dn-oin,.dn-tier.other.on .oin,.dn-lgd-bd,.dn-lgd-in,.dn.go-fwd .dn-main > *,.dn.go-back .dn-main > *,.dn.go-fwd .dn-acts > *,.dn.go-back .dn-acts > *,.dn-sum #dn-s-payr:not([hidden]),.dn-sum #dn-s-tag:not([hidden]){animation:none;}
