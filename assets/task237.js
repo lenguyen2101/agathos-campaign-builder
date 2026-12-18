@@ -20,6 +20,8 @@ var TIERS={'5':[5,10,15], '10':[10,15,20]};
 var WHY=['Keeps Agathos free of platform fees for every cause.',
          'Helps our team check and support each project on Agathos.',
          'Helps us bring more partners and causes onto Agathos.'];
+/* stand-in for the paragraph on what Agathos stands for (Josias, 18/12: "Copy pending"): the homepage's line from the team */
+var ABOUT='Agathos doesn\u2019t charge platform fees. We depend on love gifts from donors like you so that we can continue supporting our partners.';
 var PROJECT={name:'Sayang Kalimantan 2026', by:'wallytham', art:'assets/img/task237/slide-kalimantan.png', avatar:'assets/img/task219/avatar-wally.png'};
 var GG={title:'Our Giving Guarantee', text:'Give with confidence. Every donation is protected for 12 months.'};
 
@@ -113,17 +115,21 @@ function infoWindow(open){
 }
 
 /* ---------- state ---------- */
-var S={tiers:'5', view:'desktop', child:false, open:false, booted:false, amt:'', tier:0, other:'', pay:'', sheet:false, lg:false, lgSnap:null,
+var S={tiers:'5', view:'desktop', child:false, open:false, booted:false, amt:'', tier:0, other:'', pay:'', sheet:false, lg:false, lgSnap:null, otherAuto:false,
   guest:true, tax:true, sig:'', step:'form', email:'', name:'', nric:'', consent:false, news:false};
 
 /* ---------- money: whole cents, so the parts always add up ---------- */
 function num(s){ var x=parseFloat(s); return isFinite(x) && x>0 ? x : 0; }
 function amtCents(){ return Math.round(num(S.amt)*100); }
 function pctOf(i){ return TIERS[S.tiers][i]; }
+/* a tier's gift is rounded off to whole dollars, as production does today (Josias, 18/12): S$111 at 15% is S$17, not S$16.65 */
+function tierCents(i){ return Math.round(num(S.amt)*pctOf(i)/100)*100; }
 function lgCents(){
   if(S.tier==='other') return Math.round(num(S.other)*100);
-  return Math.round(num(S.amt)*pctOf(S.tier));
+  return tierCents(S.tier);
 }
+/* Other Amount opens filled with the default tier's gift (5% or 10%), as a plain number the donor can backspace */
+function otherDefault(){ var c=tierCents(0); return c ? String(c/100) : ''; }
 function totalCents(){ return amtCents()+lgCents(); }
 /* S$105, S$1.85, S$1,250: whole dollars without decimals, as production writes them */
 function money(c){
@@ -317,12 +323,16 @@ function lgDrawer(){
     '<div class="dn-lgd-bd" data-act="lgClose"></div>'+
     '<div class="dn-lgd-in" role="dialog" aria-modal="true" aria-labelledby="dn-lgd-t">'+
       '<div class="dn-lgd-hd"><h3 id="dn-lgd-t">Love Gift to Agathos</h3><button class="dn-x" type="button" data-act="lgClose" aria-label="Close">'+IC.close+'</button></div>'+
-      '<div class="dn-lgd-bdy"><img class="dn-lgd-art" src="assets/img/home/team.jpg" alt="The Agathos team">'+
+      '<div class="dn-lgd-bdy">'+
+        /* what Agathos stands for, above the team photo (Josias, 18/12). The team's copy is pending: this is a stand-in */
+        '<div class="dn-lgd-about"><span class="ph">Placeholder copy · the team\u2019s text is pending</span>'+
+          '<p>'+ABOUT+'</p></div>'+
+        '<img class="dn-lgd-art" src="assets/img/home/team.jpg" alt="The Agathos team">'+
         '<div class="dn-tiers" role="radiogroup" aria-labelledby="dn-lgd-t">'+[0,1,2].map(tierCard).join('')+
           '<div class="dn-tier other'+(other?' on':'')+'" role="radio" aria-checked="'+other+'" tabindex="0" data-act="tierOther">'+
             '<span class="dot" aria-hidden="true"></span><span class="tt"><span class="lbl">Other Amount</span></span>'+
-            /* desktop: the field sits in the card; phone: the card is like the others and the field drops in below */
-            '<span class="oin"><span class="cur">S$</span><input id="dn-other-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="0" value="'+h(S.other)+'"></span></div>'+
+            /* desktop: the field sits in the card, shown only once Other Amount is picked; phone: the field drops in below the cards */
+            '<span class="oin"><span class="cur">S$</span><input id="dn-other-d" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="Enter amount" value="'+h(S.other)+'"></span></div>'+
         '</div>'+
         '<div class="dn-oin" id="dn-oin"'+(other?'':' hidden')+'><span class="cur">S$</span><input id="dn-other" type="text" inputmode="decimal" autocomplete="off" aria-label="Other Amount" placeholder="Enter amount" value="'+h(S.other)+'"></div>'+
         '<p class="dn-why" id="dn-why" aria-live="polite"></p></div>'+
@@ -344,8 +354,9 @@ function formMain(){
           '<div class="dn-amt"><span class="cur">S$</span><input id="dn-amt" type="text" inputmode="decimal" autocomplete="off" placeholder="Enter amount" value="'+h(S.amt)+'"></div></section>'+
         /* the love gift is one line, as Give.asia and production keep it; Change opens the tiers (plan Part 3, option A) */
         '<section class="dn-sec"><div class="dn-lbl" id="dn-lg-l">Love Gift to Agathos</div>'+
-          '<button type="button" class="dn-lgrow" id="dn-lgrow" data-act="lgOpen" aria-haspopup="dialog" aria-labelledby="dn-lg-l dn-lgrow"></button>'+
-          '<p class="dn-lgnote">Join us in supporting more partners, with no platform fees.</p></section>'+
+          /* the team's line sits under the label, above the gift (Josias, 18/12) */
+          '<p class="dn-lgnote" id="dn-lg-n">Join us in supporting more partners, with no platform fees.</p>'+
+          '<button type="button" class="dn-lgrow" id="dn-lgrow" data-act="lgOpen" aria-haspopup="dialog" aria-labelledby="dn-lg-l dn-lgrow" aria-describedby="dn-lg-n"></button></section>'+
         '<section class="dn-sec"><div class="dn-lbl" id="dn-pay-l">Payment Method</div>'+
           '<div class="dn-pay inl" role="radiogroup" aria-labelledby="dn-pay-l">'+payList()+'</div>'+
           '<button type="button" class="dn-paysum" id="dn-paysum" data-act="sheetOpen" aria-haspopup="dialog"></button>'+
@@ -373,7 +384,7 @@ function update(){
   if(S.step!=='form') return;
   [0,1,2].forEach(function(i){
     var big=root.querySelector('[data-big="'+i+'"]'), pct=root.querySelector('[data-pct="'+i+'"]');
-    big.textContent=a ? money(Math.round(num(S.amt)*pctOf(i))) : pctOf(i)+'%';
+    big.textContent=a ? money(tierCents(i)) : pctOf(i)+'%';
     pct.textContent=a ? pctOf(i)+'%' : '';
     pct.hidden=!a;
   });
@@ -450,7 +461,7 @@ function route(){
   S.view=path==='phone' ? 'phone' : 'desktop';
   var open=/(^|\/)donate$/.test(path);
   /* the second phone frame loads with S$100 entered; opening the panel from Give starts empty, as production */
-  if(open && !S.open){ S.amt=S.child && !S.booted ? '100' : ''; S.tier=0; S.other=''; S.pay=''; S.sheet=false; S.lg=false; S.lgSnap=null;
+  if(open && !S.open){ S.amt=S.child && !S.booted ? '100' : ''; S.tier=0; S.other=''; S.otherAuto=false; S.pay=''; S.sheet=false; S.lg=false; S.lgSnap=null;
     S.step='form'; S.email=''; S.name=''; S.nric=''; S.consent=false; S.news=false; }
   S.booted=true;
   S.open=open && S.view!=='phone';
@@ -503,16 +514,26 @@ var ACT={
   /* desktop: a tier closes the drawer at once, as a pick in Select Payment Method does; Other Amount keeps it open to type.
      Phone: the sheet stays open to change the pick, and Save closes it */
   tier:function(t){ S.tier=+t.getAttribute('data-i'); if(S.lg && !S.lgSnap) ACT.lgClose(); else update(); },
-  tierOther:function(){ S.tier='other'; update(); document.getElementById(narrow() ? 'dn-other' : 'dn-other-d').focus(); },
+  /* Other Amount: the field appears filled with the default tier's gift; the donor backspaces to change it (Josias, 18/12).
+     A number the donor typed is kept; a filled-in default follows the amount when Other is picked again */
+  tierOther:function(){
+    var first=S.tier!=='other';
+    if(first && (S.other==='' || S.otherAuto)){ S.other=otherDefault(); S.otherAuto=S.other!==''; }
+    S.tier='other';
+    ['dn-other','dn-other-d'].forEach(function(id){ var f=document.getElementById(id); if(f) f.value=S.other; });
+    update();
+    var f=document.getElementById(narrow() ? 'dn-other' : 'dn-other-d'); f.focus();
+    if(first){ var n=f.value.length; try{ f.setSelectionRange(n, n); }catch(e){} }
+  },
   pay:function(t){ var was=S.sheet; S.pay=t.getAttribute('data-v'); S.sheet=false; update(); if(was){ shut('sheet'); document.getElementById('dn-paysum').focus(); } },
   /* the sheet is still sliding in from below: a plain focus() would scroll the panel behind it (overflow:hidden still scrolls) */
   sheetOpen:function(){ S.sheet=true; update(); var x=document.querySelector('.dn-sheet .dn-x'); if(x) x.focus({preventScroll:true}); },
   sheetClose:function(){ S.sheet=false; update(); shut('sheet'); document.getElementById('dn-paysum').focus(); },
   /* the tiers: picking a tier closes it; ×, Esc or the shade close it too */
   /* focus goes to the chosen option (the desktop drawer has no ×); no scroll while it slides in */
-  lgOpen:function(){ S.lg=true; S.lgSnap=narrow() ? {tier:S.tier, other:S.other} : null; update(); var o=document.querySelector('.dn-lgd .dn-tier.on'); if(o) o.focus({preventScroll:true}); },
+  lgOpen:function(){ S.lg=true; S.lgSnap=narrow() ? {tier:S.tier, other:S.other, otherAuto:S.otherAuto} : null; update(); var o=document.querySelector('.dn-lgd .dn-tier.on'); if(o) o.focus({preventScroll:true}); },
   lgClose:function(){
-    if(S.lgSnap){ S.tier=S.lgSnap.tier; S.other=S.lgSnap.other;
+    if(S.lgSnap){ S.tier=S.lgSnap.tier; S.other=S.lgSnap.other; S.otherAuto=S.lgSnap.otherAuto;
       ['dn-other','dn-other-d'].forEach(function(id){ var f=document.getElementById(id); if(f) f.value=S.other; }); }
     S.lgSnap=null; S.lg=false; update(); shut('lg'); document.getElementById('dn-lgrow').focus(); },
   lgSave:function(){ S.lgSnap=null; ACT.lgClose(); },
@@ -551,7 +572,7 @@ document.addEventListener('click', function(ev){
 document.addEventListener('input', function(ev){
   if(ev.target.id==='dn-amt'){ var v=clean(ev.target.value); if(v!==ev.target.value) ev.target.value=v; S.amt=v; update(); }
   if(ev.target.id==='dn-other' || ev.target.id==='dn-other-d'){
-    var o=clean(ev.target.value); if(o!==ev.target.value) ev.target.value=o; S.other=o; S.tier='other';
+    var o=clean(ev.target.value); if(o!==ev.target.value) ev.target.value=o; S.other=o; S.otherAuto=false; S.tier='other';
     var twin=document.getElementById(ev.target.id==='dn-other' ? 'dn-other-d' : 'dn-other'); if(twin) twin.value=o;
     update();
   }
@@ -581,7 +602,7 @@ window.addEventListener('hashchange', render);
 })();
 
 /* for the node check */
-window.T37={S:S, TIERS:TIERS, WHY:WHY, money:money, lgCents:lgCents, totalCents:totalCents, amtCents:amtCents, ready:ready, clean:clean, panel:panel, project:project, update:update, render:render,
+window.T37={S:S, TIERS:TIERS, WHY:WHY, money:money, lgCents:lgCents, tierCents:tierCents, otherDefault:otherDefault, ACT:ACT, totalCents:totalCents, amtCents:amtCents, ready:ready, clean:clean, panel:panel, project:project, update:update, render:render,
   canGo:canGo, emailOk:emailOk, mainHtml:mainHtml, actsHtml:actsHtml};
 render();
 })();

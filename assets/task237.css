@@ -129,7 +129,7 @@ html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{dis
 .dn-lgrow .pct{padding:1px 8px;border-radius:999px;background:#EEF2F8;font-size:12.5px;font-weight:600;color:#4B5563;}
 .dn-lgrow .chg{display:inline-flex;align-items:center;gap:2px;font-size:14px;font-weight:600;color:#2556B2;white-space:nowrap;}
 .dn-lgrow .chg svg{width:16px;height:16px;}
-.dn-lgnote{margin-top:8px;font-size:13.5px;line-height:1.5;color:#4B5563;}
+.dn-lgnote{margin:-4px 0 10px;font-size:13.5px;line-height:1.5;color:#4B5563;}
 
 /* the tiers open in a drawer inside the panel, not a second modal: it slides over the right column
    (the project and the totals), the form stays in sight under a light shade, and the line there follows the choice */
@@ -143,6 +143,10 @@ html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{dis
 .dn-lgd-hd h3{font-size:17px;font-weight:600;color:#1F1F1F;}
 .dn-lgd-bdy{flex:1;min-height:0;overflow:auto;padding:22px;}
 /* the whole photo, so every face shows (1600 × 1027) */
+/* what Agathos stands for, above the team photo; the team's copy is pending, so it carries a tag */
+.dn-lgd-about{margin-bottom:14px;}
+.dn-lgd-about .ph{display:inline-block;margin-bottom:8px;padding:2px 8px;border:1px dashed #E0A800;border-radius:6px;background:#FFF8E1;font-size:11.5px;font-weight:600;color:#8A6100;}
+.dn-lgd-about p{font-size:14px;line-height:1.55;color:#1F1F1F;}
 .dn-lgd-art{display:block;width:100%;height:auto;aspect-ratio:1600/1027;border-radius:12px;object-fit:cover;}
 /* desktop: one option a row, each with its line, as in Give.asia's drawer */
 .dn-lgd .dn-tiers{grid-template-columns:1fr;margin-top:14px;}
@@ -173,8 +177,9 @@ html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{dis
 .dn-oin input{flex:1;min-width:0;padding:0;border:0;outline:0;background:none;font:inherit;font-size:18px;font-weight:700;color:#1F1F1F;}
 .dn-oin input::placeholder{font-weight:500;color:#B8C0CC;}
 .dn-tier .lbl{font-size:15.5px;font-weight:600;}
-.dn-tier .oin{grid-column:1 / -1;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border:1.5px solid #D5DCE8;border-radius:8px;background:#fff;cursor:text;}
-.dn-tier.other.on .oin{border-color:#2556B2;}
+/* desktop: the field shows only once Other Amount is picked, filled with the default gift (Josias, 18/12) */
+.dn-tier .oin{grid-column:1 / -1;display:none;align-items:center;gap:6px;height:40px;padding:0 12px;border:1.5px solid #D5DCE8;border-radius:8px;background:#fff;cursor:text;}
+.dn-tier.other.on .oin{display:flex;border-color:#2556B2;animation:t37-drop .18s ease-out;}
 .dn-tier .oin .cur{font-weight:600;color:#9AA3B2;}
 .dn-tier .oin input{width:100%;min-width:0;padding:0;border:0;outline:0;background:none;font:inherit;font-size:16px;font-weight:600;color:#1F1F1F;}
 
@@ -289,6 +294,8 @@ html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{dis
   .dn-lgd-in{position:relative;top:auto;right:auto;bottom:auto;width:auto;max-height:calc(100% - 40px);border-left:0;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(18,39,94,.2);animation:t37-up .25s ease-out;}
   .dn-lgd-hd{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px 6px 18px;}
   .dn-lgd-bdy{padding:4px 18px 16px;}
+  .dn-lgd-about{margin-bottom:12px;}
+  .dn-lgd-about p{font-size:13.5px;}
   /* Save stays at the bottom of the sheet with 48px under it; the photo and the options scroll above it if they must */
   .dn-lgd-ft{flex:none;display:block;padding:12px 18px calc(48px + env(safe-area-inset-bottom));border-top:1px solid var(--hp-line);background:#fff;}
   .dn-lgd-ft .dn-go{display:block;width:100%;height:50px;margin:0;}
@@ -303,7 +310,7 @@ html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{dis
   .dn-tier .dot{width:18px;height:18px;}
   .dn-tier .big{font-size:16px;}
   .dn-tier .why{display:none;}
-  .dn-tier .oin{display:none;}
+  .dn-tier .oin,.dn-tier.other.on .oin{display:none;}
   .dn-oin{display:flex;}
   .dn-why{display:block;margin-top:10px;padding:10px 12px;border-radius:10px;background:#F7E8C2;font-size:13px;line-height:1.45;color:#1F1F1F;}
   .dn-why[hidden]{display:none;}
@@ -371,5 +378,5 @@ html.t37-out .hp-nav-auth.t37-auth,html:not(.t37-out) .hp-nav-auth.t37-guest{dis
   .dn-check{padding:12px 14px;font-size:14px;}
 }
 @media (prefers-reduced-motion:reduce){
-  .dn-wrap,.dn,.dn-sheet-bd,.dn-sheet-in,.dn-oin,.dn-lgd-bd,.dn-lgd-in,.dn.go-fwd .dn-main > *,.dn.go-back .dn-main > *,.dn.go-fwd .dn-acts > *,.dn.go-back .dn-acts > *,.dn-sum #dn-s-payr:not([hidden]),.dn-sum #dn-s-tag:not([hidden]){animation:none;}
+  .dn-wrap,.dn,.dn-sheet-bd,.dn-sheet-in,.dn-oin,.dn-tier.other.on .oin,.dn-lgd-bd,.dn-lgd-in,.dn.go-fwd .dn-main > *,.dn.go-back .dn-main > *,.dn.go-fwd .dn-acts > *,.dn.go-back .dn-acts > *,.dn-sum #dn-s-payr:not([hidden]),.dn-sum #dn-s-tag:not([hidden]){animation:none;}
 }

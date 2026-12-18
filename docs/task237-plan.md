@@ -440,8 +440,23 @@ Phương án B: cộng thêm khoảng 0.25 ngày (bước xem lại cho các t�
 - 11/12/2026, anh: *"commit và push"*. Commit 3 file: `assets/task237.js`, `assets/task237.css`, plan này.
 - 11/12/2026, anh: *"Q1 Q2 Q3 Q4 Q5 cancel hết, team giải quyết trên production rồi. Prototype task237 em làm tốt rồi, lát anh họp với team"*. Đánh dấu Q1–Q5 huỷ; bỏ chúng khỏi bản nháp trả lời Josias. Còn mở: chữ của 3 mức (D2).
 - 11/12/2026, anh: *"commit và push đi"*. Commit riêng phần đánh dấu huỷ Q1–Q5, chỉ file plan này.
+- 18/12/2026, Josias góp ý mới trên GitLab #237 (anh gửi 2 ảnh): *"237 có thêm comment. Sẵn em làm theo comment cho anh coi UI thử xem"*. 4 ý của Josias và cách em làm:
+  - **Other Amount**: vẫn là một lựa chọn riêng, nhưng ô nhập ẩn đi. Bấm "Other Amount" thì ô hiện ra, điền sẵn số tiền của mức mặc định (mức đầu: 5% hoặc 10% tuỳ bộ mức), con trỏ ở cuối số để người cho xoá lùi và gõ số khác. Chưa nhập số tiền donate thì ô để trống. Số đã tự gõ được giữ khi chọn lại; số tự điền thì đổi theo số tiền donate. Desktop: ô nằm trong thẻ Other, chỉ hiện khi chọn. Điện thoại: ô dưới lưới các mức, cũng chỉ hiện khi chọn.
+  - **Love Gift % làm tròn số nguyên như hiện tại**: các mức vốn đã ghi % nguyên (10%, 15%, 20%), nên em hiểu là số tiền của mỗi mức được làm tròn tới đô nguyên, như production đang làm. Ví dụ donate S$111: 10% = S$11, 15% = S$17 (trước là S$16.65), 20% = S$22. Số mặc định điền vào Other cũng là số tròn này. Other vẫn không ghi % (như production ghi "Other"). Đây là em suy ra, chờ Josias xác nhận.
+  - **Dòng "Join us…" lên trên**: chọn cách "dưới chữ Love Gift", nằm giữa nhãn và ô Love Gift.
+  - **Đoạn giới thiệu Agathos trên ảnh team**: thêm đoạn ngắn trên ảnh team trong ngăn chọn mức (desktop và điện thoại), có nhãn vàng "Placeholder copy · the team's text is pending". Chữ tạm lấy câu của team trên trang chủ, chờ copy thật.
+  - "Other copy changes pending": chưa có gì để sửa.
+  - Chỉ sửa `assets/task237.js`, `assets/task237.css` và plan này. Kiểm tra bằng jsdom ở 1280px và 390px: **32/32 qua** (làm tròn, tổng tiền, thứ tự dòng Join us, đoạn giới thiệu nằm trên ảnh, ô Other điền sẵn và đồng bộ 2 ô, giữ số đã gõ, số mặc định theo bộ 10%). Có bản xem thử trên claude.ai cho anh. Chưa xem bằng mắt trên trình duyệt thật. Chưa commit, chưa push (phiên này không có quyền GitHub).
 
 ## Bản nháp trả lời Josias (tiếng Anh, chờ anh duyệt)
 > The love gift tiers and the full donate flow are on /task237. The donation to the project comes first; the love gift is one line under it, and Change opens the tiers in a drawer inside the panel (a sheet on phones), each tier with its amount, its % and one line on what it supports.
 > The guest flow and tax deduction run in the same panel: Donate As Guest, Claim Tax Deduction, Tax Deduction Details and the email step. The review bar switches between guest and signed in, and a tax-deductible project on or off.
 > Open: the three tier lines are drafts for the team.
+
+### Trả lời góp ý 18/12 (tiếng Anh, chờ anh duyệt)
+> Updated /task237 with your comments:
+> - Other Amount stays as its own option, with the textbox hidden. Choosing it shows the textbox filled with the default tier's amount, so the donor backspaces to change it.
+> - Love gift amounts are rounded off to whole dollars, as today (e.g. S$111 at 15% shows S$17).
+> - The "Join us…" line now sits under the Love Gift label, above the amount.
+> - A short paragraph on what Agathos stands for sits above the team photo, marked as placeholder until the copy is ready.
+> Could you confirm the rounding is what you meant? Happy to apply the pending copy once it's in.
