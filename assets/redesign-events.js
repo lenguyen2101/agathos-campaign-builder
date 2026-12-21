@@ -146,6 +146,7 @@
       const fcount = ['country', 'date', 'ticketType'].filter(k => s[k]).length;
 
       return Object.assign(this.navVals(), {
+        upCount: String(D.totals.ONGOING),
         tabs: [
           { label: 'Upcoming', on: !s.past, pick: () => { if (s.past) this.go({ past: false, country: '', date: '', ticketType: '', page: 0 }); } },
           { label: 'Past', on: s.past, pick: () => { if (!s.past) this.go({ past: true, country: '', date: '', ticketType: '', page: 0 }); } }

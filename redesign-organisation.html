@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agathos redesign concept · Organisation</title>
 <link rel="stylesheet" href="assets/redesign.css">
+<link rel="stylesheet" href="assets/redesign-cards.css">
 <link rel="stylesheet" href="assets/redesign-organisation.css">
 </head>
 <body class="rd">
@@ -55,104 +56,64 @@
     </rd-if>
   </header>
 
-  <div class="wrap">
-    <div class="ph cover rise"><img src="assets/img/redesign/ttb-banner.jpg" alt="The Treasure Box Singapore banner: Faith, Family, Foundation"></div>
+  <div class="wrap" ref="{{rootRef}}">
+    <div class="obn rise">
+      <rd-if value="{{banner}}"><img class="obg" src="{{banner}}" alt=""><img class="obi" src="{{banner}}" alt="{{bannerAlt}}"></rd-if>
+      <rd-if value="{{noBanner}}"><b>{{letter}}</b></rd-if>
+    </div>
     <header class="idr">
-      <span class="lg"><img src="assets/img/redesign/partner-treasure-box.png" alt="The Treasure Box Singapore logo"></span>
+      <span class="lg"><rd-if value="{{logo}}"><img src="{{logo}}" alt="{{logoAlt}}"></rd-if><rd-if value="{{noLogo}}"><i>{{initials}}</i></rd-if></span>
       <div class="idx">
-        <h1 class="h1">The Treasure Box Singapore</h1>
-        <div class="loc1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Singapore</div>
-        <div class="tags">
-          <span class="chip chip-s">Children &amp; Youth</span>
-          <span class="chip chip-s">Marriage &amp; Family</span>
-          <span class="chip chip-s">Discipleship</span>
-        </div>
+        <h1 class="h1">{{name}}</h1>
+        <rd-if value="{{hasSub}}"><div class="idm"><rd-if value="{{place}}"><span class="loc1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>{{place}}</span></rd-if><rd-if value="{{charity}}"><span class="tm tm-c"><img src="assets/img/redesign/badges/registered-charity.svg" alt="">Registered Charity</span></rd-if></div></rd-if>
+        <rd-if value="{{hasCauses}}"><div class="tags"><rd-for list="{{causes}}" as="c"><span class="cat"><rd-if value="{{c.icon}}"><img src="{{c.icon}}" alt=""></rd-if>{{c.label}}</span></rd-for></div></rd-if>
       </div>
-      <a class="btn btn-o btn-sm" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3.500M7.500 8L12 3.500 16.500 8M5 13v7h14v-7" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</a>
+      <button class="btn btn-o btn-sm" type="button" onClick="{{openShare}}" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3.500M7.500 8L12 3.500 16.500 8M5 13v7h14v-7" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
     </header>
     <section class="card about">
       <div class="ab-l">
         <h2 class="h2">Who <span class="mark">we are<svg class="ul" viewBox="0 0 200 16" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M4 9.5 C 32 3.5, 58 12.5, 96 7.5 S 160 3.5, 196 8.5" stroke="#F7CE54" stroke-width="6" stroke-linecap="round"/><path d="M22 13.5 C 60 10, 110 13.5, 172 11" stroke="#F7CE54" stroke-width="2.4" stroke-linecap="round"/></svg></span></h2>
-        <div class="{{aboutCls}}">
-          <p>The Treasure Box Singapore (TTB) exists to help families grow closer to one another, and closer to God, together.</p>
-          <p>Founded in 2018, TTB was born out of a conviction that the most critical space for faith formation—the home—is often under-supported. Parents love want theeir children to grow in faith, yet many feel ill-equipped, overwhelmed, or unsure how to disciple their children meaningfully in everyday life. As a result, faith is frequently outsourced to church activities rather than nurtured through daily rhythms.</p>
-          <p>Scripture offers a different vision. In Deuteronomy 6, God calls parents to impress His words on their children in the ordinary moments of life—when sitting at home, walking along the road, lying down, and getting up. TTB exists to help families reclaim this biblical vision of discipleship, where parents are supported as primary spiritual nurturers and faith is formed through presence, conversation, and relationship.</p>
-          <p>Our mission is to build and strengthen the space of family discipleship by creating biblically grounded, accessible resources that help families engage Scripture together. Through family devotionals, parenting resources, workshops, and talks, we equip parents to establish simple, sustainable faith practices at home for children, teens, and youth.</p>
-          <p>Nevertheless, we also recognise the vital role churches play in supporting families. KidminSG, our equipping arm, serves children’s ministry practitioners by helping them rediscover their Calling, grow in Competency, and connect to a wider Community. Through training, resources, and networks, KidminSG strengthens children’s ministry so that they can more effectively partner parents.</p>
-          <p>Since 2018, TTB has served thousands of families and partnered with over 100 churches and organisations across Singapore and the region. We invite you to partner with us as we move ahead—to help plant seeds of faith in homes today that will bear fruit for generations to come.</p>
-        </div>
-        <button class="more" onClick="{{toggleAbout}}" aria-expanded="{{aboutOpen}}">{{aboutLabel}}</button>
+        <p class="{{aboutCls}}" ref="{{aboutRef}}">{{about}}</p>
+        <rd-if value="{{aboutLong}}"><button class="more" type="button" onClick="{{toggleAbout}}" aria-expanded="{{aboutOpen}}">{{aboutLabel}}</button></rd-if>
       </div>
       <div class="ab-r">
         <h3 class="side-h">Contact</h3>
         <div class="ctl">
-          <div class="ct"><i><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="15" width="41" height="30" rx="6" fill="#5FB5F9" stroke="none"/><path d="M6 15 c0 -3 2 -5 5 -5 l32 -1 c3 0 5 2 5 5 l1 23 c0 3 -2 5 -5 5 l-33 1 c-3 0 -5 -2 -5 -5 z"/><path d="M8 13 l19 15 l20 -16"/></svg></i><span><small>Email</small>hello@thetreasureboxsg.com</span></div>
-          <div class="ct"><i><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="8" width="25" height="43" rx="7" fill="#F7CE54" stroke="none"/><path d="M15 10 c0 -3 2 -5 5 -5 l16 0 c3 0 5 2 5 5 l1 35 c0 3 -2 5 -5 5 l-17 0 c-3 0 -5 -2 -5 -5 z"/><path d="M24 42 l8 0" stroke-width="2.8"/></svg></i><span><small>Phone</small>+6588910669</span></div>
-          <div class="ct"><i><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 53 c-10 -12 -15 -20 -15 -28 c0 -9 7 -15 15 -15 s15 6 15 15 c0 8 -5 16 -15 28 z" fill="#5FB5F9" stroke="none"/><path d="M27 50 c-11 -12 -16 -21 -16 -29 c0 -9 7 -16 16 -16 s16 7 16 16 c0 8 -5 17 -16 29 z"/><circle cx="27" cy="21" r="5"/></svg></i><span><small>Address</small>51 Bukit Batok Crescent, #08-35, Unity Centre, S658077</span></div>
+          <rd-if value="{{email}}"><a class="ct" href="{{mailto}}"><i><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="15" width="41" height="30" rx="6" fill="#5FB5F9" stroke="none"/><path d="M6 15 c0 -3 2 -5 5 -5 l32 -1 c3 0 5 2 5 5 l1 23 c0 3 -2 5 -5 5 l-33 1 c-3 0 -5 -2 -5 -5 z"/><path d="M8 13 l19 15 l20 -16"/></svg></i><span><small>Email</small>{{email}}</span></a></rd-if>
+          <rd-if value="{{phone}}"><a class="ct" href="{{tel}}"><i><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="8" width="25" height="43" rx="7" fill="#F7CE54" stroke="none"/><path d="M15 10 c0 -3 2 -5 5 -5 l16 0 c3 0 5 2 5 5 l1 35 c0 3 -2 5 -5 5 l-17 0 c-3 0 -5 -2 -5 -5 z"/><path d="M24 42 l8 0" stroke-width="2.8"/></svg></i><span><small>Phone</small>{{phone}}</span></a></rd-if>
+          <rd-if value="{{address}}"><div class="ct"><i><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 53 c-10 -12 -15 -20 -15 -28 c0 -9 7 -15 15 -15 s15 6 15 15 c0 8 -5 16 -15 28 z" fill="#5FB5F9" stroke="none"/><path d="M27 50 c-11 -12 -16 -21 -16 -29 c0 -9 7 -16 16 -16 s16 7 16 16 c0 8 -5 17 -16 29 z"/><circle cx="27" cy="21" r="5"/></svg></i><span><small>Address</small>{{address}}</span></div></rd-if>
         </div>
-        <div class="lks">
-          <a class="lkc" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#354FA2" stroke-width="2"/><path d="M3 12h18M12 3c2.600 2.400 3.900 5.400 3.900 9s-1.300 6.600-3.900 9c-2.600-2.400-3.900-5.400-3.900-9s1.300-6.600 3.900-9z" stroke="#354FA2" stroke-width="2" stroke-linejoin="round"/></svg>www.thetreasurebox.sg</a>
-          <a class="lkc" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5" stroke="#354FA2" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="#354FA2" stroke-width="2"/><circle cx="17" cy="7" r="1.200" fill="#354FA2"/></svg>Instagram</a>
-          <a class="lkc" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8.500V7c0-0.800 0.400-1.200 1.200-1.200H17V2.500h-2.600C11.800 2.500 10.500 4.100 10.500 6.500v2H8V12h2.500v9.500H14V12h2.600l0.400-3.500z" fill="#354FA2"/></svg>Facebook</a>
-        </div>
+        <rd-if value="{{hasSocials}}"><div class="slks"><rd-for list="{{socials}}" as="sl"><a class="slk" href="{{sl.link}}" target="_blank" rel="noreferrer" title="{{sl.name}}"><rd-if value="{{sl.img}}"><span class="si br"><img src="{{sl.img}}" alt=""></span></rd-if><rd-if value="{{sl.globe}}"><span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span></rd-if><span class="sl">{{sl.name}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ext"><path d="M8 16L16 8M10 8h6v6"/></svg></a></rd-for></div></rd-if>
       </div>
     </section>
-    <div class="ptabs" role="group" aria-label="Projects and events of this organisation">
+    <div class="otabs utabs" role="tablist" aria-label="Projects and events of this organisation">
       <rd-for list="{{tabs}}" as="tb">
-        <button class="ptab" style="{{tb.s}}" onClick="{{tb.pick}}" aria-pressed="{{tb.on}}">{{tb.label}}<i>{{tb.n}}</i></button>
+        <button class="utab" type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}">{{tb.label}}</button>
       </rd-for>
     </div>
-    <section style="{{projPane}}" aria-label="Projects">
-      <div class="pgrid">
-          <a class="card lift cc" href="#">
-            <span class="ph"><img src="assets/img/redesign/ttb-opex.jpg" alt="Team photo on a blue folder graphic that reads Keep The Treasure Box Singapore and Kidmin Singapore running"></span>
-            <span class="cb"><span class="meta"><span class="cat"><img src="assets/img/redesign/causes/CHILDREN.svg" alt="">Children &amp; Youth</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Singapore</span></span>
-              <b class="ctt">2026/2027 Operating Expenses - Help us keep going!</b>
-              <span class="bar"><i style="width: 1.5%"></i></span>
-              <span class="cr"><b class="num">S$2,438</b><span>raised of S$250,000</span><em>1%</em></span>
-            </span>
-          </a>
-          <a class="card lift cc" href="#">
-            <span class="ph"><img src="assets/img/redesign/project-carnival.jpg" alt="Poster for the Children’s Ministry Dedication Service and Carnival"></span>
-            <span class="cb"><span class="meta"><span class="cat"><img src="assets/img/redesign/causes/CHILDREN.svg" alt="">Children &amp; Youth</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Singapore</span></span>
-              <b class="ctt">Children’s Ministry Dedication Service and Carnival 2027: “I’m A Child of God Too!”</b>
-              <span class="bar"><i style="width: 1.5%"></i></span>
-              <span class="cr"><b class="num">S$40</b><span>raised of S$14,350</span><em>0.3%</em></span>
-            </span>
-          </a>
-          <a class="card lift cc" href="#">
-            <span class="ph"><img src="assets/img/redesign/ttb-devotional.jpg" alt="Cover art of the family devotional guide Love Never Fails"></span>
-            <span class="cb"><span class="meta"><span class="cat"><img src="assets/img/redesign/causes/FAMILIES.svg" alt="">Families</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Singapore</span></span>
-              <b class="ctt">[Family devotional guide] Love Never Fails: A Year-long Exploration of 1 Corinthians 13</b>
-              <span class="bar"><i style="width: 1.5%"></i></span>
-              <span class="cr"><b class="num">S$50</b><span>raised of S$11,300</span><em>0.4%</em></span>
-            </span>
-          </a>
-          <a class="card lift cc" href="#">
-            <span class="ph"><img src="assets/img/redesign/project-storybook.jpg" alt="Cover art of the children's storybook"></span>
-            <span class="cb"><span class="meta"><span class="cat"><img src="assets/img/redesign/causes/MARRIAGE_FAMILY.svg" alt="">Marriage &amp; Family</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Singapore</span></span>
-              <b class="ctt">[Children's Storybook] If God is good, why does He allow bad things to happen?</b>
-              <span class="bar"><i style="width: 3.4%"></i></span>
-              <span class="cr"><b class="num">S$550</b><span>raised of S$16,000</span><em>3%</em></span>
-            </span>
-          </a>
-          <a class="card lift cc" href="#">
-            <span class="ph"><img src="assets/img/redesign/ttb-kidmin.jpg" alt="Graphic for the children's ministry learning system and training curriculum"></span>
-            <span class="cb"><span class="meta"><span class="cat"><img src="assets/img/redesign/causes/CHILDREN.svg" alt="">Children &amp; Youth</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Singapore</span></span>
-              <b class="ctt">Children's Ministry Learning Management System and Professional Training Curriculum</b>
-              <span class="bar"><i style="width: 1.5%"></i></span>
-              <span class="cr"><b class="num">S$300</b><span>raised of S$48,300</span><em>0.6%</em></span>
-            </span>
-          </a>
-      </div>
-    </section>
-    <section style="{{evPane}}" aria-label="Events">
-      <div class="empty">
-        <span class="art"><svg class="dl" viewBox="0 0 200 150" fill="none" stroke="#354FA2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="54" y="36" width="112" height="98" rx="15" fill="#5FB5F9" stroke="none"/><path d="M44 40 c0 -8 5 -13 13 -13 l84 -2 c8 0 13 5 13 13 l2 70 c0 8 -5 13 -13 13 l-86 2 c-8 0 -13 -5 -13 -13 z" fill="#FFFFFF"/><path d="M45 56 l110 -2"/><path d="M72 16 l0 20 M126 14 l0 20" stroke-width="3.6"/><path d="M103.0 100.0 c-8.1 -6.3 -15.3 -12.6 -15.3 -19.8 c0.0 -9.0 11.7 -10.8 15.3 -2.7 c3.6 -8.1 15.3 -6.3 15.3 2.7 c0.0 7.2 -7.2 13.5 -15.3 19.8 z" fill="#F7CE54" stroke="none"/><path d="M100.0 97.0 c-8.6 -5.9 -15.8 -12.2 -15.3 -20.2 c0.5 -8.6 11.7 -10.8 15.5 -2.2 c3.6 -8.6 15.3 -6.3 15.1 2.7 c0.0 7.7 -7.2 14.0 -14.4 18.9"/><path d="M170.0 26.0 l-5.4 -8.1 M178.1 23.3 l0.9 -9.9 M185.3 27.8 l7.2 -6.3"/><path d="M18 96 c6 -8 12 -8 18 0 M22 116 l10 0" stroke-width="2.2"/></svg></span>
-        <b>No events yet</b>
-        <p>Events this organisation hosts will show up here.</p>
-      </div>
-    </section>
+    <rd-if value="{{isProjects}}">
+      <section aria-label="Projects">
+        <rd-if value="{{pHas}}"><div class="pgrid og">
+          <rd-for list="{{pCards}}" as="p">
+            <a class="card lift pcard" href="{{p.href}}">
+              <span class="{{p.phCls}}"><rd-if value="{{p.img}}"><img src="{{p.img}}" alt="" loading="lazy"></rd-if><rd-if value="{{p.hasBadge}}"><span class="pbadge"><rd-if value="{{p.tax}}"><span class="chip chip-tax">Tax-deductible</span></rd-if><rd-if value="{{p.done}}"><span class="chip chip-done">Completed</span></rd-if></span></rd-if></span>
+              <span class="pb">
+                <span class="meta"><rd-if value="{{p.cause}}"><span class="cat"><rd-if value="{{p.causeIcon}}"><img src="{{p.causeIcon}}" alt=""></rd-if>{{p.cause}}</span></rd-if><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>{{p.country}}</span></span>
+                <b class="pn">{{p.title}}</b>
+                <rd-if value="{{p.hasTrust}}"><span class="ptrust"><rd-for list="{{p.trust}}" as="t"><span class="{{t.cls}}"><img src="{{t.icon}}" alt="">{{t.label}}</span></rd-for></span></rd-if>
+                <rd-if value="{{p.hasFoot}}"><span class="pfoot"><rd-if value="{{p.showAmt}}"><span class="pcr"><b class="num">{{p.amt}}</b><span>{{p.amtSub}}</span></span></rd-if><rd-if value="{{p.btn}}"><span class="btn btn-o btn-sm pbtn">{{p.btn}}</span></rd-if></span></rd-if>
+              </span>
+            </a>
+          </rd-for>
+        </div></rd-if>
+        <rd-if value="{{pNone}}"><div class="empty"><b>No Projects</b></div></rd-if>
+      </section>
+    </rd-if>
+    <rd-if value="{{isEvents}}">
+      <section aria-label="Events">
+        <div class="empty"><b>No Events</b></div>
+      </section>
+    </rd-if>
   </div>
   <footer class="ft">
     <div class="wrap ft-in">
@@ -171,11 +132,29 @@
     </div>
     <div class="wrap ft-x"><span><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></span><span>© 2023 Agathos Investments Pte Ltd</span></div>
   </footer>
+  <rd-if value="{{shareOpen}}">
+    <div class="pm-bg" onClick="{{closeShareBg}}">
+      <div class="pm sh" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+        <div class="pm-h"><h2 id="sh-t">Share</h2><button class="pm-x" type="button" onClick="{{closeShare}}" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="sh-p"><rd-if value="{{logo}}"><img src="{{logo}}" alt=""></rd-if><rd-if value="{{noLogo}}"><i class="sh-i">{{initials}}</i></rd-if><div><b>{{name}}</b></div></div>
+        <div class="sh-l"><span class="sh-u">{{shareUrl}}</span><button class="{{copyCls}}" type="button" onClick="{{copy}}"><rd-if value="{{copied}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></rd-if><rd-if value="{{notCopied}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></rd-if>{{copyLabel}}</button></div>
+        <div class="sh-q"><img src="{{qr}}" alt="QR code for the link above"></div>
+        <div class="sh-s"><a class="btn btn-o" href="{{qr}}" download="{{qrName}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>Save QR Code</a></div>
+        <div class="sh-n">
+          <a class="sn" href="{{fbHref}}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><img src="assets/img/redesign/social/share-facebook.png" alt=""></a>
+          <a class="sn" href="{{waHref}}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><img src="assets/img/redesign/social/share-whatsapp.svg" alt=""></a>
+        </div>
+      </div>
+    </div>
+  </rd-if>
 
 </div>
 </script>
 
 <script src="assets/redesign.js"></script>
+<script src="assets/redesign-sac-data.js"></script>
+<script src="assets/redesign-cards.js"></script>
+<script src="assets/redesign-org-data.js"></script>
 <script src="assets/redesign-organisation.js"></script>
 </body>
 </html>

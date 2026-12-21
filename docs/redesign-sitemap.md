@@ -17,9 +17,9 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Campaign | `/campaigns/:campaignSlug` | `redesign-campaign.html` | Có (21/12) | Campaign 1 "Hidden Causes. Visible Impact.", đúng nội dung trang thật |
 | Project (chi tiết) | `/projects/<slug>-<id>` | `redesign-project.html` | Có | Theo trang project Nepal thật |
 | Donate | trong trang Project | `redesign-donate.html` | Có | Theo task 237 trên `main` (vòng Josias 18/12) |
-| Organization (chi tiết) | `/organization/…` | `redesign-organisation.html` | Có | Theo trang The Treasure Box Singapore thật |
+| Organization (chi tiết) | `/organization/…` | `redesign-organisation.html` | Có (21/12) | Theo trang thật; The Treasure Box Singapore, `?id=574` NCFN; tab Projects / Events (`?tab=events`). Dữ liệu chép từ agathos.be ngày 21/12 |
 | `/projects` | `/projects` | | Chưa | Chưa rõ route này có trang danh sách riêng hay chỉ chứa trang chi tiết |
-| Join an Event | `/events`, `/events/past` | `redesign-events.html` | Có (21/12) | Tab Upcoming / Past, danh sách theo ngày, bộ lọc Location / Date / Ticket Type, See more, thẻ Create Event. Dữ liệu chép từ agathos.be ngày 21/12 |
+| Join an Event | `/events`, `/events/past` | `redesign-events.html` | Có (21/12) | Tab Upcoming / Past, danh sách theo ngày, bộ lọc Location / Date / Ticket Type, See more, thẻ Create Event. Header làm mới theo concept (dải sáng, chip số event, hình vẽ tự vẽ). Dữ liệu chép từ agathos.be ngày 21/12 |
 | Event (chi tiết) | `/events/:projectSlug` | | Chưa | |
 | Funding box | `/funding-box/:projectSlug` | | Chưa | |
 | Stories | `/stories`, `/stories/:storySlug` | | Chưa | |
@@ -84,7 +84,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Bộ nút (Main, Yellow, Outline, White, Soft) | `assets/redesign.css`, mẫu ở `redesign-buttons.html` | Có |
 | Thẻ project, thẻ organization | `assets/redesign-cards.css`, `assets/redesign-cards.js` | Có (21/12): theo luật của thẻ trên agathos.be |
 | Chip lọc, ô chọn, Load More, hộp mời đăng nhập | `assets/redesign-cards.css` | Có (21/12) |
-| Dữ liệu thật chép từ agathos.be | `assets/redesign-sac-data.js`, `assets/redesign-events-data.js` | Có (21/12): 57 project, 28 organization, campaign 1; 22 event (4 Upcoming, 18 Past) |
+| Dữ liệu thật chép từ agathos.be | `assets/redesign-sac-data.js`, `assets/redesign-events-data.js`, `assets/redesign-org-data.js` | Có (21/12): 57 project, 28 organization, campaign 1; 22 event (4 Upcoming, 18 Past); chi tiết 2 organization |
 
 ## Tiến độ
 

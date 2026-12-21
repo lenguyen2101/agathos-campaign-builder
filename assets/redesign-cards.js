@@ -39,7 +39,6 @@
     var funded = p.fundVariant === 'goal-based' || p.fundVariant === 'goal-less';
     var showAmt = !intro && p.pageType === 'APPEAL' && funded;
     var goalBased = showAmt && p.fundVariant === 'goal-based' && p.goal > 0;
-    var pct = goalBased ? p.raised / p.goal * 100 : 0;
     var btn = intro ? 'Find Out More' : (done || !funded) ? 'View Details' : '';
     var by = p.orgName || p.userName || '';
     var trust = intro ? [] : (p.trust || []).map(function (t) {
@@ -65,11 +64,8 @@
       trust: trust,
       hasTrust: trust.length > 0,
       showAmt: showAmt,
-      showBar: goalBased,
-      barStyle: 'width: ' + Math.min(100, pct).toFixed(1) + '%',
       amt: showAmt ? money(p.raised, p.currency) : '',
       amtSub: goalBased ? 'raised of ' + money(p.goal, p.currency) : 'raised',
-      pct: goalBased ? Math.round(pct).toLocaleString('en-US') + '%' : '',
       btn: btn,
       hasFoot: showAmt || !!btn
     };
@@ -79,6 +75,7 @@
     var name = o.name || '';
     return {
       id: o.id,
+      href: o.id === 71 ? 'redesign-organisation.html' : o.id === 574 ? 'redesign-organisation.html?id=574' : '#',
       name: name,
       banner: o.banner ? IMG + o.banner : '',
       noBanner: !o.banner,

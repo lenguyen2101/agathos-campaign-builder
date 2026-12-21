@@ -3,12 +3,23 @@
 /* the filter column and the create-event card stay in view while the list scrolls */
 .agx.evp{overflow:clip}
 
-.agx .ev-hero{position:relative;height:400px;overflow:hidden;background:#18214A;flex:none}
-.agx .ev-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:agx-kb 18s ease-out both}
-.agx .ev-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,48,0) 18%,rgba(14,20,48,0.82) 100%)}
-.agx .ev-hero-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:52px}
-.agx .ev-title{font-size:64px;color:#FFFFFF}
-.agx .ev-sub{max-width:640px;margin-top:12px;font-size:18px;line-height:1.55;color:rgba(255,255,255,0.9)}
+/* header: a light band as on Support a Cause, with soft sky and yellow light and a drawn graphic (calendar,
+   ticket, pin, people) that needs no data */
+.agx .ev-hero{position:relative;flex:none;overflow:hidden;border-top:1px solid #E4EAF3;background:radial-gradient(38% 60% at 80% 38%,rgba(95,181,249,0.22),rgba(95,181,249,0) 70%),radial-gradient(28% 44% at 64% 88%,rgba(247,206,84,0.24),rgba(247,206,84,0) 70%),linear-gradient(180deg,#F5FAFF 0%,#FFFFFF 100%)}
+.agx .ev-hero-in{display:flex;align-items:center;justify-content:space-between;gap:40px;min-height:440px;padding:48px 0 40px}
+.agx .ev-hx{flex:1;min-width:0}
+.agx .ev-count{display:inline-flex;align-items:center;gap:9px;height:34px;padding:0 15px 0 12px;border-radius:999px;background:#FFFFFF;border:1px solid #E4EAF3;box-shadow:0 6px 16px -10px rgba(53,79,162,0.35);color:#354FA2;font-size:13.5px;font-weight:700;white-space:nowrap;font-variant-numeric:lining-nums}
+.agx .ev-count i{width:8px;height:8px;border-radius:50%;background:#F7CE54;animation:ev-ping 2.4s ease-out infinite}
+@keyframes ev-ping{0%{box-shadow:0 0 0 0 rgba(247,206,84,0.7)}70%,100%{box-shadow:0 0 0 9px rgba(247,206,84,0)}}
+.agx .ev-title{margin-top:20px}
+.agx .ev-sub{max-width:620px;margin-top:16px;font-size:18px;line-height:1.55;color:#646E85;text-wrap:balance}
+
+.agx .ev-art{width:520px;height:360px;flex:none}
+.agx .ev-art svg{display:block;width:100%;height:100%;overflow:visible}
+.agx .ev-art .fl{animation:agx-float 6s ease-in-out infinite alternate}
+.agx .ev-art .fl2{animation-duration:7s;animation-delay:-2.5s}
+.agx .ev-art .fl3{animation-duration:5s;animation-delay:-1s}
+@media (prefers-reduced-motion:reduce){.agx .ev-count i,.agx .ev-art .fl{animation:none}}
 
 .agx .ev-body{display:flex;align-items:flex-start;gap:32px;padding-top:48px}
 .agx .ev-side{width:256px;flex:none;position:sticky;top:24px}
@@ -78,9 +89,10 @@
 .agx .ev-sheet-b .ev-fh{justify-content:flex-end;margin-bottom:0}
 .agx .ev-sheet-b .ev-fh h3{display:none}
 
-.agx.m .ev-hero{height:auto;aspect-ratio:1.25}
-.agx.m .ev-hero-in{align-items:center;padding-bottom:36px}
-.agx.m .ev-title{font-size:40px}
+.agx.m .ev-hero-in{display:block;min-height:0;padding:36px 0 28px}
+.agx.m .ev-count{height:32px;font-size:13px}
+.agx.m .ev-title{margin-top:14px;font-size:44px}
+.agx.m .ev-sub{margin-top:10px;font-size:15.5px}
 .agx.m .ev-body{display:block;padding-top:24px}
 .agx.m .ev-fbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;margin-top:12px;border:1px solid #C9D2E6;border-radius:999px;background:#FFFFFF;color:#1F2433;font-size:14.5px;font-weight:600;white-space:nowrap}
 .agx.m .ev-fbtn.on{border-color:#354FA2;background:#EAF5FE;color:#354FA2}

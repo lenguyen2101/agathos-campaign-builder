@@ -112,7 +112,7 @@
               <b class="pn">{{p.title}}</b>
               <span class="pby"><rd-if value="{{p.logo}}"><img src="{{p.logo}}" alt=""></rd-if><rd-if value="{{p.noLogo}}"><i>{{p.initials}}</i></rd-if><span>by {{p.by}}</span></span>
               <rd-if value="{{p.hasTrust}}"><span class="ptrust"><rd-for list="{{p.trust}}" as="t"><span class="{{t.cls}}"><img src="{{t.icon}}" alt="">{{t.label}}</span></rd-for></span></rd-if>
-              <rd-if value="{{p.hasFoot}}"><span class="pfoot"><rd-if value="{{p.showBar}}"><span class="bar"><i style="{{p.barStyle}}"></i></span></rd-if><rd-if value="{{p.showAmt}}"><span class="pcr"><b class="num">{{p.amt}}</b><span>{{p.amtSub}}</span><rd-if value="{{p.pct}}"><em>{{p.pct}}</em></rd-if></span></rd-if><rd-if value="{{p.btn}}"><span class="btn btn-o btn-sm pbtn">{{p.btn}}</span></rd-if></span></rd-if>
+              <rd-if value="{{p.hasFoot}}"><span class="pfoot"><rd-if value="{{p.showAmt}}"><span class="pcr"><b class="num">{{p.amt}}</b><span>{{p.amtSub}}</span></span></rd-if><rd-if value="{{p.btn}}"><span class="btn btn-o btn-sm pbtn">{{p.btn}}</span></rd-if></span></rd-if>
             </span>
           </a>
         </rd-for>

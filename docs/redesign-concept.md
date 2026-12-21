@@ -219,3 +219,34 @@ Những phần sau là mẫu, chưa phải nội dung thật:
   - Rà cả site: không còn trạng thái đang chọn nào dùng nền navy của nút chính. Thẻ project trên trang Organisation khớp số tiền thật; riêng phần trăm ở đó ghi 1 chữ số thập phân (0.3%) còn thẻ chung làm tròn (0%), chưa đổi.
   - Kiểm tra: Project + Home 179/179, Support a Cause 208/208, Events 93/93, 4 trang 34/34, Donate 88/88, bộ nút 20/20. Chưa xem bằng mắt trên trình duyệt.
   - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+- 21/12/2026, anh: *"Dựng tiếp trang Organisation details"*. Trang Organisation dựng lại theo trang `/organization/<slug>` thật (đọc mã trang và API `organizations/public/<id>` ngày 21/12), dùng các thành phần chung:
+  - Hai tổ chức, dữ liệu trong `assets/redesign-org-data.js`: không có tham số là The Treasure Box Singapore, `?id=574` là National Churches Fellowship of Nepal. Link "by National Churches Fellowship of Nepal" và khung Who We Are trên trang Project, cùng 2 thẻ tổ chức này trên Support a Cause, giờ mở đúng trang. Dữ liệu không giữ tài khoản người tạo hay thành viên.
+  - Banner: ảnh banner thật hiện trọn (đặt vừa khung trên nền là chính ảnh đó làm mờ, như trang thật). Banner concept cũ bị cắt mất dòng "THE TREASURE BOX SINGAPORE". NCFN không có banner nên hiện chữ "N" trên nền xanh nhạt như thẻ tổ chức.
+  - Logo: ảnh đại diện thật trên production (nền đen), trước đây là ảnh partner trên Home. NCFN không có ảnh nên hiện "NC" như thẻ tổ chức (trang thật cắt 2 ký tự đầu thành "Na").
+  - Dòng địa điểm: thành phố, bang, nước của địa chỉ đầu tiên như trang thật. The Treasure Box không nhập 3 ô này nên không hiện dòng nào (concept cũ ghi "Singapore"); NCFN hiện "Nepal" (production lưu mã nước "NP", concept đổi thành tên nước).
+  - Badge cause có icon thật, đúng thứ tự production. "Registered Charity" hiện với NCFN (trang Organisation thật không hiện badge này; thêm để đồng bộ với thẻ tổ chức và trang Project).
+  - Who we are: nguyên văn `causeDetails`, giữ xuống dòng như tổ chức nhập; 8 dòng rồi Read more / Show less, nút chỉ hiện khi chữ dài hơn khung, như trang thật.
+  - Contact: email (mở mail), số điện thoại (gọi), địa chỉ ghép như trang thật; pill mạng xã hội dùng chung (Website hiện tên miền với icon quả cầu, Instagram và Facebook có logo).
+  - Tab Projects / Events dùng chung kiểu tab gạch chân, bỏ số đếm (trang thật không hiện số). `?tab=events` mở tab Events.
+  - Projects: thẻ dùng chung, lấy từ dữ liệu thật, đúng thứ tự production, không có dòng "by" (trang thật không hiện). Phần trăm giờ theo thẻ chung (0.3% → 0%). Events: cả hai tổ chức chưa có event nên hiện "No Events" như trang thật; bỏ câu tự viết "Events this organisation hosts will show up here."
+  - Nút Share mở modal Share như trang Project: logo, tên, link `https://agathos.be/organization/<slug>`, Copy, mã QR, Save QR Code, Facebook, WhatsApp. Không có dòng "by": trang thật lấy tên tài khoản người tạo, concept không đưa tài khoản vào. Style modal chuyển sang `redesign.css` để hai trang dùng chung.
+  - Đo bằng file font: pill "www.thetreasurebox.sg" 249.6px, vừa máy 320px sau khi giảm lề card trên điện thoại còn 16px (khung 252px); badge cause dài nhất 219.8px. Email "hello@thetreasureboxsg.com" xuống 2 dòng trên máy 320px, vừa một dòng từ 360px.
+  - Kiểm tra: trang Organisation 240/240 trên desktop và điện thoại cho cả hai tổ chức (từng giá trị so với API thật, tab và URL, Read more, Share, link từ Support a Cause và trang Project). Các bài cũ vẫn qua: Project + Home 179/179, Support a Cause 208/208, Events 93/93, 4 trang 34/34, Donate 88/88, bộ nút 20/20. Chưa xem bằng mắt trên trình duyệt; mã QR chưa quét thử bằng điện thoại.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+
+- **21/12/2026, thẻ project bỏ thanh tiến độ và %.** Theo lệnh của anh: team đã chốt bỏ thanh tiến độ và % từ bản trước.
+  - Thẻ project dùng chung (`redesign-cards.js`, `redesign-cards.css`) không còn thanh tiến độ và con số %. Dòng số tiền giữ nguyên: "S$… raised of S$…" khi có mục tiêu, "S$… raised" khi không có.
+  - Áp dụng ở cả 5 trang dùng thẻ này: Home (Make a difference today), Support a Cause, Campaign (In this campaign), Project (Similar Projects), Organisation.
+  - Không đổi: khung Give trên trang Project vẫn có thanh tiến độ và "23.54% of S$74,000", vì trang Project thật có thanh này (thanh online / offline / processing); thẻ tổng của Campaign vẫn giữ thanh mục tiêu, nhưng campaign đang tắt mục tiêu nên thanh không hiện.
+  - Kiểm tra: không thẻ nào còn thanh hay %. Support a Cause + Campaign 208/208, Project + Home 182/182, Organisation 240/240, 4 trang 34/34, Events 93/93, Donate 88/88, bộ nút 20/20. Chưa xem bằng mắt trên trình duyệt.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+
+- **21/12/2026, header mới cho trang Join an Event.** Anh yêu cầu chỉ làm mới header; phần main (cột bộ lọc, danh sách theo ngày, thẻ Create Event bên phải, bảng lọc trên điện thoại) giữ đúng bản trước, không đổi một ký tự.
+  - Lần đầu em làm lại cả phần main (ô lọc dạng pill, thẻ lớn, lưới thẻ) và hero tối có gạch chân vàng; anh không chịu cả hai. Phần main đã trả về bản cũ; hero tối đã bỏ.
+  - Header mới: dải sáng như Support a Cause (nền #F5FAFF sang trắng, ánh xanh và vàng nhạt phía phải), chip "4 upcoming events" (tổng số event Upcoming trên production), tiêu đề Events, câu phụ của trang thật (giờ hiện cả trên điện thoại). Bỏ ảnh banner tối của trang thật.
+  - Bên phải, chỉ trên desktop: hình vẽ SVG tự vẽ bằng màu brand (tờ lịch có ngày đánh dấu, tấm vé, ghim bản đồ, nhóm người, nét mũi tên và lấp lánh vẽ tay), không chữ, không cần dữ liệu; 4 phần trôi chậm lên xuống, tắt khi máy bật giảm chuyển động. Bản trước dùng 3 thẻ event sắp tới; anh chọn đổi sang hình tự vẽ để team dev không phải đưa dữ liệu vào header.
+  - Kiểm tra: trang Events 103/103 trên desktop và điện thoại. Các bài khác vẫn qua: Support a Cause + Campaign 208/208, Project + Home 182/182, Organisation 240/240, 4 trang 34/34, Donate 88/88, bộ nút 20/20. Chưa xem bằng mắt trên trình duyệt.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+
+- **21/12/2026, nút chính: tắt animation, viền tĩnh xanh sang vàng.** Theo lệnh của anh. Nút chính (navy) trên mọi trang có viền 2px chuyển từ #5FB5F9 bên trái sang #F7CE54 bên phải, luôn hiện, không chạy. Các nút khác không còn viền chạy khi rê chuột. Giữ: nút nhấc lên và vệt sáng lướt qua khi rê chuột, bóng đổ, nhấn lún. Trang xem thử tạm `redesign-buttons-ring.html` đã xóa.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
