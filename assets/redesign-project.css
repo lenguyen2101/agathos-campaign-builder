@@ -46,7 +46,7 @@ body{margin:0}
 .agx .seg{flex:1;height:44px;border:0;border-radius:999px;font-size:14.5px;font-weight:600;transition:background .25s,color .25s,box-shadow .25s}
 .agx .give .btn{display:flex;width:100%;margin-top:12px}
 .agx .give .note{display:block;font-size:13.5px;line-height:1.5;color:#646E85;margin-top:14px;text-align:center}
-.agx .give h3{font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:28px;line-height:1.16;letter-spacing:-0.025em;font-weight:600;color:#354FA2;margin-top:16px}
+.agx .give h3{font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:28px;line-height:1.16;letter-spacing:-0.025em;font-weight:600;color:#1F2433;margin-top:16px}
 .agx .give .lead{font-size:15px;line-height:1.55;color:#646E85;margin-top:10px}
 .agx .give .pad{margin-top:22px}
 .agx .blk{margin-top:84px}
@@ -72,7 +72,7 @@ body{margin:0}
 .agx .cc .ph{display:block;height:244px}
 .agx .cc .meta{margin-bottom:12px}
 .agx .cb{display:block;padding:18px 10px 12px}
-.agx .ct{display:block;font-size:20px;line-height:1.28;font-weight:600;letter-spacing:-0.022em;color:#354FA2;height:52px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.agx .ct{display:block;font-size:20px;line-height:1.28;font-weight:600;letter-spacing:-0.022em;color:#1F2433;height:52px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .agx .by{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;color:#646E85}
 .agx .by img,.agx .by i{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;border:1px solid #E4EAF3}
 .agx .by i{display:flex;align-items:center;justify-content:center;background:#EAF5FE;color:#354FA2;font-size:10px;font-weight:700;font-style:normal;border:0}
@@ -103,17 +103,17 @@ body{margin:0}
 .agx .give .more{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:16px;border-top:1px solid #E4EAF3;font-size:14.5px;font-weight:600;color:#354FA2}
 .agx .trust{display:flex;align-items:flex-start;gap:14px;margin-top:16px;padding:18px 20px;border-radius:22px;background:#F5FAFF}
 .agx .trust .ic{width:52px;flex:none;display:block}
-.agx .trust b{display:block;font-size:15.5px;font-weight:600;color:#354FA2}
+.agx .trust b{display:block;font-size:15.5px;font-weight:600;color:#1F2433}
 .agx .trust small{display:block;font-size:13.5px;line-height:1.5;color:#646E85;margin-top:3px}
 .agx .trust a{display:inline-block;font-size:13.5px;font-weight:600;color:#354FA2;margin-top:6px}
 .agx .recent{padding:0 6px}
-.agx .side-h{margin:0 0 6px;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:21px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#354FA2}
+.agx .side-h{margin:0 0 6px;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:21px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#1F2433}
 .agx .recent .r{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4EAF3;font-size:15px;color:#1F2433}
 .agx .recent .r:first-of-type{border-top:0}
 .agx .recent .r > i{width:36px;height:36px;flex:none;display:block}
 .agx .recent .r > span{flex:1;display:block}
 .agx .recent .r small{display:block;font-size:12.5px;color:#646E85;margin-top:1px}
-.agx .recent .r > b{font-weight:700;color:#354FA2;font-variant-numeric:lining-nums tabular-nums}
+.agx .recent .r > b{font-weight:700;color:#1F2433;font-variant-numeric:lining-nums tabular-nums}
 .agx .recent .bw{display:flex;margin-top:10px}
 .agx .who{margin-top:30px;padding:24px 24px 22px;border-radius:24px;background:#FEF8E3;position:relative}
 .agx .who .oh{display:flex;align-items:center;gap:12px;margin-top:14px}
@@ -132,14 +132,14 @@ body{margin:0}
 .agx .ptab{border:0;background:none;padding:14px 18px 14px;margin-bottom:-2px;border-bottom:3px solid transparent;font-size:16px;font-weight:600;white-space:nowrap;transition:color .25s,border-color .25s}
 .agx .pane{padding-top:8px}
 .agx .pb{margin-top:40px}
-.agx .pb h3{font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:30px;line-height:1.16;letter-spacing:-0.026em;font-weight:600;color:#354FA2}
+.agx .pb h3{font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:30px;line-height:1.16;letter-spacing:-0.026em;font-weight:600;color:#1F2433}
 .agx .pb h4{font-size:17px;line-height:1.3;font-weight:700;color:#1F2433;margin-top:26px}
 .agx .pb p{font-size:17px;line-height:1.68;color:#1F2433;margin-top:14px}
 .agx .pb p strong{font-weight:600;color:#354FA2}
 .agx .acg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
 .agx .ac{display:flex;gap:14px;align-items:flex-start;padding:18px 18px 18px 16px;border-radius:22px;background:#F5FAFF}
 .agx .ac .ic{width:38px;flex:none;display:block;margin-top:1px}
-.agx .ac b{display:block;font-size:16px;line-height:1.3;font-weight:600;color:#354FA2}
+.agx .ac b{display:block;font-size:16px;line-height:1.3;font-weight:600;color:#1F2433}
 .agx .ac span.d{display:block;font-size:14px;line-height:1.55;color:#4A5468;margin-top:5px}
 .agx .ben{position:relative;margin-top:16px;padding:24px 26px 26px;border-radius:24px;background:#FEF8E3}
 .agx .ben p:first-of-type{margin-top:0}
@@ -153,7 +153,7 @@ body{margin:0}
 .agx .phs .ic{width:46px;height:46px;flex:none;display:block;position:relative}
 .agx .phs .ic em{position:absolute;left:0;top:0;width:46px;height:46px;display:block;text-align:center;line-height:46px;font-style:normal;font-size:19px;font-weight:700;color:#354FA2}
 .agx .phs .n{font-size:13px;font-weight:600;color:#646E85;display:block}
-.agx .phs b{display:block;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;color:#354FA2}
+.agx .phs b{display:block;font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-0.02em;color:#1F2433}
 .agx .phs p{font-size:14.5px;line-height:1.6;color:#1F2433;margin-top:12px}
 .agx .phs .w{display:flex;margin-top:16px}
 .agx .phs .top > div{flex:1;min-width:0}
@@ -163,10 +163,10 @@ body{margin:0}
 .agx .li:first-child{border-top:0}
 .agx .li .ic{width:44px;flex:none;display:block}
 .agx .li img{width:96px;height:72px;border-radius:14px;object-fit:cover;flex:none}
-.agx .li b{display:block;font-size:16px;font-weight:600;color:#354FA2}
+.agx .li b{display:block;font-size:16px;font-weight:600;color:#1F2433}
 .agx .li p{font-size:15px;line-height:1.55;color:#1F2433;margin-top:4px}
 .agx .li small{display:block;font-size:13px;color:#646E85;margin-top:4px}
-.agx .li .amt{margin-left:auto;font-size:17px;font-weight:700;color:#354FA2;font-variant-numeric:lining-nums tabular-nums}
+.agx .li .amt{margin-left:auto;font-size:17px;font-weight:700;color:#1F2433;font-variant-numeric:lining-nums tabular-nums}
 .agx .pane .bw{display:flex;margin-top:18px}
 .agx .simh{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
 .agx .simg{display:flex;gap:24px;margin-top:28px}

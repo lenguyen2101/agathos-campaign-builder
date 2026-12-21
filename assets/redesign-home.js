@@ -14,7 +14,7 @@
     renderVals() {
       const s = this.st();
       const slides = [
-        { k: 'Impact giving for the hidden', t: 'Hidden Causes. Visible Impact.', size: 'xl', d: 'Where faith finds the forgotten.\nA collective movement by a group of Christian Leaders who serve or support social & community charities to reflect God\u2019s heart.', cta: 'View Campaign' },
+        { k: 'Impact giving for the hidden', t: 'Hidden Causes. Visible Impact.', size: 'xl', d: 'Where faith finds the forgotten.\nA collective movement by a group of Christian Leaders who serve or support social & community charities to reflect God\u2019s heart.', cta: 'View Campaign', href: 'redesign-campaign.html' },
         { k: 'Agathos community', t: 'We\u2019re proud of you, Daniel', size: 'xl', d: 'Our co-founder, Daniel Long, is the 2026 Marketplace Impact Award winner at the Salt&Light Inspiration Awards', cta: 'Read the article' },
         { k: 'Impact story: YWAM Beirut Impact', t: 'Agathos champions Christian ground-up initiatives', size: 'l', d: '45,000 hot meals distributed in Lebanon to displaced families', cta: '' },
         { k: 'Impact story: Mission Seed Fund', t: 'Agathos stands behind Singapore\u2019s call to the Great Commission', size: 'l', d: '$199,000 raised in support of home-grown missionaries from Singapore', cta: 'Support the Cause' },
@@ -28,7 +28,7 @@
       const maxC = 1;
       const vals = Object.assign(this.navVals(), {
         stageRef: this._sref || (this._sref = (el) => { if (el && !this._on) { this._on = true; this.start(); } }),
-        slide: { k: cur.k, t: cur.t, d: cur.d, cta: cur.cta, cls: 'ht ' + cur.size, n: '0' + (s.i + 1) },
+        slide: { k: cur.k, t: cur.t, d: cur.d, cta: cur.cta, href: cur.href || 'redesign-project.html', cls: 'ht ' + cur.size, n: '0' + (s.i + 1) },
         nextT: slides[nx].t,
         dashes: slides.map((x, k) => ({ s: k < s.i ? 'width: 100%; transition: none' : (k === s.i ? 'width: 100%; transition: width 5s linear' : 'width: 0; transition: none') })),
         hprev: () => { this.go(s.i - 1); this.start(); },

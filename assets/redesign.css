@@ -44,8 +44,8 @@
 .agx .meta .cat{flex:none;background:#EAF5FE;color:#354FA2;font-weight:600;padding:6px 10px;border-radius:999px}
 .agx .meta .loc{display:block;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .agx .meta .loc svg{display:inline-block;vertical-align:-2px;margin-right:4px}
-.agx .h1{font-size:72px;line-height:1.04;letter-spacing:-0.035em;font-weight:600;color:#354FA2;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
-.agx .h2{font-size:42px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;color:#354FA2;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.agx .h1{font-size:72px;line-height:1.04;letter-spacing:-0.035em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.agx .h2{font-size:42px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
 .agx .sub{font-size:17px;line-height:1.55;color:#646E85;margin-top:10px}
 .agx .mark{white-space:nowrap;position:relative;display:inline-block;z-index:0}
 .agx .mark .ul{position:absolute;left:-3%;bottom:-0.04em;width:106%;height:0.36em;z-index:-1;display:block}
@@ -54,15 +54,38 @@
 .agx .mark.sky{display:inline;position:static}
 .agx .tn{font-variant-numeric:lining-nums tabular-nums}
 .agx .serif{font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-weight:600;letter-spacing:-0.02em}
-.agx .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;border:1.5px solid transparent;font-size:16px;font-weight:700;line-height:1;white-space:nowrap;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .2s,border-color .2s;letter-spacing:-0.005em}
-.agx .btn:hover{transform:translateY(-2px)}
-.agx .btn-p{background:#354FA2;color:#FFFFFF;box-shadow:0 10px 24px rgba(53,79,162,0.28)}
-.agx .btn-p:hover{background:#354FA2;box-shadow:0 14px 30px rgba(53,79,162,0.36)}
-.agx .btn-o{background:#FFFFFF;color:#354FA2;border-color:#C9D2E6;font-weight:600}
-.agx .btn-o:hover{border-color:#354FA2}
-.agx .btn-y{background:#F7CE54;color:#1F2433;box-shadow:0 10px 24px rgba(247,206,84,0.34)}
-.agx .btn-s{background:#EAF5FE;color:#354FA2;font-weight:600}
+.agx .btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;border:1.5px solid transparent;font-size:16px;font-weight:700;line-height:1;white-space:nowrap;letter-spacing:-0.005em;--bx-sheen:rgba(255,255,255,0.55);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .2s,color .2s}
+.agx .btn:hover,.agx .btn.is-h{transform:translateY(-2px)}
+/* Buttons: ::after is the sheen that sweeps across on hover; ::before is the rim of light (sky, yellow, white head) that runs round the border,
+   always on Main, on hover for the others. .is-h / .is-p / .is-f hold hover, pressed and focus still on redesign-buttons.html. */
+@property --bxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes bx-spin{to{--bxa:360deg}}
+.agx .btn::before,.agx .btn::after{content:"";position:absolute;inset:-1.5px;border-radius:inherit;pointer-events:none}
+.agx .btn::after{z-index:-1;opacity:0;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,var(--bx-sheen) 50%,rgba(255,255,255,0) 60%) 100% 0/300% 100% no-repeat}
+.agx .btn:hover::after{opacity:1;background-position:0 0;transition:background-position .85s cubic-bezier(.3,.6,.2,1)}
+.agx .btn.is-h::after{opacity:1;background-position:50% 0}
+.agx .btn::before{padding:2px;opacity:0;transition:opacity .35s;background:conic-gradient(from var(--bxa),rgba(95,181,249,0) 0%,rgba(95,181,249,0) 50%,rgba(95,181,249,0.95) 72%,#F7CE54 88%,#FFFFFF 97%,rgba(255,255,255,0) 97.6%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.agx .btn > span[aria-hidden]{display:inline-block;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.agx .btn:hover > span[aria-hidden],.agx .btn.is-h > span[aria-hidden]{transform:translateX(4px)}
+.agx .btn-p{background:radial-gradient(120% 160% at 50% -60%,rgba(255,255,255,0.3),rgba(255,255,255,0) 58%),linear-gradient(180deg,#4A68C6 0%,#354FA2 55%,#2E4794 100%);color:#FFFFFF;box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),inset 0 -2px 0 rgba(14,24,64,0.22),0 10px 24px -8px rgba(53,79,162,0.7)}
+.agx .btn-p::before{opacity:1;animation:bx-spin 4.5s linear infinite}
+.agx .btn-p:hover,.agx .btn-p.is-h{box-shadow:inset 0 1px 0 rgba(255,255,255,0.32),inset 0 -2px 0 rgba(14,24,64,0.22),0 16px 32px -10px rgba(53,79,162,0.75),0 0 28px -6px rgba(95,181,249,0.7)}
+.agx .btn-y{background:radial-gradient(120% 160% at 50% -60%,rgba(255,255,255,0.6),rgba(255,255,255,0) 58%),linear-gradient(180deg,#FFE08A 0%,#F7CE54 55%,#EDB92E 100%);color:#18214A;box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -2px 0 rgba(150,100,0,0.16),0 10px 22px -8px rgba(237,185,46,0.8)}
+.agx .btn-y:hover,.agx .btn-y.is-h{box-shadow:inset 0 1px 0 rgba(255,255,255,0.65),inset 0 -2px 0 rgba(150,100,0,0.16),0 16px 30px -10px rgba(237,185,46,0.85),0 0 26px -6px rgba(247,206,84,0.8)}
+.agx .btn-o{--bx-sheen:rgba(95,181,249,0.28);background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(120deg,#5FB5F9,#354FA2) border-box;border-color:transparent;color:#354FA2;box-shadow:0 2px 6px -2px rgba(24,33,74,0.12)}
+.agx .btn-o:hover,.agx .btn-o.is-h{background:linear-gradient(#F3F9FF,#F3F9FF) padding-box,linear-gradient(120deg,#5FB5F9,#354FA2) border-box;box-shadow:0 12px 24px -12px rgba(53,79,162,0.5)}
+.agx .btn-w{--bx-sheen:rgba(95,181,249,0.26);background:linear-gradient(180deg,#FFFFFF 0%,#EEF6FF 100%);color:#354FA2;box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -2px 0 rgba(53,79,162,0.1),0 14px 30px -12px rgba(8,16,48,0.6)}
+.agx .btn-w:hover,.agx .btn-w.is-h{box-shadow:inset 0 1px 0 #FFFFFF,inset 0 -2px 0 rgba(53,79,162,0.1),0 18px 34px -12px rgba(8,16,48,0.65),0 0 30px -6px rgba(95,181,249,0.8)}
+.agx .btn-s{--bx-sheen:rgba(95,181,249,0.3);background:#EAF5FE;color:#354FA2}
+.agx .btn-s:hover,.agx .btn-s.is-h{box-shadow:0 12px 24px -12px rgba(53,79,162,0.4)}
+.agx :is(.btn-y,.btn-o,.btn-w,.btn-s):is(:hover,.is-h)::before{opacity:1;animation:bx-spin 3s linear infinite}
 .agx .btn-sm{height:44px;padding:0 20px;font-size:14.5px}
+.agx .btn:active,.agx .btn.is-p{transform:translateY(0) scale(.97);transition-duration:.1s}
+.agx .btn:focus-visible,.agx .btn.is-f{outline:3px solid rgba(95,181,249,0.65);outline-offset:3px}
+.agx .btn:disabled{background:#E4EAF3;border-color:#E4EAF3;color:#9AA4B8;box-shadow:none;cursor:not-allowed;transform:none}
+.agx .btn-o:disabled{background:#FFFFFF}
+.agx .btn:disabled::before,.agx .btn:disabled::after{display:none}
+@media (prefers-reduced-motion:reduce){.agx .btn::before{animation:none;transition:none}.agx .btn::after{display:none}.agx .btn:hover{transform:none}}
 .agx .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:#FFFFFF;color:#1F2433;font-size:12.5px;font-weight:600;line-height:1;white-space:nowrap}
 .agx .chip-s{background:#EAF5FE;color:#354FA2}
 .agx .chip-y{background:#FBE7A9;color:#1F2433}
@@ -76,7 +99,7 @@
 .agx .lift:hover .ph img{transform:scale(1.05)}
 .agx .bar{height:10px;border-radius:999px;background:#DFF0FE;overflow:hidden}
 .agx .bar i{display:block;height:10px;border-radius:999px;background:#5FB5F9;transition:width .9s cubic-bezier(.2,.8,.2,1)}
-.agx .num{font-weight:700;letter-spacing:-0.025em;color:#354FA2;font-variant-numeric:lining-nums}
+.agx .num{font-weight:700;letter-spacing:-0.025em;color:#1F2433;font-variant-numeric:lining-nums}
 .agx .mute{color:#646E85}
 .agx .sec{padding:92px 0 0}
 .agx .foot{margin-top:92px;border-top:1px solid #E4EAF3}
@@ -103,9 +126,6 @@
 .agx .hd-r{display:flex;align-items:center;gap:10px;flex:none}
 .agx .lang{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:500;padding:10px 12px;border-radius:999px;color:#1F2433;margin-right:4px}
 .agx .lang:hover{background:#EFF7FE;color:#354FA2}
-.agx .btn-k{background:#5FB5F9;color:#1F2433}
-.agx .btn-k:hover{box-shadow:0 10px 22px rgba(95,181,249,0.36)}
-.agx .btn-w{background:#FFFFFF;color:#354FA2;box-shadow:0 10px 26px rgba(20,30,70,0.22)}
 .agx .burger{width:44px;height:44px;border:0;border-radius:50%;background:#EFF7FE;color:#354FA2;display:none;align-items:center;justify-content:center;padding:0;flex:none}
 .agx .sheet{display:none}
 .agx .only-m{display:none}
@@ -120,7 +140,7 @@
 .agx .tli img{width:100%;height:100%;object-fit:cover}
 .agx .tli i{position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FFFFFF;color:#354FA2;font-size:12.5px;font-weight:700;font-style:normal;display:flex;align-items:center;justify-content:center}
 .agx .tlx{display:block;flex:1;min-width:0}
-.agx .tlx b{display:block;font-size:17.5px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:#354FA2}
+.agx .tlx b{display:block;font-size:17.5px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:#1F2433}
 .agx .tlx small{display:block;font-size:14px;line-height:1.45;color:#646E85;margin-top:3px}
 .agx .tlm{display:block;flex:none;text-align:right}
 .agx .tlm .chip{display:inline-flex}
@@ -128,7 +148,7 @@
 .agx .tlmore{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:8px;border:0;border-radius:18px;background:#EFF7FE;color:#354FA2;font-size:15px;font-weight:700}
 .agx .tlnext{display:flex;align-items:center;gap:16px;margin-top:16px;padding:16px 18px;border:2px dashed #BFDFFB;border-radius:20px;font-size:14.5px;line-height:1.5;color:#646E85}
 .agx .tlnext i{width:40px;height:40px;border-radius:50%;background:#EAF5FE;color:#354FA2;font-size:24px;font-style:normal;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
-.agx .tlnext b{display:block;font-size:15.5px;font-weight:600;color:#354FA2}
+.agx .tlnext b{display:block;font-size:15.5px;font-weight:600;color:#1F2433}
 .agx .ft{margin-top:96px;background:#F5FAFF;border-top:1px solid #E4EAF3;flex:none}
 .agx .ft-in{display:flex;gap:40px;padding:56px 0 44px}
 .agx .ft-b{flex:1}
@@ -151,11 +171,12 @@
 .agx.m .hd-in{width:auto;margin:0 14px 0 18px;height:64px;gap:4px;justify-content:space-between}
 .agx.m .hd-r{gap:2px}
 .agx.m .hd .logo img{height:34px}
-.agx.m .hd .btn-k{background:none;color:#354FA2;padding:0 10px;height:44px;box-shadow:none;font-size:14.5px}
+.agx.m .hd-r .btn-p{background:none;color:#354FA2;padding:0 10px;height:44px;box-shadow:none;font-size:14.5px}
+.agx.m .hd-r .btn-p::before,.agx.m .hd-r .btn-p::after{display:none}
 .agx.m .burger{display:flex}
 .agx.m .sheet{display:block;padding:6px 18px 22px;border-top:1px solid #E4EAF3;border-bottom:1px solid #E4EAF3;background:#FFFFFF}
 .agx.m .sheet a{display:flex;align-items:center;min-height:48px;font-size:16px;font-weight:500;color:#1F2433;border-bottom:1px solid #EEF2F8}
-.agx.m .sheet .btn{display:flex;min-height:48px;margin:12px 0 6px;border-bottom:1.5px solid #C9D2E6;color:#354FA2;font-weight:600}
+.agx.m .sheet .btn{display:flex;min-height:48px;margin:12px 0 6px;border-bottom:1.5px solid transparent;color:#354FA2;font-weight:700}
 .agx.m .sheet small{display:block;font-size:13px;font-weight:600;color:#646E85;padding:16px 0 4px}
 .agx.m .sheet .sub2{padding-left:14px;font-weight:400;min-height:44px}
 .agx.m .h1{font-size:38px;line-height:1.06;letter-spacing:-0.03em}

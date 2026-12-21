@@ -73,7 +73,7 @@
         freqNote: monthly ? 'A monthly gift carries on into the next season. Change or stop it any time.' : 'One gift to Season 1. You will get updates as the relief reaches families.',
         notify: s.notify,
         toggleNotify: () => this.setState({ notify: !s.notify }),
-        notifyBtn: s.notify ? 'background: #EAF5FE; color: #354FA2; box-shadow: none' : 'background: #F7CE54; color: #1F2433; box-shadow: 0 10px 24px rgba(247,206,84,0.34)',
+        notifyCls: s.notify ? 'btn btn-s' : 'btn btn-y',
         notifyLabel: s.notify ? 'You will hear first' : 'Tell me when it opens',
         notifyNote: s.notify ? 'We will email you the day Season ' + sel.n + ' opens. Tap again to undo.' : 'One email on opening day. Nothing else.'
       };

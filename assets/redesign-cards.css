@@ -1,0 +1,90 @@
+/* Agathos redesign concept: project and organisation cards, category chips, filter selects, the sign-in prompt.
+   Shared by redesign-campaign.html and redesign-support-a-cause.html; values come from assets/redesign-cards.js. */
+
+.agx .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.agx .pcard{display:flex;flex-direction:column;padding:10px;min-width:0}
+.agx .pcard .ph{display:block;height:228px;flex:none}
+.agx .pcard .ph.none{background:linear-gradient(135deg,#EAF5FE,#DFF0FE)}
+.agx .pbadge{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.agx .pbadge .chip{height:28px;box-shadow:0 4px 12px rgba(24,33,74,0.14)}
+.agx .chip-tax{background:#FFFFFF;color:#1F2433;border:1px solid #F7CE54}
+.agx .chip-done{background:#E7F6EE;color:#1E6B45}
+.agx .pcard .pb{display:flex;flex-direction:column;flex:1;padding:18px 10px 12px}
+.agx .pcard .meta{margin-bottom:12px}
+.agx .pn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:52px;overflow:hidden;font-size:20px;line-height:1.28;font-weight:600;letter-spacing:-0.022em;color:#1F2433}
+.agx .pby{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;color:#646E85}
+.agx .pby img,.agx .pby i{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;border:1px solid #E4EAF3}
+.agx .pby i{display:flex;align-items:center;justify-content:center;background:#EAF5FE;color:#354FA2;font-size:10px;font-weight:700;font-style:normal;border:0}
+.agx .pby span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agx .ptrust{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.agx .tm{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.agx .tm::before{content:"";width:12px;height:12px;border-radius:50%;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0a6 6 0 1 0 0 12A6 6 0 0 0 6 0zm2.7 4.2-3.2 3.6a.6.6 0 0 1-.9 0L3.3 6.4a.6.6 0 1 1 .9-.8l.9.9 2.7-3a.6.6 0 1 1 .9.7z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0a6 6 0 1 0 0 12A6 6 0 0 0 6 0zm2.7 4.2-3.2 3.6a.6.6 0 0 1-.9 0L3.3 6.4a.6.6 0 1 1 .9-.8l.9.9 2.7-3a.6.6 0 1 1 .9.7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.agx .tm-c{background:#E7F6EE;color:#1E6B45}
+.agx .tm-a{background:#EAF5FE;color:#354FA2}
+.agx .pfoot{display:block;margin-top:auto;padding-top:18px}
+.agx .pfoot .bar{display:block;margin-bottom:12px}
+.agx .pcr{display:flex;align-items:baseline;gap:8px;font-size:14px;color:#646E85;white-space:nowrap}
+.agx .pcr .num{font-size:24px;line-height:1}
+.agx .pcr em{margin-left:auto;font-style:normal;font-weight:600;color:#354FA2;font-variant-numeric:lining-nums}
+.agx .pbtn{display:flex;width:100%;margin-top:14px}
+.agx .pfoot > .pbtn:first-child{margin-top:0}
+
+.agx .ocard{display:flex;flex-direction:column;padding:10px;min-width:0}
+.agx .ocard .ob{position:relative;display:block;height:150px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#EAF5FE,#DFF0FE);flex:none}
+.agx .ocard .ob img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.agx .ocard:hover .ob img{transform:scale(1.05)}
+.agx .ocard .ob b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:64px;font-weight:600;color:#BFDFFB}
+.agx .ocard .ol{position:relative;width:64px;height:64px;margin:-34px 0 0 16px;border-radius:50%;border:3px solid #FFFFFF;background:#EAF5FE;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#354FA2;font-size:18px;font-weight:700;box-shadow:0 6px 16px rgba(24,33,74,0.12);flex:none}
+.agx .ocard .ol img{width:100%;height:100%;object-fit:cover}
+.agx .ocard .obd{display:flex;flex-direction:column;flex:1;padding:12px 10px 12px}
+.agx .ocard .on{display:block;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:#1F2433}
+.agx .ocard .tm{align-self:flex-start;margin-top:8px}
+.agx .ocard .oa{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:10px;font-size:14.5px;line-height:1.5;color:#646E85}
+.agx .ocard .ocz{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.agx .ocard .meta{margin-top:12px}
+
+.agx .fchips{display:flex;flex-wrap:wrap;gap:8px}
+.agx .fchip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #E4EAF3;background:#FFFFFF;color:#1F2433;font-size:14px;font-weight:600;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.agx .fchip:hover{border-color:#5FB5F9}
+.agx .fchip small{font-size:12.5px;font-weight:700;color:#354FA2;font-variant-numeric:lining-nums}
+.agx .fchip[aria-pressed="true"]{background:#354FA2;border-color:#354FA2;color:#FFFFFF}
+.agx .fchip[aria-pressed="true"] small{color:#F7CE54}
+.agx .frow{display:flex;align-items:center;gap:10px}
+.agx .fsel{position:relative;display:inline-flex;align-items:center}
+.agx .fsel select{appearance:none;-webkit-appearance:none;height:44px;width:220px;padding:0 40px 0 18px;border-radius:999px;border:1px solid #E4EAF3;background:#FFFFFF;color:#1F2433;font:600 14.5px/1 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;text-overflow:ellipsis}
+.agx .fsel select:hover{border-color:#5FB5F9}
+.agx .fsel select:focus-visible{outline:3px solid rgba(95,181,249,0.65);outline-offset:2px}
+.agx .fsel svg{position:absolute;right:16px;pointer-events:none;color:#646E85}
+.agx .empty{padding:64px 0 24px;text-align:center}
+.agx .empty b{display:block;font-size:20px;font-weight:600;color:#1F2433}
+.agx .lmore{display:flex;justify-content:center;margin-top:36px}
+.agx .lmore .btn{min-width:200px}
+
+.agx .amodal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(24,33,74,0.42)}
+.agx .amodal .box{position:relative;width:520px;max-width:100%;padding:40px 36px 32px;border-radius:28px;background:#FFFFFF;text-align:center;box-shadow:0 30px 70px rgba(24,33,74,0.3);animation:agx-rise .35s cubic-bezier(.2,.8,.2,1) both}
+.agx .amodal .x{position:absolute;right:16px;top:16px;width:40px;height:40px;border:0;border-radius:50%;background:#EFF7FE;color:#354FA2;display:flex;align-items:center;justify-content:center;padding:0}
+.agx .amodal .ic{width:64px;height:64px;margin:0 auto;border-radius:50%;background:#EAF5FE;color:#354FA2;display:flex;align-items:center;justify-content:center}
+.agx .amodal h2{margin-top:18px;font:600 26px/1.2 'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-0.02em;color:#1F2433}
+.agx .amodal p{margin-top:10px;font-size:15.5px;line-height:1.5;color:#646E85}
+.agx .amodal .acts{display:flex;gap:10px;justify-content:center;margin-top:26px}
+.agx .amodal .acts .btn{min-width:150px}
+
+.agx.m .pgrid{grid-template-columns:minmax(0,1fr);gap:14px}
+.agx.m .pcard,.agx.m .ocard{padding:8px}
+.agx.m .pcard .ph{height:196px;border-radius:18px}
+.agx.m .pcard .pb{padding:14px 8px 10px}
+.agx.m .pn{font-size:18px;height:46px}
+.agx.m .pcr{flex-wrap:wrap;row-gap:6px}
+.agx.m .pcr em{display:none}
+.agx.m .fchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+.agx.m .fchips::-webkit-scrollbar{display:none}
+.agx.m .fchip{height:38px;padding:0 14px}
+.agx.m .frow{width:100%}
+.agx.m .fsel{flex:1;min-width:0}
+.agx.m .fsel select{width:100%}
+.agx.m .lmore{margin-top:24px}
+.agx.m .lmore .btn{width:100%}
+.agx.m .amodal{align-items:flex-end;padding:0}
+.agx.m .amodal .box{width:100%;max-width:600px;border-radius:28px 28px 0 0;padding:40px 22px 28px}
+.agx.m .amodal .acts{flex-direction:column}
+.agx.m .amodal .acts .btn{width:100%}

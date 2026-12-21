@@ -18,7 +18,7 @@
     <div class="hd-in">
       <a class="logo" href="redesign.html"><img src="assets/img/redesign/agathos-logo.png" alt="agathos"></a>
       <nav class="nav only-d" aria-label="Main">
-        <a href="redesign.html">Support a Cause</a>
+        <a href="redesign-support-a-cause.html">Support a Cause</a>
         <a href="#">Join an Event</a>
         <div class="dd">
           <a class="ddt" href="#">About Us <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -35,14 +35,14 @@
       <div class="hd-r">
         <a class="lang only-d" href="#" aria-label="Language: English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.600"/><path d="M3 12h18M12 3c2.600 2.400 3.900 5.400 3.900 9s-1.300 6.600-3.900 9c-2.600-2.400-3.900-5.400-3.900-9s1.300-6.600 3.900-9z" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg>EN</a>
         <a class="btn btn-o btn-sm only-d" href="#">+ Create</a>
-        <a class="btn btn-k btn-sm" href="#">Log In / Sign Up</a>
+        <a class="btn btn-p btn-sm" href="#">Log In / Sign Up</a>
         <button class="burger" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       </div>
     </div>
     <rd-if value="{{menuOpen}}">
       <nav class="sheet" aria-label="Menu">
         <a class="btn btn-o" href="#">+ Create</a>
-        <a href="redesign.html">Support a Cause</a>
+        <a href="redesign-support-a-cause.html">Support a Cause</a>
         <a href="#">Join an Event</a>
         <small>About Us</small>
         <a class="sub2" href="#">Our Story</a>
@@ -56,7 +56,7 @@
   </header>
 
   <div class="wrap" ref="{{stageRef}}">
-    <nav class="bc" aria-label="Breadcrumb"><a href="redesign.html">Home</a><span aria-hidden="true">&#8250;</span><a href="#">Support a Cause</a><span aria-hidden="true">&#8250;</span><b>Nepal Flash Flood Relief Program</b></nav>
+    <nav class="bc" aria-label="Breadcrumb"><a href="redesign.html">Home</a><span aria-hidden="true">&#8250;</span><a href="redesign-support-a-cause.html">Support a Cause</a><span aria-hidden="true">&#8250;</span><b>Nepal Flash Flood Relief Program</b></nav>
     <div class="title">
       <div class="l">
         <div class="meta rise"><span class="cat">Humanitarian</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Rasuwa District, Nepal</span></div>
@@ -105,7 +105,7 @@
             <h3>{{sel.when}}</h3>
             <p class="lead">{{sel.lead}}</p>
             <div class="pad">
-              <button class="btn" style="{{notifyBtn}}" onClick="{{toggleNotify}}" aria-pressed="{{notify}}">{{notifyLabel}}</button>
+              <button class="{{notifyCls}}" onClick="{{toggleNotify}}" aria-pressed="{{notify}}">{{notifyLabel}}</button>
               <a class="btn btn-o" href="redesign-donate.html">Give to Season 1 now</a>
             </div>
             <span class="note">{{notifyNote}}</span>
@@ -296,7 +296,7 @@
       <div class="simg">
         <a class="card lift cc" href="#">
             <span class="ph"><img src="assets/img/redesign/cambodia-hands.jpg" alt="Hands raised in worship at a gathering in Svay Rieng"></span>
-            <span class="cb"><span class="meta"><span class="cat">Missions &amp; Evangelism</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Svay Rieng, Cambodia</span></span>
+            <span class="cb"><span class="meta"><span class="cat">Missions &amp; Evangelism</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Cambodia</span></span>
               <b class="ct">Cambodia, Svay Rieng: Reaching a province for Jesus</b>
               <span class="by"><i>FR</i><span>by Fire and Rain International Ministries</span></span>
               <span class="bar"><i style="width: 3.3%"></i></span>
@@ -336,7 +336,7 @@
         <span class="mail">hello@agathos.be</span>
       </div>
       <div class="ft-c"><b>Get Started</b><a href="#">Host an Event</a><a href="#">Register an Organization</a></div>
-      <div class="ft-c"><b>Connect &amp; Explore</b><a href="redesign.html">Support a Cause</a><a href="#">Join an Event</a><a href="redesign-organisation.html">View Organizations</a></div>
+      <div class="ft-c"><b>Connect &amp; Explore</b><a href="redesign-support-a-cause.html">Support a Cause</a><a href="#">Join an Event</a><a href="redesign-organisation.html">View Organizations</a></div>
       <div class="ft-c"><b>About Us</b><a href="#">Our Story</a><a href="#">Our Team</a><a href="#">Advisory Board</a><a href="#">How It Works</a></div>
     </div>
     <div class="wrap ft-x"><span><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></span><span>© 2023 Agathos Investments Pte Ltd</span></div>

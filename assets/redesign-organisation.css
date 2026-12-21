@@ -19,7 +19,7 @@ body{margin:0}
 .agx .ab-t.clamp{max-height:216px}
 .agx .more{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;margin-top:14px;font-size:15.5px;font-weight:700;color:#354FA2}
 .agx .ab-r{border-left:1px solid #E4EAF3;padding-left:44px;min-width:0}
-.agx .side-h{margin:0;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:21px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#354FA2}
+.agx .side-h{margin:0;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:21px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#1F2433}
 .agx .ctl{margin-top:18px}
 .agx .ct + .ct{margin-top:18px}
 .agx .ct{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px;align-items:start}
@@ -37,14 +37,14 @@ body{margin:0}
 .agx .cc .ph{display:block;height:181px}
 .agx .cc .meta{margin-bottom:12px}
 .agx .cb{display:block;padding:18px 10px 12px}
-.agx .ctt{display:block;font-size:19px;line-height:26px;font-weight:600;letter-spacing:-0.02em;color:#354FA2;height:52px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.agx .ctt{display:block;font-size:19px;line-height:26px;font-weight:600;letter-spacing:-0.02em;color:#1F2433;height:52px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .agx .cc .bar{display:block;margin-top:18px}
 .agx .cr{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-size:14px;color:#646E85;white-space:nowrap}
 .agx .cr .num{font-size:24px;line-height:1}
 .agx .cr em{margin-left:auto;font-style:normal;font-weight:600;color:#354FA2;font-variant-numeric:lining-nums}
 .agx .empty{margin-top:32px;padding:44px 24px 48px;border-radius:28px;background:#F5FAFF;text-align:center}
 .agx .empty .art{display:block;width:170px;margin:0 auto}
-.agx .empty b{display:block;margin-top:12px;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;color:#354FA2}
+.agx .empty b{display:block;margin-top:12px;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;color:#1F2433}
 .agx .empty p{margin-top:8px;font-size:15.5px;color:#646E85}
 .agx.m .cover{height:auto;border-radius:16px;margin-top:4px}
 .agx.m .cover img{height:auto}

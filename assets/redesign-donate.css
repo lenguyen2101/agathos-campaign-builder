@@ -8,7 +8,7 @@
 .gv .bk-in{width:1200px;margin:14px auto 0}
 .gv .bk-ph{height:520px;border-radius:28px;overflow:hidden;width:780px}
 .gv .bk-ph img{width:100%;height:100%;object-fit:cover}
-.gv .bk-t{margin-top:26px;font-size:42px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;color:#354FA2;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .bk-t{margin-top:26px;font-size:42px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
 .gv .shade{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(24,33,74,0.66)}
 .gv .stage{position:relative;padding:18px 0 56px}
 /* review bar: the note on its own line, the three switches under it (one line would need about 1190px) */
@@ -25,7 +25,7 @@
 .gv .phd > a.ib{grid-column:3}
 .gv .phd.hb{grid-template-columns:58px minmax(0,1fr) 44px;padding-left:22px}
 .gv .phd button.ib,.gv .phd span.ib{grid-column:1;justify-self:start}
-.gv .phd h2{min-width:0;font-size:26px;line-height:1.15;letter-spacing:-0.025em;font-weight:600;color:#354FA2;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .phd h2{min-width:0;font-size:26px;line-height:1.15;letter-spacing:-0.025em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
 .gv .ib{width:44px;height:44px;border-radius:50%;border:0;background:#EFF7FE;color:#354FA2;display:flex;align-items:center;justify-content:center;padding:0;flex:none;transition:background .2s}
 .gv .ib:hover{background:#DFF0FE}
 .gv .pbody{display:grid;grid-template-columns:minmax(0,1fr) 396px}
@@ -42,7 +42,7 @@
 .gv .note{margin:-4px 0 10px;font-size:14px;line-height:1.5;color:#646E85}
 .gv .row{display:flex;align-items:center;gap:10px;width:100%;min-height:66px;padding:0 20px;border:1.5px solid #C9D2E6;border-radius:20px;background:#FFFFFF;text-align:left;color:#1F2433;transition:border-color .2s,box-shadow .2s}
 .gv .row:hover{border-color:#354FA2}
-.gv .row > b{font-size:21px;font-weight:700;letter-spacing:-0.02em;color:#354FA2;line-height:1;font-variant-numeric:lining-nums;white-space:nowrap}
+.gv .row > b{font-size:21px;font-weight:700;letter-spacing:-0.02em;color:#1F2433;line-height:1;font-variant-numeric:lining-nums;white-space:nowrap}
 .gv .lgrow.on{border-color:#354FA2;box-shadow:0 0 0 4px #DFF0FE}
 .gv .pc{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:#EAF5FE;color:#354FA2;font-size:12.5px;font-weight:700;font-style:normal;line-height:1;white-space:nowrap}
 .gv .chg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#354FA2;white-space:nowrap}
@@ -66,7 +66,7 @@
 .gv .logos img.wide{height:20px;width:85px}
 .gv .sph{height:190px;border-radius:20px;overflow:hidden;background:#EAF5FE}
 .gv .sph img{width:100%;height:100%;object-fit:cover}
-.gv .sname{margin-top:14px;font-size:19px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#354FA2;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .sname{margin-top:14px;font-size:19px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
 .gv .sby{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px;margin-top:7px;font-size:14px;line-height:1.3;color:#646E85}
 .gv .sby img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 .gv .sby b{font-weight:500;color:#1F2433}
@@ -75,7 +75,7 @@
 .gv .sr b{font-weight:700;color:#1F2433;font-variant-numeric:lining-nums tabular-nums}
 .gv .st{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;border-top:1.5px dashed #C9D2E6;margin-top:10px;padding-top:12px}
 .gv .st span{font-size:15.5px;font-weight:600;color:#1F2433;white-space:nowrap}
-.gv .st b{font-size:32px;font-weight:700;letter-spacing:-0.03em;color:#354FA2;line-height:1.15;font-variant-numeric:lining-nums;white-space:nowrap}
+.gv .st b{font-size:32px;font-weight:700;letter-spacing:-0.03em;color:#1F2433;line-height:1.15;font-variant-numeric:lining-nums;white-space:nowrap}
 /* from S$1,000 the total is set a little smaller, so "Total Donation" and the amount stay on one line (S$12,345.50 fits) */
 .gv .st b.long{font-size:24px}
 .gv .tagl{text-align:right;margin-top:8px}
@@ -85,8 +85,6 @@
 .gv .acts .btn{width:100%}
 .gv .acts .btn + .btn{margin-top:10px}
 /* a button the step cannot take yet stays greyed until the step is complete (task237 plan D11) */
-.gv .btn:disabled{background:#E4EAF3;border-color:#E4EAF3;color:#9AA4B8;box-shadow:none;cursor:not-allowed;transform:none}
-.gv .btn-o:disabled{background:#FFFFFF}
 .gv .fine{font-size:13px;line-height:1.5;color:#646E85;text-align:center;margin:0 0 14px}
 .gv .fine.inm{display:none}
 
@@ -104,7 +102,7 @@
 @keyframes gv-fadeout{from{opacity:1}to{opacity:0}}
 /* desktop: no title and no × on the drawer; a tier, the shade or Esc close it */
 .gv .dhd{display:none;grid-template-columns:30px 1fr 40px;align-items:center;gap:10px}
-.gv .dhd h3{font-size:19px;line-height:1.2;letter-spacing:-0.02em;font-weight:600;color:#354FA2;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .dhd h3{font-size:19px;line-height:1.2;letter-spacing:-0.02em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
 .gv .dhd.ps{grid-template-columns:1fr 40px}
 .gv .dhd .ib{width:40px;height:40px}
 .gv .dbd{flex:1;min-height:0;overflow:auto;padding:22px}
@@ -119,7 +117,7 @@
 .gv .tier:hover{border-color:#354FA2}
 .gv .tier.on{border-color:#354FA2;background:#F5FAFF;box-shadow:inset 0 0 0 1px #354FA2}
 .gv .ta{display:flex;align-items:center;gap:8px}
-.gv .ta b{font-size:19px;font-weight:700;letter-spacing:-0.02em;color:#354FA2;line-height:1.1;font-variant-numeric:lining-nums;white-space:nowrap}
+.gv .ta b{font-size:19px;font-weight:700;letter-spacing:-0.02em;color:#1F2433;line-height:1.1;font-variant-numeric:lining-nums;white-space:nowrap}
 .gv .tl2{grid-column:2;font-size:13.5px;line-height:1.45;color:#646E85}
 .gv .tb{display:grid;grid-template-columns:22px 1fr;column-gap:12px;align-items:center;width:100%;grid-column:1 / 3;border:0;background:none;padding:0;text-align:left;color:#1F2433}
 .gv .tb b{font-size:16px;font-weight:600;color:#1F2433;white-space:nowrap}
@@ -143,7 +141,7 @@
 .gv .claim{max-width:540px;margin:6px auto 0;text-align:center}
 .gv .cl-art{width:132px;margin:0 auto 18px}
 .gv .cl-box{background:#FEF8E3;border-radius:24px;padding:24px 26px}
-.gv .cl-box h3{font-size:23px;line-height:1.2;letter-spacing:-0.025em;font-weight:600;color:#354FA2;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .cl-box h3{font-size:23px;line-height:1.2;letter-spacing:-0.025em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
 .gv .cl-box p{margin-top:8px;font-size:15px;line-height:1.5;color:#1F2433}
 .gv .inf{display:grid;grid-template-columns:22px 1fr;gap:10px;text-align:left;margin-top:14px;padding:13px 16px;border-radius:16px;background:#EFF7FE;font-size:14.5px;line-height:1.5;color:#1F2433}
 .gv .inf b{font-weight:700;color:#354FA2}
@@ -264,7 +262,7 @@
 .agx.m.gv .recap .st span{font-size:14.5px}
 .agx.m.gv .recap .st b{font-size:22px}
 .agx.m.gv .recap .st b.long{font-size:18px}
-.agx.m.gv .recap .sr.hl b{color:#354FA2}
+.agx.m.gv .recap .sr.hl b{color:#1F2433}
 .agx.m.gv .recap .sr.pm{margin-top:6px}
 .agx.m.gv .nl{margin-bottom:20px}
 .agx.m.gv .in{height:54px;border-radius:16px}
