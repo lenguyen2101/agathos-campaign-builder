@@ -1,146 +1,262 @@
 /* Agathos redesign concept: Donate page logic.
-   Markup lives in redesign-donate.html (template #rd-page). Runtime: assets/redesign.js. */
+   Markup lives in redesign-donate.html (template #rd-page). Runtime: assets/redesign.js.
+   The flow, its words and its rules follow /task237 on main (assets/task237.js, GitLab #237,
+   with Josias's round of 18/12/2026); only the look is the redesign's. */
 (function () {
   'use strict';
 
+  const TIERS = { '5': [5, 10, 15], '10': [10, 15, 20] };
+  /* the line under each tier is a draft for the team (task237 plan D2) */
+  const WHY = [
+    'Keeps Agathos free of platform fees for every cause.',
+    'Helps our team check and support each project on Agathos.',
+    'Helps us bring more partners and causes onto Agathos.'
+  ];
+  /* stand-in for the paragraph on what Agathos stands for (Josias, 18/12: "Copy pending"): the homepage's line from the team */
+  const ABOUT = 'Agathos doesn\u2019t charge platform fees. We depend on love gifts from donors like you so that we can continue supporting our partners.';
+  const PAY = [
+    { v: 'card', name: 'Credit card', note: '' },
+    { v: 'paynow', name: 'PayNow', note: 'For Singapore Only' }
+  ];
+  const TITLES = { form: 'Donate', claim: 'Claim Tax Deduction', details: 'Tax Deduction Details', email: 'Donate As Guest' };
+  const TO_PAY = 'Opens the AXS payment page, as today';
+  const TO_LOGIN = 'Opens Log In / Sign Up, as today';
+
+  function num(v) { const x = parseFloat(v); return isFinite(x) && x > 0 ? x : 0; }
+  /* typing: digits and one point, two decimals at most */
+  function clean(v) {
+    v = String(v).replace(/[^\d.]/g, '');
+    const i = v.indexOf('.');
+    if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, 2);
+    return v.replace(/^0+(?=\d)/, '');
+  }
+  /* S$105, S$1.85, S$1,250: whole dollars without decimals */
+  function fmt(c) {
+    const d = c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2);
+    const q = d.split('.');
+    q[0] = q[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return 'S$' + q.join('.');
+  }
+  function emailOk(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim()); }
+  function val(e) { return e && e.target && e.target.value != null ? String(e.target.value) : ''; }
+  function reduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
   /* Review shortcuts. redesign-donate.html?state=<name> opens the flow in that state:
-     filled, love, errors, min, claim, details, details-errors, guest.
-     ?user=in starts signed in, ?tax=off starts with tax deduction switched off. */
+     filled, love, other, claim, details, guest. ?user=in starts signed in, ?tax=off starts with
+     tax deduction off, ?tiers=10 uses the 10/15/20 tiers (default 5/10/15). */
+  const tiersQ = RD.query('tiers') === '10' ? '10' : '5';
   const FILLED = { amount: '100', lg: 0, pay: 'card' };
+  const otherQ = String(Math.round(100 * TIERS[tiersQ][0] / 100));
   const PRESETS = {
     filled: FILLED,
     love: Object.assign({}, FILLED, { drawer: true, draft: 0 }),
-    errors: { tried: true },
-    min: { amount: '30', lg: 0, pay: 'paynow' },
+    other: Object.assign({}, FILLED, { drawer: true, lg: 'other', lgOther: otherQ, otherAuto: true, draft: 'other', draftOther: otherQ, draftAuto: true }),
     claim: Object.assign({}, FILLED, { step: 'claim' }),
     details: Object.assign({}, FILLED, { step: 'details' }),
-    'details-errors': Object.assign({}, FILLED, { step: 'details', triedD: true, name: 'Tan Mei Ling', nric: 'S12345' }),
     guest: Object.assign({}, FILLED, { step: 'email' })
   };
-  const START = Object.assign({}, PRESETS[RD.query('state')] || {},
+  const BASE = {
+    step: 'form', dir: '', guest: true, taxOn: true, tiers: '5',
+    amount: '', lg: 0, lgOther: '', otherAuto: false, pay: '',
+    drawer: false, drawerOut: false, draft: 0, draftOther: '', draftAuto: false,
+    paySheet: false, payOut: false,
+    name: '', nric: '', email: '', consent: false, updates: false,
+    toast: '', toastOn: false
+  };
+  const START = Object.assign({}, PRESETS[RD.query('state')] || {}, { tiers: tiersQ },
     RD.query('user') === 'in' ? { guest: false } : {},
     RD.query('tax') === 'off' ? { taxOn: false } : {});
 
   class DonatePage extends RD.Page {
+    st() { return Object.assign({}, BASE, START, this.state || {}); }
+
+    amountC(s) { return Math.round(num(s.amount) * 100); }
+    /* a tier's gift is rounded off to whole dollars, as production does today (Josias, 18/12): S$111 at 15% is S$17, not S$16.65 */
+    tierC(s, i) { return Math.round(num(s.amount) * TIERS[s.tiers][i] / 100) * 100; }
+    /* Other Amount opens filled with the default tier's gift (5% or 10%), as a plain number the donor can backspace */
+    otherDefault(s) { const c = this.tierC(s, 0); return c ? String(c / 100) : ''; }
+    lgC(s) { return s.lg === 'other' ? Math.round(num(s.lgOther) * 100) : this.tierC(s, s.lg); }
+    /* when the button of the step can be pressed (task237 plan D11) */
+    canGo(s) {
+      if (s.step === 'email') return emailOk(s.email);
+      if (s.step === 'details') return !!s.name.trim() && !!s.nric.trim() && (!s.guest || emailOk(s.email)) && s.consent;
+      if (s.step === 'claim') return true;
+      return this.amountC(s) > 0 && !!s.pay;
+    }
+
+    focus(sel, caretEnd) {
+      const el = document.querySelector('#rd-app ' + sel);
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      if (caretEnd) { const n = el.value.length; el.setSelectionRange(n, n); }
+    }
+    toast(msg) {
+      clearTimeout(this._tt);
+      this.setState({ toast: msg, toastOn: true });
+      this._tt = setTimeout(() => this.setState({ toastOn: false }), 2400);
+    }
+
+    /* a new step: the content slides in from the side it comes from (forward from the right, Back from the left) */
+    goStep(name, dir) {
+      clearTimeout(this._drawer); clearTimeout(this._paySheet);
+      this.setState({ step: name, dir: dir || 'fwd', drawer: false, drawerOut: false, paySheet: false, payOut: false });
+      this.focus('.phd h2');
+    }
+    back() { const s = this.st(); this.goStep(s.step === 'claim' || !s.taxOn ? 'form' : 'claim', 'back'); }
+    /* Continue (signed in), Donate As Guest, Continue to Payment (task237 plan Part 2) */
+    goOn() {
+      const s = this.st();
+      if (!this.canGo(s)) return;
+      if (s.step === 'form' && s.taxOn) return this.goStep('claim');
+      if (s.step === 'form' && s.guest) return this.goStep('email');
+      this.toast(TO_PAY);
+    }
+    noThanks() { if (this.st().guest) this.goStep('email'); else this.toast(TO_PAY); }
+    /* switching guest or tax on the review bar starts the panel again from its first screen */
+    restart(patch) {
+      clearTimeout(this._drawer); clearTimeout(this._paySheet);
+      this.setState(Object.assign({ step: 'form', dir: '', drawer: false, drawerOut: false, paySheet: false, payOut: false }, patch));
+    }
+
+    /* closing a layer: it stays on screen while it slides away (the reverse of its opening), then goes */
+    shut(key, outKey, patch) {
+      clearTimeout(this['_' + key]);
+      if (reduced()) { this.setState(Object.assign({}, patch, { [key]: false, [outKey]: false })); return; }
+      this.setState(Object.assign({}, patch, { [outKey]: true }));
+      this['_' + key] = setTimeout(() => this.setState({ [key]: false, [outKey]: false }), 200);
+    }
+
+    /* the love gift tiers. Desktop: a drawer over the right column, a tier closes it at once, Other Amount keeps it open to type;
+       the shade or Esc close it. Phone: a sheet; picks wait for Save, and ×, the shade or Esc put back what was there */
+    openDrawer() {
+      const s = this.st();
+      clearTimeout(this._drawer);
+      this.setState({ drawer: true, drawerOut: false, paySheet: false, payOut: false, draft: s.lg, draftOther: s.lgOther, draftAuto: s.otherAuto });
+      this.focus('.drw button.tier.on, .drw .tier.on > .tb');
+    }
+    closeDrawer(patch) { this.shut('drawer', 'drawerOut', patch); this.focus('.lgrow'); }
+    saveDrawer() { const s = this.st(); this.closeDrawer({ lg: s.draft, lgOther: s.draftOther, otherAuto: s.draftAuto }); }
+    pickTier(i) { if (RD.isMobile()) this.setState({ draft: i }); else this.closeDrawer({ lg: i }); }
+    keys() { return RD.isMobile() ? ['draft', 'draftOther', 'draftAuto'] : ['lg', 'lgOther', 'otherAuto']; }
+    /* Other Amount: the field appears filled with the default tier's gift; a number the donor typed is kept,
+       a filled-in default follows the amount when Other is picked again */
+    pickOther() {
+      const s = this.st(), k = this.keys();
+      const first = s[k[0]] !== 'other';
+      const patch = { [k[0]]: 'other' };
+      if (first && (s[k[1]] === '' || s[k[2]])) { const d = this.otherDefault(s); patch[k[1]] = d; patch[k[2]] = d !== ''; }
+      this.setState(patch);
+      this.focus('.drw .oi', first);
+    }
+    setOther(e) { const k = this.keys(); this.setState({ [k[0]]: 'other', [k[1]]: clean(val(e)), [k[2]]: false }); }
+
+    /* phone: one line opens "Select Payment Method" from the bottom; a pick closes it */
+    openPay() { clearTimeout(this._paySheet); this.setState({ paySheet: true, payOut: false, drawer: false, drawerOut: false }); this.focus('.pys .ib'); }
+    closePay(patch) { this.shut('paySheet', 'payOut', patch); this.focus('.paysum'); }
+    pickPay(v) { if (this.st().paySheet) this.closePay({ pay: v }); else this.setState({ pay: v }); }
+
+    onKey(e) {
+      if (e.key !== 'Escape') return;
+      const s = this.st();
+      if (s.paySheet && !s.payOut) return this.closePay();
+      if (s.drawer && !s.drawerOut) return this.closeDrawer();
+      location.href = 'redesign-project.html';
+    }
+
     renderVals() {
-      const MOBILE = RD.isMobile();
-      const INIT = START;
-      const MIN = 50;
-      const TIERS = [5, 10, 15];
-      const LINES = [
-        'Keeps Agathos free of platform fees for every cause.',
-        'Helps our team check and support each project on Agathos.',
-        'Helps us bring more partners and causes onto Agathos.'
-      ];
-      const s = Object.assign({ step: 'form', guest: true, taxOn: true, amount: '', lg: 0, lgOther: '', pay: '', drawer: false, draft: 0, draftOther: '', paySheet: false, tried: false, triedD: false, triedE: false, name: '', nric: '', email: '', consent: false, updates: false }, INIT, this.state || {});
-      const set = (o) => this.setState(o);
-      const val = (e) => (e && e.target && e.target.value != null) ? String(e.target.value) : (typeof e === 'string' ? e : '');
-      const money = (v) => { v = v.replace(/[^0-9.]/g, ''); const p = v.split('.'); return p.length > 1 ? p[0].slice(0, 6) + '.' + p.slice(1).join('').slice(0, 2) : p[0].slice(0, 6); };
-      const cents = (v) => { const n = Math.round(parseFloat(v) * 100); return isFinite(n) && n > 0 ? n : 0; };
-      const fmt = (c) => { const d = c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2); const q = d.split('.'); q[0] = q[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return 'S$' + q.join('.'); };
-      const amountC = cents(s.amount);
-      const lgOf = (k, other) => k === 'other' ? cents(other) : Math.round(amountC * TIERS[k] / 100);
-      const lgC = lgOf(s.lg, s.lgOther);
-      const totalC = amountC + lgC;
-      const eligible = s.taxOn && amountC >= MIN * 100;
-      const formOK = amountC > 0 && !!s.pay;
-      const emailOK = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim());
-      const nricOK = /^[STFGM]\d{7}[A-Z]$/i.test(s.nric.trim());
-      const payName = s.pay === 'card' ? 'Credit card' : (s.pay === 'paynow' ? 'PayNow' : '');
-      const errAmount = s.tried && amountC <= 0;
-      const errPay = s.tried && !s.pay;
-      const formN = (errAmount ? 1 : 0) + (errPay ? 1 : 0);
-      const errName = s.triedD && !s.name.trim();
-      const errNric = s.triedD && !nricOK;
-      const errEmailD = s.triedD && s.guest && !emailOK;
-      const errConsent = s.triedD && !s.consent;
-      const detN = (errName ? 1 : 0) + (errNric ? 1 : 0) + (errEmailD ? 1 : 0) + (errConsent ? 1 : 0);
-      const errEmailE = s.triedE && !emailOK;
-      const many = (n) => n === 1 ? 'Check the highlighted field to continue.' : 'Check the ' + n + ' highlighted fields to continue.';
-      const go = (asUser) => {
-        if (!formOK) return set({ tried: true });
-        const guest = asUser ? false : s.guest;
-        set({ tried: false, guest: guest, drawer: false, paySheet: false, step: eligible ? 'claim' : (guest ? 'email' : 'pay') });
-      };
-      const cur = MOBILE ? s.draft : s.lg;
-      const curOther = MOBILE ? s.draftOther : s.lgOther;
-      const titles = { form: 'Donate', claim: 'Claim Tax Deduction', details: 'Tax Deduction Details', email: 'Donate As Guest', pay: 'Secure Payment' };
-      const backTo = { claim: 'form', details: 'claim', email: eligible ? 'claim' : 'form' };
+      const s = this.st(), M = RD.isMobile();
+      const P = TIERS[s.tiers];
+      const amountC = this.amountC(s), lgC = this.lgC(s), totalC = amountC + lgC;
+      const cur = M ? s.draft : s.lg, curOther = M ? s.draftOther : s.lgOther;
+      const payM = PAY.filter((p) => p.v === s.pay)[0];
+      const sw = (on) => 'sw' + (on ? ' on' : '');
+      const go = s.dir ? ' go-' + s.dir : '';
       return {
-        title: titles[s.step],
-        canBack: !!backTo[s.step],
-        back: () => set({ step: backTo[s.step] || 'form' }),
-        isForm: s.step === 'form', isClaim: s.step === 'claim', isDetails: s.step === 'details', isEmail: s.step === 'email', isPay: s.step === 'pay',
+        title: TITLES[s.step],
+        canBack: s.step !== 'form',
+        back: () => this.back(),
+        phdCls: s.step !== 'form' ? 'phd hb' : 'phd',
+        mainCls: 'pmain' + go,
+        sideCls: 'pside st-' + s.step + go,
+        isForm: s.step === 'form', isClaim: s.step === 'claim', isDetails: s.step === 'details', isEmail: s.step === 'email',
         guest: s.guest, user: !s.guest, taxOn: s.taxOn, taxOff: !s.taxOn,
-        guestCls: 'sw' + (s.guest ? ' on' : ''), userCls: 'sw' + (!s.guest ? ' on' : ''),
-        taxOnCls: 'sw' + (s.taxOn ? ' on' : ''), taxOffCls: 'sw' + (!s.taxOn ? ' on' : ''),
-        setGuest: () => set({ guest: true, step: 'form' }), setUser: () => set({ guest: false, step: 'form' }),
-        setTaxOn: () => set({ taxOn: true, step: 'form' }), setTaxOff: () => set({ taxOn: false, step: 'form' }),
+
+        t5: s.tiers === '5', t10: s.tiers === '10', t5Cls: sw(s.tiers === '5'), t10Cls: sw(s.tiers === '10'),
+        setT5: () => this.setState({ tiers: '5' }), setT10: () => this.setState({ tiers: '10' }),
+        guestCls: sw(s.guest), userCls: sw(!s.guest), taxOnCls: sw(s.taxOn), taxOffCls: sw(!s.taxOn),
+        setGuest: () => this.restart({ guest: true }), setUser: () => this.restart({ guest: false }),
+        setTaxOn: () => this.restart({ taxOn: true }), setTaxOff: () => this.restart({ taxOn: false }),
+        /* a click on the shade around the panel closes it */
+        stageClick: (e) => { if (e.target.classList && e.target.classList.contains('stage')) location.href = 'redesign-project.html'; },
+
         amount: s.amount,
-        setAmount: (e) => set({ amount: money(val(e)) }),
-        amtCls: 'amt' + (errAmount ? ' bad' : ''),
-        errAmount: errAmount,
-        minText: 'S$' + MIN,
-        taxNone: s.taxOn && amountC <= 0,
-        taxBelow: s.taxOn && amountC > 0 && !eligible,
-        taxOk: eligible,
-        taxGap: fmt(Math.max(0, MIN * 100 - amountC)),
-        lgMain: s.lg === 'other' ? (lgC ? fmt(lgC) : 'S$0') : (amountC ? fmt(lgC) : TIERS[s.lg] + '%'),
+        setAmount: (e) => this.setState({ amount: clean(val(e)) }),
+        /* desktop: the amount field takes the focus when the panel opens */
+        amtRef: this._aref || (this._aref = (el) => { if (this._af) return; this._af = true; if (!RD.isMobile()) el.focus({ preventScroll: true }); }),
+        /* the line in the form: the gift in dollars once there is an amount, with its % beside it; after a pick, production's menu reads "Other" */
+        lgMain: s.lg === 'other' || amountC ? fmt(lgC) : P[s.lg] + '%',
         hasLgChip: s.lg === 'other' || amountC > 0,
-        lgChip: s.lg === 'other' ? 'Other amount' : TIERS[s.lg] + '%',
-        openDrawer: () => set({ drawer: true, paySheet: false, draft: s.lg, draftOther: s.lgOther }),
-        closeDrawer: () => set({ drawer: false }),
-        saveDrawer: () => set({ drawer: false, lg: s.draft, lgOther: s.draftOther }),
+        lgChip: s.lg === 'other' ? 'Other' : P[s.lg] + '%',
+        lgRowCls: 'row lgrow' + (s.drawer && !s.drawerOut ? ' on' : ''),
+        openDrawer: () => this.openDrawer(),
+
+        pays: PAY.map((p) => ({
+          name: p.name, pre: p.note ? p.note + ' · ' : '', on: s.pay === p.v, isCard: p.v === 'card', isPaynow: p.v === 'paynow',
+          cls: 'opt' + (s.pay === p.v ? ' on' : ''), pick: () => this.pickPay(p.v)
+        })),
+        payNone: !s.pay, payChosen: !!s.pay, payName: payM ? payM.name : '',
+        payIsCard: s.pay === 'card', payIsPaynow: s.pay === 'paynow',
+        openPay: () => this.openPay(),
+        paySheet: s.paySheet && s.step === 'form' && M,
+        payCls: 'dw pys' + (s.payOut ? ' out' : ''),
+        closePay: () => this.closePay(),
+
         drawer: s.drawer && s.step === 'form',
-        tiers: TIERS.map((p, i) => ({
-          main: amountC ? fmt(Math.round(amountC * p / 100)) : p + '%',
-          hasPct: amountC > 0, pct: p + '%', line: LINES[i], on: cur === i,
-          cls: 'tier' + (cur === i ? ' on' : ''),
-          pick: () => MOBILE ? set({ draft: i }) : set({ lg: i, drawer: false })
+        drawerCls: 'dw lgd' + (s.drawerOut ? ' out' : ''),
+        closeDrawer: () => this.closeDrawer(),
+        saveDrawer: () => this.saveDrawer(),
+        about: ABOUT,
+        tiers: P.map((p, i) => ({
+          main: amountC ? fmt(this.tierC(s, i)) : p + '%', hasPct: amountC > 0, pct: p + '%', line: WHY[i],
+          on: cur === i, cls: 'tier' + (cur === i ? ' on' : ''), pick: () => this.pickTier(i)
         })),
         otherOn: cur === 'other',
-        otherCls: 'tier' + (cur === 'other' ? ' on' : ''),
+        otherCls: 'tier other' + (cur === 'other' ? ' on' : ''),
         otherVal: curOther,
-        otherDone: !MOBILE && cur === 'other',
-        pickOther: () => MOBILE ? set({ draft: 'other' }) : set({ lg: 'other' }),
-        setOther: (e) => MOBILE ? set({ draft: 'other', draftOther: money(val(e)) }) : set({ lg: 'other', lgOther: money(val(e)) }),
-        pays: [['card', 'Credit card', ''], ['paynow', 'PayNow', 'For Singapore Only · ']].map((p) => ({
-          name: p[1], pre: p[2], on: s.pay === p[0], isCard: p[0] === 'card', isPaynow: p[0] === 'paynow',
-          cls: 'opt' + (s.pay === p[0] ? ' on' : ''),
-          pick: () => set({ pay: p[0], paySheet: false })
-        })),
-        payNone: !s.pay, payChosen: !!s.pay, payName: payName, payPre: s.pay === 'paynow' ? 'For Singapore Only · ' : '',
-        payRowCls: 'row dash' + (errPay ? ' bad' : ''),
-        openPay: () => set({ paySheet: true, drawer: false }), closePay: () => set({ paySheet: false }),
-        paySheet: s.paySheet && s.step === 'form' && MOBILE,
-        errPay: errPay,
-        formErr: formN > 0, formErrText: many(formN),
-        goLogin: () => go(true), goGuest: () => go(false), goUser: () => go(true),
-        apply: () => set({ step: 'details' }),
-        noThanks: () => set({ step: s.guest ? 'email' : 'pay' }),
+        /* desktop: the field sits in the Other card, shown once it is picked; phone: under the cards */
+        otherInCard: !M && cur === 'other',
+        otherBelow: M && cur === 'other',
+        /* phone: the cards show the amount only; the line of the chosen tier sits once under them */
+        whyBelow: M && cur !== 'other',
+        whyText: cur !== 'other' ? WHY[cur] : '',
+        pickOther: () => this.pickOther(),
+        setOther: (e) => this.setOther(e),
+
+        apply: () => this.goStep('details'),
+        noThanks: () => this.noThanks(),
         name: s.name, nric: s.nric, email: s.email,
-        setName: (e) => set({ name: val(e) }), setNric: (e) => set({ nric: val(e).toUpperCase().slice(0, 9) }), setEmail: (e) => set({ email: val(e) }),
-        nameCls: 'in' + (errName ? ' bad' : ''), nricCls: 'in' + (errNric ? ' bad' : ''),
-        emailCls: 'in' + (errEmailD ? ' bad' : ''), emailECls: 'in' + (errEmailE ? ' bad' : ''),
-        errName: errName, okName: !errName, errNric: errNric, errEmailD: errEmailD, errEmailE: errEmailE, errConsent: errConsent,
-        nricMsg: s.nric.trim() ? 'Check your NRIC/FIN. It has 9 characters, for example S1234567D.' : 'Enter your NRIC/FIN.',
-        emailMsg: s.email.trim() ? 'Enter a valid email address, for example name@email.com.' : 'Enter your email address.',
+        setName: (e) => this.setState({ name: val(e) }),
+        setNric: (e) => this.setState({ nric: val(e) }),
+        setEmail: (e) => this.setState({ email: val(e) }),
         consent: s.consent, updates: s.updates,
-        consentCls: 'ck' + (errConsent ? ' bad' : ''),
-        toggleConsent: () => set({ consent: !s.consent }), toggleUpdates: () => set({ updates: !s.updates }),
-        detErr: detN > 0, detErrText: many(detN),
-        submitDetails: () => (s.name.trim() && nricOK && (!s.guest || emailOK) && s.consent) ? set({ triedD: false, step: 'pay' }) : set({ triedD: true }),
-        submitEmail: () => emailOK ? set({ triedE: false, step: 'pay' }) : set({ triedE: true }),
-        restart: () => set({ step: 'form', tried: false, triedD: false, triedE: false }),
-        sideCls: 'pside st-' + s.step,
-        phdCls: backTo[s.step] ? 'phd hb' : 'phd',
+        toggleConsent: () => this.setState({ consent: !s.consent }),
+        toggleUpdates: () => this.setState({ updates: !s.updates }),
+
         amountText: fmt(amountC), lgText: fmt(lgC), totalText: fmt(totalC),
+        /* from S$1,000 the total is set a little smaller, so "Total Donation" and the amount stay on one line */
+        totCls: totalC >= 100000 ? 'long' : '',
         showPayRow: s.step !== 'form' && !!s.pay,
         showTag: s.step === 'details',
-        payLine: 'You will pay ' + fmt(totalC) + (payName ? ' by ' + payName : '') + ' on the secure AXS payment page.'
+        goOff: !this.canGo(s),
+        goOn: () => this.goOn(),
+        goLogin: () => this.toast(TO_LOGIN),
+
+        toastCls: 'toast' + (s.toastOn ? ' show' : ''),
+        toastMsg: s.toast
       };
     }
   }
 
-  RD.mount(DonatePage);
+  const page = RD.mount(DonatePage);
+  document.addEventListener('keydown', (e) => page.onKey(e));
 })();
