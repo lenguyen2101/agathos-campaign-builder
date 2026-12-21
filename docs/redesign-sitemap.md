@@ -4,7 +4,7 @@ Mục tiêu (anh, 21/12/2026): redesign **toàn bộ** Agathos theo concept mớ
 
 File này là danh sách gốc: mỗi trang thật của agathos.be là một dòng, kèm file concept và trạng thái. Làm xong trang nào thì sửa dòng của trang đó.
 
-**Nguồn danh sách:** 35 route cấp 1 đọc từ router của agathos.be (bundle `main.b7bab311e789c41de57e`, ngày 21/12/2026). Route con (chi tiết project, event, organization, các trang dưới `/account`, `/admin`) nằm trong module con, chưa đọc hết. Đường dẫn chi tiết project lấy từ link trên thẻ project: `/projects/<slug>-<id>`.
+**Nguồn danh sách:** 35 route cấp 1 đọc từ router của agathos.be (bundle `main.b7bab311e789c41de57e`, ngày 21/12/2026). Route con của `/events` đọc từ module của nó ngày 21/12. Route con của chi tiết project, organization, `/account`, `/admin` nằm trong module con, chưa đọc hết. Đường dẫn chi tiết project lấy từ link trên thẻ project: `/projects/<slug>-<id>`.
 
 Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa làm · **Một phần** = mới có một phần.
 
@@ -19,7 +19,8 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Donate | trong trang Project | `redesign-donate.html` | Có | Theo task 237 trên `main` (vòng Josias 18/12) |
 | Organization (chi tiết) | `/organization/…` | `redesign-organisation.html` | Có | Theo trang The Treasure Box Singapore thật |
 | `/projects` | `/projects` | | Chưa | Chưa rõ route này có trang danh sách riêng hay chỉ chứa trang chi tiết |
-| Join an Event | `/events` | | Chưa | Trang chi tiết event: route con, chưa đọc |
+| Join an Event | `/events`, `/events/past` | `redesign-events.html` | Có (21/12) | Tab Upcoming / Past, danh sách theo ngày, bộ lọc Location / Date / Ticket Type, See more, thẻ Create Event. Dữ liệu chép từ agathos.be ngày 21/12 |
+| Event (chi tiết) | `/events/:projectSlug` | | Chưa | |
 | Funding box | `/funding-box/:projectSlug` | | Chưa | |
 | Stories | `/stories`, `/stories/:storySlug` | | Chưa | |
 | News Highlights | `/news-blog` | | Chưa | |
@@ -59,6 +60,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Start a Project (onboarding) | `/start-a-project` | | Chưa | Repo có `onboarding.html` (v1.5), giao diện cũ |
 | Manage Project | `/manage-project/` | | Chưa | Repo có `task230.html` (menu Manage Project và Manage Event, Giving Settings) |
 | Manage Event | `/manage-event` | | Chưa | Như trên |
+| Create Event | `/events/create`, `/events/create/:projectId` (và các bước `add-ticket`, `registration-form`, `approval`) | | Chưa | Cần đăng nhập |
 | Manage Organization | `/manage-organization` | | Chưa | |
 
 ## 5. Admin console
@@ -82,15 +84,15 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Bộ nút (Main, Yellow, Outline, White, Soft) | `assets/redesign.css`, mẫu ở `redesign-buttons.html` | Có |
 | Thẻ project, thẻ organization | `assets/redesign-cards.css`, `assets/redesign-cards.js` | Có (21/12): theo luật của thẻ trên agathos.be |
 | Chip lọc, ô chọn, Load More, hộp mời đăng nhập | `assets/redesign-cards.css` | Có (21/12) |
-| Dữ liệu thật chép từ agathos.be | `assets/redesign-sac-data.js` | Có (21/12): 57 project, 28 organization, campaign 1 |
+| Dữ liệu thật chép từ agathos.be | `assets/redesign-sac-data.js`, `assets/redesign-events-data.js` | Có (21/12): 57 project, 28 organization, campaign 1; 22 event (4 Upcoming, 18 Past) |
 
 ## Tiến độ
 
 | Nhóm | Số trang | Đã có |
 | --- | --- | --- |
-| Donor, công khai | 21 | 6 |
+| Donor, công khai | 22 | 7 |
 | Thanh toán | 4 | 0 |
 | Tài khoản | 4 (1 không cần làm) | 0 |
-| Người tạo trang | 4 | 0 |
+| Người tạo trang | 5 | 0 |
 | Admin | chưa đếm route con | 0 |
 | Hệ thống | 2 | 0 |

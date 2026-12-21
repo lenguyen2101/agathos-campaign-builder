@@ -2,17 +2,20 @@
    Filters, URL parameters and resets follow agathos.be/support-a-cause:
    - switching tab resets that tab's filters and drops the other tab's parameters
    - status or country change resets the category; any filter change goes back to the first page
-   - 6 cards a page, "Load More" adds the next 6 */
+   - 6 cards a page, "Load More" adds the next 6
+   Category chips: desktop shows the chips that fit on one line plus "+N more" (the rest open in an
+   All Categories panel); a selected chip that would be hidden takes the last visible place, as the
+   live mobile row does. Phones show every chip in one scrolling row. */
 (function () {
   'use strict';
 
   const A = window.AGX;
   const L = A.causeLabels;
   const SIZE = 6;
-  const STATUS = [{ value: 'ONGOING', label: 'Status: Ongoing' }, { value: 'COMPLETED', label: 'Status: Completed' }];
-  const P_COUNTRIES = [{ value: 'ALL', label: 'Country: All' }].concat(
+  const STATUS = [{ value: 'ONGOING', label: 'Ongoing' }, { value: 'COMPLETED', label: 'Completed' }];
+  const P_COUNTRIES = [{ value: 'ALL', label: 'All' }].concat(
     Array.from(new Set(A.projects.map(p => p.country).filter(Boolean))).sort().map(c => ({ value: c, label: c })));
-  const O_COUNTRIES = [{ value: 'ALL', label: 'Country: All' }].concat(
+  const O_COUNTRIES = [{ value: 'ALL', label: 'All' }].concat(
     Object.keys(A.orgIdsByCountry).map(k => ({ value: k, label: A.orgIdsByCountry[k].name }))
       .sort((a, b) => a.label.localeCompare(b.label)));
   const P_DEFAULTS = { pStatus: 'ONGOING', pCat: 'ALL', pCountry: 'ALL', pPage: 0 };
@@ -31,7 +34,9 @@
       oCat: q('organizationCategory') || 'ALL',
       oCountry: q('organizationCountry') || 'ALL',
       oPage: 0,
-      modal: false
+      modal: false,
+      cats: false,
+      fit: null
     };
   }
 
@@ -53,7 +58,39 @@
   }
 
   function chip(key, label, count, active, pick) {
-    return { label: label, count: count, on: key === active, pick: () => pick(key) };
+    return { key: key, label: label, count: count, on: key === active, all: key === 'ALL',
+      icon: key === 'ALL' ? '' : AGXCards.causeIcon(key), pick: () => pick(key) };
+  }
+
+  const labelOf = (opts, v) => (opts.find(o => o.value === v) || opts[0]).label;
+
+  /* How many lines a row of widths takes when wrapped at width w. */
+  function lines(ws, w, gap) {
+    let n = 1, x = -1;
+    ws.forEach(v => { if (x < 0) x = v; else if (x + gap + v > w) { n++; x = v; } else x += gap + v; });
+    return n;
+  }
+
+  /* The live site's fitting rule: the most leading chips that fit in maxLines with a "+N more"
+     chip after them; a selected chip past that point replaces the last one shown. */
+  function fitChips(keys, widths, w, gap, maxLines, moreW, selected) {
+    if (!keys.length || w <= 0 || widths.length !== keys.length) return keys;
+    const withMore = (idx) => {
+      const ws = idx.map(i => widths[i]);
+      return lines(idx.length < keys.length ? ws.concat(moreW) : ws, w, gap);
+    };
+    const all = keys.map((k, i) => i);
+    if (lines(widths, w, gap) <= maxLines) return keys;
+    const pick = (m) => {
+      const idx = all.slice(0, m);
+      const si = keys.indexOf(selected);
+      if (m > 0 && si >= m) idx[m - 1] = si;
+      return idx;
+    };
+    let m = 0;
+    while (m < keys.length && withMore(pick(m + 1)) <= maxLines) m++;
+    while (m > 0 && withMore(pick(m)) > maxLines) m--;
+    return pick(m).map(i => keys[i]);
   }
 
   class SupportPage extends RD.Page {
@@ -61,8 +98,40 @@
       super();
       this.state = fromUrl();
       document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && this.state.modal) this.setState({ modal: false });
+        if (e.key !== 'Escape') return;
+        if (this.state.cats) this.setState({ cats: false });
+        else if (this.state.modal) this.setState({ modal: false });
       });
+      let raf = 0;
+      window.addEventListener('resize', () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => this.setState({}));
+      });
+    }
+
+    chipsRef(el, chips, selected, sig) {
+      if (RD.isMobile()) {
+        if (this.scrolledTo !== sig) {
+          this.scrolledTo = sig;
+          const on = el.querySelector('[aria-pressed="true"]');
+          if (on && (on.offsetLeft + on.offsetWidth > el.scrollLeft + el.clientWidth || on.offsetLeft < el.scrollLeft)) {
+            el.scrollLeft = Math.max(0, on.offsetLeft - 18);
+          }
+        }
+        return;
+      }
+      const box = el.parentNode;
+      const meas = box.querySelector('.fmeasure');
+      if (!meas) return;
+      const w = box.getBoundingClientRect().width;
+      const cs = meas.querySelectorAll('.fchip:not(.fmore)');
+      const more = meas.querySelector('.fmore');
+      const widths = Array.prototype.map.call(cs, c => c.getBoundingClientRect().width);
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 8;
+      const keys = fitChips(chips.map(c => c.key), widths, w, gap, 1, more ? more.getBoundingClientRect().width : 0, selected);
+      const fit = { sig: sig, keys: keys.join('|') };
+      const old = this.state.fit;
+      if (!old || old.sig !== fit.sig || old.keys !== fit.keys) this.setState({ fit: fit });
     }
 
     go(patch) {
@@ -93,48 +162,60 @@
     renderVals() {
       const s = this.state;
       const isProjects = s.tab === 'projects';
-      const pickP = k => this.go({ pCat: k, pPage: 0 });
-      const pickO = k => this.go({ oCat: k, oPage: 0 });
+      const pickP = k => this.go({ pCat: k, pPage: 0, cats: false });
+      const pickO = k => this.go({ oCat: k, oPage: 0, cats: false });
 
       const pAll = isProjects ? this.projects(s) : [];
       const pShown = pAll.slice(0, (s.pPage + 1) * SIZE);
       const oAll = isProjects ? [] : this.orgs(s);
       const oShown = oAll.slice(0, (s.oPage + 1) * SIZE);
 
-      const pChips = [chip('ALL', 'All Categories', 0, s.pCat, pickP)].concat(
-        (A.projectCauseCounts[s.pStatus] || []).filter(c => L[c.causeName])
-          .map(c => chip(c.causeName, L[c.causeName], c.projectCount, s.pCat, pickP)));
-      const oChips = [chip('ALL', 'All Categories', 0, s.oCat, pickO)].concat(
-        this.orgCauseCounts(s).filter(c => L[c.causeName])
-          .map(c => chip(c.causeName, L[c.causeName], c.projectCount, s.oCat, pickO)));
+      const cat = isProjects ? s.pCat : s.oCat;
+      const pick = isProjects ? pickP : pickO;
+      const counts = isProjects ? (A.projectCauseCounts[s.pStatus] || []) : this.orgCauseCounts(s);
+      const chips = [chip('ALL', 'All Categories', 0, cat, pick)].concat(
+        counts.filter(c => L[c.causeName]).map(c => chip(c.causeName, L[c.causeName], c.projectCount, cat, pick)));
+      const sig = [s.tab, s.pStatus, s.pCountry, s.oCountry, cat, RD.isMobile() ? 'm' : 'd'].join('|');
+      const fit = s.fit && s.fit.sig === sig && !RD.isMobile() ? s.fit.keys.split('|') : null;
+      const chipsShown = fit ? chips.filter(c => fit.indexOf(c.key) >= 0) : chips;
 
       const sync = v => el => { if (el.value !== v) el.value = v; };
+      const sel = (cap, opts, v, def, ref, pickSel) => ({
+        cap: cap, opts: opts, value: labelOf(opts, v), cls: v === def ? 'fpill' : 'fpill on', ref: ref, pick: pickSel
+      });
+      const pickStatus = e => this.go({ pStatus: e.target.value, pCat: 'ALL', pPage: 0, cats: false });
+      const pickPCountry = e => this.go({ pCountry: e.target.value, pCat: 'ALL', pPage: 0, cats: false });
+      const pickOCountry = e => this.go({ oCountry: e.target.value, oCat: 'ALL', oPage: 0, cats: false });
 
       return Object.assign(this.navVals(), {
         tabs: [
-          { label: 'Projects', on: isProjects, pick: () => { if (!isProjects) this.go(Object.assign({ tab: 'projects' }, P_DEFAULTS)); } },
-          { label: 'Organizations', on: !isProjects, pick: () => { if (isProjects) this.go(Object.assign({ tab: 'organizations' }, O_DEFAULTS)); } }
+          { label: 'Projects', on: isProjects, pick: () => { if (!isProjects) this.go(Object.assign({ tab: 'projects', cats: false }, P_DEFAULTS)); } },
+          { label: 'Organizations', on: !isProjects, pick: () => { if (isProjects) this.go(Object.assign({ tab: 'organizations', cats: false }, O_DEFAULTS)); } }
         ],
         isProjects: isProjects,
         isOrgs: !isProjects,
+        panelLabel: isProjects ? 'Projects' : 'Organizations',
+        sels: isProjects
+          ? [sel('Status', STATUS, s.pStatus, 'ONGOING', sync(s.pStatus), pickStatus),
+             sel('Country', P_COUNTRIES, s.pCountry, 'ALL', sync(s.pCountry), pickPCountry)]
+          : [sel('Country', O_COUNTRIES, s.oCountry, 'ALL', sync(s.oCountry), pickOCountry)],
 
-        pChips: pChips,
-        statusOpts: STATUS,
-        pCountryOpts: P_COUNTRIES,
-        pStatusRef: sync(s.pStatus),
-        pCountryRef: sync(s.pCountry),
-        pickStatus: e => this.go({ pStatus: e.target.value, pCat: 'ALL', pPage: 0 }),
-        pickPCountry: e => this.go({ pCountry: e.target.value, pCat: 'ALL', pPage: 0 }),
+        chips: chips,
+        chipsN: chips.length,
+        chipsShown: chipsShown,
+        hidden: chips.length - chipsShown.length,
+        chipsRef: el => this.chipsRef(el, chips, cat, sig),
+        catsOpen: !!s.cats && chips.length > chipsShown.length,
+        cats: chips,
+        toggleCats: () => this.setState({ cats: !s.cats }),
+        closeCats: () => this.setState({ cats: false }),
+
         pCards: pShown.map(p => AGXCards.project(p)),
         pHas: pShown.length > 0,
         pNone: isProjects && pAll.length === 0,
         pMore: pShown.length < pAll.length,
         pLoadMore: () => this.go({ pPage: s.pPage + 1 }),
 
-        oChips: oChips,
-        oCountryOpts: O_COUNTRIES,
-        oCountryRef: sync(s.oCountry),
-        pickOCountry: e => this.go({ oCountry: e.target.value, oCat: 'ALL', oPage: 0 }),
         oCards: oShown.map(o => AGXCards.org(o)),
         oHas: oShown.length > 0,
         oNone: !isProjects && oAll.length === 0,

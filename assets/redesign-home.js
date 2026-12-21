@@ -3,6 +3,9 @@
 (function () {
   'use strict';
 
+  /* Make a difference today: these four, drawn from the live list with the shared card. */
+  const HOME_CARDS = [102475, 110603, 69302, 94504];
+
   class HomePage extends RD.Page {
     componentWillUnmount() { this._dead = true; clearInterval(this._timer); }
     st() { return Object.assign({ i: 0, prev: -1, c: 0 }, this.state || {}); }
@@ -33,6 +36,7 @@
         dashes: slides.map((x, k) => ({ s: k < s.i ? 'width: 100%; transition: none' : (k === s.i ? 'width: 100%; transition: width 5s linear' : 'width: 0; transition: none') })),
         hprev: () => { this.go(s.i - 1); this.start(); },
         hnext: () => { this.go(s.i + 1); this.start(); },
+        homeCards: HOME_CARDS.map(id => AGXCards.project(window.AGX.projects.find(x => x.id === id))),
         ctrack: 'transform: translateX(-' + (s.c * 408) + 'px)',
         cprev: () => this.setState({ c: Math.max(0, s.c - 1) }),
         cnext: () => this.setState({ c: Math.min(maxC, s.c + 1) }),

@@ -20,7 +20,7 @@
       <a class="logo" href="redesign.html"><img src="assets/img/redesign/agathos-logo.png" alt="agathos"></a>
       <nav class="nav only-d" aria-label="Main">
         <a href="redesign-support-a-cause.html">Support a Cause</a>
-        <a href="#">Join an Event</a>
+        <a href="redesign-events.html">Join an Event</a>
         <div class="dd">
           <a class="ddt" href="#">About Us <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="ddm"><span>
@@ -44,7 +44,7 @@
       <nav class="sheet" aria-label="Menu">
         <a class="btn btn-o" href="#">+ Create</a>
         <a href="redesign-support-a-cause.html">Support a Cause</a>
-        <a href="#">Join an Event</a>
+        <a href="redesign-events.html">Join an Event</a>
         <small>About Us</small>
         <a class="sub2" href="#">Our Story</a>
         <a class="sub2" href="#">Our Team</a>
@@ -61,30 +61,43 @@
       <h1 class="h1 sc-h rise">Support a Cause</h1>
       <p class="sub sc-d only-d rise r2">Support trusted Organizations or Projects with a longer gestation period that seek to bring about long-term change.</p>
       <p class="sub sc-d only-m rise r2">Trusted Organizations and Projects working towards long-term change.</p>
-      <div class="sc-tabs rise r3" role="tablist" aria-label="Support a Cause">
-        <rd-for list="{{tabs}}" as="t"><button class="sc-tab" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></rd-for>
+      <div class="sc-bar rise r3">
+        <div class="utabs sc-tabs" role="tablist" aria-label="Support a Cause">
+          <rd-for list="{{tabs}}" as="t"><button class="utab sc-tab" type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></rd-for>
+        </div>
+        <div class="sc-sels">
+          <rd-for list="{{sels}}" as="f"><label class="{{f.cls}}"><span class="fk">{{f.cap}}</span><b class="fv">{{f.value}}</b><svg class="fchev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><select aria-label="{{f.cap}}" ref="{{f.ref}}" onChange="{{f.pick}}"><rd-for list="{{f.opts}}" as="o"><option value="{{o.value}}">{{o.label}}</option></rd-for></select></label></rd-for>
+          <rd-if value="{{isOrgs}}"><button class="btn btn-o btn-sm sc-create" type="button" aria-label="Create Organization" onClick="{{openCreate}}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="only-d">Create Organization</span></button></rd-if>
+        </div>
       </div>
     </div>
   </section>
 
+  <section class="wrap sc-panel" aria-label="{{panelLabel}}">
+    <div class="fbar">
+      <div class="fchips" role="group" aria-label="Categories" ref="{{chipsRef}}">
+        <rd-for list="{{chipsShown}}" as="c"><button class="fchip" type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><rd-if value="{{c.icon}}"><span class="fic"><img src="{{c.icon}}" alt=""></span></rd-if><rd-if value="{{c.all}}"><span class="fic fic-all"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.6" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1.6" fill="currentColor" opacity=".55"/><rect x="1" y="8" width="5" height="5" rx="1.6" fill="currentColor" opacity=".55"/><rect x="8" y="8" width="5" height="5" rx="1.6" fill="currentColor"/></svg></span></rd-if><span class="fl">{{c.label}}</span><rd-if value="{{c.count}}"><small>{{c.count}}</small></rd-if></button></rd-for>
+        <rd-if value="{{hidden}}"><button class="fchip fmore" type="button" aria-haspopup="dialog" aria-expanded="{{catsOpen}}" onClick="{{toggleCats}}">+{{hidden}} more<svg class="fchev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></rd-if>
+      </div>
+      <div class="fmeasure" aria-hidden="true"><rd-for list="{{chips}}" as="c"><button class="fchip" type="button" tabindex="-1"><rd-if value="{{c.icon}}"><span class="fic"><img src="{{c.icon}}" alt=""></span></rd-if><rd-if value="{{c.all}}"><span class="fic fic-all"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.6" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1.6" fill="currentColor" opacity=".55"/><rect x="1" y="8" width="5" height="5" rx="1.6" fill="currentColor" opacity=".55"/><rect x="8" y="8" width="5" height="5" rx="1.6" fill="currentColor"/></svg></span></rd-if><span class="fl">{{c.label}}</span><rd-if value="{{c.count}}"><small>{{c.count}}</small></rd-if></button></rd-for><button class="fchip fmore" type="button" tabindex="-1">+{{chipsN}} more<svg class="fchev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <rd-if value="{{catsOpen}}"><div class="fcats-bg" onClick="{{closeCats}}"></div>
+        <div class="fcats" role="dialog" aria-labelledby="fcats-t">
+          <div class="fcats-top"><h2 id="fcats-t">All Categories</h2><button class="fcats-x" type="button" aria-label="Close" onClick="{{closeCats}}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+          <div class="fcats-grid"><rd-for list="{{cats}}" as="c"><button class="fcat" type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><rd-if value="{{c.icon}}"><span class="fic"><img src="{{c.icon}}" alt=""></span></rd-if><rd-if value="{{c.all}}"><span class="fic fic-all"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx="1.6" fill="currentColor"/><rect x="8" y="1" width="5" height="5" rx="1.6" fill="currentColor" opacity=".55"/><rect x="1" y="8" width="5" height="5" rx="1.6" fill="currentColor" opacity=".55"/><rect x="8" y="8" width="5" height="5" rx="1.6" fill="currentColor"/></svg></span></rd-if><span class="fl">{{c.label}}</span><rd-if value="{{c.count}}"><small>{{c.count}}</small></rd-if><svg class="fck" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></rd-for></div>
+        </div>
+      </rd-if>
+    </div>
+
   <rd-if value="{{isProjects}}">
-    <section class="wrap sc-panel" aria-label="Projects">
-      <div class="fchips" role="group" aria-label="Categories">
-        <rd-for list="{{pChips}}" as="c"><button class="fchip" type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}} <rd-if value="{{c.count}}"><small>{{c.count}}</small></rd-if></button></rd-for>
-      </div>
-      <div class="frow sc-sel sc-sel-p">
-        <span class="fsel"><select aria-label="Status" ref="{{pStatusRef}}" onChange="{{pickStatus}}"><rd-for list="{{statusOpts}}" as="o"><option value="{{o.value}}">{{o.label}}</option></rd-for></select><svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="fsel"><select aria-label="Country" ref="{{pCountryRef}}" onChange="{{pickPCountry}}"><rd-for list="{{pCountryOpts}}" as="o"><option value="{{o.value}}">{{o.label}}</option></rd-for></select><svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
       <rd-if value="{{pHas}}"><div class="pgrid sc-grid">
         <rd-for list="{{pCards}}" as="p">
-          <a class="card lift pcard" href="#">
+          <a class="card lift pcard" href="{{p.href}}">
             <span class="{{p.phCls}}"><rd-if value="{{p.img}}"><img src="{{p.img}}" alt="" loading="lazy"></rd-if><rd-if value="{{p.hasBadge}}"><span class="pbadge"><rd-if value="{{p.tax}}"><span class="chip chip-tax">Tax-deductible</span></rd-if><rd-if value="{{p.done}}"><span class="chip chip-done">Completed</span></rd-if></span></rd-if></span>
             <span class="pb">
-              <span class="meta"><rd-if value="{{p.cause}}"><span class="cat">{{p.cause}}</span></rd-if><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>{{p.country}}</span></span>
+              <span class="meta"><rd-if value="{{p.cause}}"><span class="cat"><rd-if value="{{p.causeIcon}}"><img src="{{p.causeIcon}}" alt=""></rd-if>{{p.cause}}</span></rd-if><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>{{p.country}}</span></span>
               <b class="pn">{{p.title}}</b>
               <span class="pby"><rd-if value="{{p.logo}}"><img src="{{p.logo}}" alt=""></rd-if><rd-if value="{{p.noLogo}}"><i>{{p.initials}}</i></rd-if><span>by {{p.by}}</span></span>
-              <rd-if value="{{p.hasTrust}}"><span class="ptrust"><rd-for list="{{p.trust}}" as="t"><span class="{{t.cls}}">{{t.label}}</span></rd-for></span></rd-if>
+              <rd-if value="{{p.hasTrust}}"><span class="ptrust"><rd-for list="{{p.trust}}" as="t"><span class="{{t.cls}}"><img src="{{t.icon}}" alt="">{{t.label}}</span></rd-for></span></rd-if>
               <rd-if value="{{p.hasFoot}}"><span class="pfoot"><rd-if value="{{p.showBar}}"><span class="bar"><i style="{{p.barStyle}}"></i></span></rd-if><rd-if value="{{p.showAmt}}"><span class="pcr"><b class="num">{{p.amt}}</b><span>{{p.amtSub}}</span><rd-if value="{{p.pct}}"><em>{{p.pct}}</em></rd-if></span></rd-if><rd-if value="{{p.btn}}"><span class="btn btn-o btn-sm pbtn">{{p.btn}}</span></rd-if></span></rd-if>
             </span>
           </a>
@@ -92,18 +105,9 @@
       </div></rd-if>
       <rd-if value="{{pNone}}"><div class="empty"><b>No Projects</b></div></rd-if>
       <rd-if value="{{pMore}}"><div class="lmore"><button class="btn btn-o" type="button" onClick="{{pLoadMore}}">Load More</button></div></rd-if>
-    </section>
   </rd-if>
 
   <rd-if value="{{isOrgs}}">
-    <section class="wrap sc-panel" aria-label="Organizations">
-      <div class="fchips" role="group" aria-label="Categories">
-        <rd-for list="{{oChips}}" as="c"><button class="fchip" type="button" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}} <rd-if value="{{c.count}}"><small>{{c.count}}</small></rd-if></button></rd-for>
-      </div>
-      <div class="frow sc-sel">
-        <span class="fsel"><select aria-label="Country" ref="{{oCountryRef}}" onChange="{{pickOCountry}}"><rd-for list="{{oCountryOpts}}" as="o"><option value="{{o.value}}">{{o.label}}</option></rd-for></select><svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <button class="btn btn-o btn-sm sc-create" type="button" aria-label="Create Organization" onClick="{{openCreate}}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="only-d">Create Organization</span></button>
-      </div>
       <rd-if value="{{oHas}}"><div class="pgrid sc-grid">
         <rd-for list="{{oCards}}" as="o">
           <a class="card lift ocard" href="#">
@@ -111,9 +115,9 @@
             <span class="ol"><rd-if value="{{o.logo}}"><img src="{{o.logo}}" alt=""></rd-if><rd-if value="{{o.noLogo}}">{{o.initials}}</rd-if></span>
             <span class="obd">
               <b class="on">{{o.name}}</b>
-              <rd-if value="{{o.charity}}"><span class="tm tm-c">Registered Charity</span></rd-if>
+              <rd-if value="{{o.charity}}"><span class="tm tm-c"><img src="assets/img/redesign/badges/registered-charity.svg" alt="">Registered Charity</span></rd-if>
               <rd-if value="{{o.about}}"><span class="oa">{{o.about}}</span></rd-if>
-              <rd-if value="{{o.hasCauses}}"><span class="ocz"><rd-for list="{{o.causes}}" as="cz"><span class="chip chip-s">{{cz}}</span></rd-for></span></rd-if>
+              <rd-if value="{{o.hasCauses}}"><span class="ocz"><rd-for list="{{o.causeBadges}}" as="cz"><span class="cat"><rd-if value="{{cz.icon}}"><img src="{{cz.icon}}" alt=""></rd-if>{{cz.label}}</span></rd-for></span></rd-if>
               <rd-if value="{{o.place}}"><span class="meta"><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>{{o.place}}</span></span></rd-if>
               <span class="pfoot"><span class="btn btn-o btn-sm pbtn">View Details</span></span>
             </span>
@@ -122,8 +126,8 @@
       </div></rd-if>
       <rd-if value="{{oNone}}"><div class="empty"><b>No Organizations</b></div></rd-if>
       <rd-if value="{{oMore}}"><div class="lmore"><button class="btn btn-o" type="button" onClick="{{oLoadMore}}">Load More</button></div></rd-if>
-    </section>
   </rd-if>
+  </section>
 
   <rd-if value="{{modal}}">
     <div class="amodal" onClick="{{closeModalBg}}">
@@ -149,7 +153,7 @@
         <span class="mail">hello@agathos.be</span>
       </div>
       <div class="ft-c"><b>Get Started</b><a href="#">Host an Event</a><a href="#">Register an Organization</a></div>
-      <div class="ft-c"><b>Connect &amp; Explore</b><a href="redesign-support-a-cause.html">Support a Cause</a><a href="#">Join an Event</a><a href="redesign-organisation.html">View Organizations</a></div>
+      <div class="ft-c"><b>Connect &amp; Explore</b><a href="redesign-support-a-cause.html">Support a Cause</a><a href="redesign-events.html">Join an Event</a><a href="redesign-organisation.html">View Organizations</a></div>
       <div class="ft-c"><b>About Us</b><a href="#">Our Story</a><a href="#">Our Team</a><a href="#">Advisory Board</a><a href="#">How It Works</a></div>
     </div>
     <div class="wrap ft-x"><span><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></span><span>© 2023 Agathos Investments Pte Ltd</span></div>

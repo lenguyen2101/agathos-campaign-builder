@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agathos redesign concept · Home</title>
 <link rel="stylesheet" href="assets/redesign.css">
+<link rel="stylesheet" href="assets/redesign-cards.css">
 <link rel="stylesheet" href="assets/redesign-home.css">
 </head>
 <body class="rd">
@@ -19,7 +20,7 @@
       <a class="logo" href="redesign.html"><img src="assets/img/redesign/agathos-logo.png" alt="agathos"></a>
       <nav class="nav only-d" aria-label="Main">
         <a href="redesign-support-a-cause.html">Support a Cause</a>
-        <a href="#">Join an Event</a>
+        <a href="redesign-events.html">Join an Event</a>
         <div class="dd">
           <a class="ddt" href="#">About Us <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="ddm"><span>
@@ -43,7 +44,7 @@
       <nav class="sheet" aria-label="Menu">
         <a class="btn btn-o" href="#">+ Create</a>
         <a href="redesign-support-a-cause.html">Support a Cause</a>
-        <a href="#">Join an Event</a>
+        <a href="redesign-events.html">Join an Event</a>
         <small>About Us</small>
         <a class="sub2" href="#">Our Story</a>
         <a class="sub2" href="#">Our Team</a>
@@ -103,45 +104,19 @@
       </div>
       <div class="cz">
         <div class="ctrack" style="{{ctrack}}">
-          <a class="card lift cc" href="redesign-project.html">
-            <span class="ph"><img src="assets/img/redesign/nepal-distribution.jpg" alt="A woman receives a sack of food at a crowded village distribution"></span>
-            <span class="cb"><span class="meta"><span class="cat">Humanitarian</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Nepal</span></span>
-              <b class="ct">Nepal Flash Flood Relief Program</b>
-              <span class="by"><img src="assets/img/redesign/owner-nepal.jpg" alt=""><span>by National Churches Fellowship of Nepal</span></span>
-              <span class="bar"><i style="width: 23.5%"></i></span>
-              <span class="cr"><b class="num">S$17,417</b><span>raised of S$74,000</span><em>24%</em></span>
+          <rd-for list="{{homeCards}}" as="p">
+          <a class="card lift pcard" href="{{p.href}}">
+            <span class="{{p.phCls}}"><rd-if value="{{p.img}}"><img src="{{p.img}}" alt="" loading="lazy"></rd-if><rd-if value="{{p.hasBadge}}"><span class="pbadge"><rd-if value="{{p.tax}}"><span class="chip chip-tax">Tax-deductible</span></rd-if><rd-if value="{{p.done}}"><span class="chip chip-done">Completed</span></rd-if></span></rd-if></span>
+            <span class="pb">
+              <span class="meta"><rd-if value="{{p.cause}}"><span class="cat"><rd-if value="{{p.causeIcon}}"><img src="{{p.causeIcon}}" alt=""></rd-if>{{p.cause}}</span></rd-if><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>{{p.country}}</span></span>
+              <b class="pn">{{p.title}}</b>
+              <span class="pby"><rd-if value="{{p.logo}}"><img src="{{p.logo}}" alt=""></rd-if><rd-if value="{{p.noLogo}}"><i>{{p.initials}}</i></rd-if><span>by {{p.by}}</span></span>
+              <rd-if value="{{p.hasTrust}}"><span class="ptrust"><rd-for list="{{p.trust}}" as="t"><span class="{{t.cls}}"><img src="{{t.icon}}" alt="">{{t.label}}</span></rd-for></span></rd-if>
+              <rd-if value="{{p.hasFoot}}"><span class="pfoot"><rd-if value="{{p.showBar}}"><span class="bar"><i style="{{p.barStyle}}"></i></span></rd-if><rd-if value="{{p.showAmt}}"><span class="pcr"><b class="num">{{p.amt}}</b><span>{{p.amtSub}}</span><rd-if value="{{p.pct}}"><em>{{p.pct}}</em></rd-if></span></rd-if><rd-if value="{{p.btn}}"><span class="btn btn-o btn-sm pbtn">{{p.btn}}</span></rd-if></span></rd-if>
             </span>
           </a>
-          <a class="card lift cc" href="#">
-            <span class="ph"><img src="assets/img/redesign/cambodia-hands.jpg" alt="Hands raised in worship at a gathering in Svay Rieng"></span>
-            <span class="cb"><span class="meta"><span class="cat">Missions &amp; Evangelism</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Cambodia</span></span>
-              <b class="ct">Cambodia, Svay Rieng: Reaching a province for Jesus</b>
-              <span class="by"><i>FR</i><span>by Fire and Rain International Ministries</span></span>
-              <span class="bar"><i style="width: 3.3%"></i></span>
-              <span class="cr"><b class="num">S$1,830</b><span>raised of S$55,000</span><em>3%</em></span>
-            </span>
-          </a>
-          <a class="card lift cc" href="#">
-            <span class="ph"><img src="assets/img/redesign/project-storybook.jpg" alt="Cover artwork for the children's storybook"></span>
-            <span class="cb"><span class="meta"><span class="cat">Marriage &amp; Family</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Singapore</span></span>
-              <b class="ct">[Children's Storybook] If God is good, why does He allow bad things to happen?</b>
-              <span class="by"><img src="assets/img/redesign/partner-treasure-box.png" alt=""><span>by The Treasure Box Singapore</span></span>
-              <span class="bar"><i style="width: 3.4%"></i></span>
-              <span class="cr"><b class="num">S$550</b><span>raised of S$16,000</span><em>3%</em></span>
-            </span>
-          </a>
-          <a class="card lift cc" href="#">
-            <span class="ph"><img src="assets/img/redesign/project-carnival.jpg" alt="Children at the dedication service and carnival"></span>
-            <span class="cb"><span class="meta"><span class="cat">Children &amp; Youth</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Singapore</span></span>
-              <b class="ct">Children's Ministry Dedication Service and Carnival 2027: "I'm A Child of God Too!"</b>
-              <span class="by"><img src="assets/img/redesign/partner-treasure-box.png" alt=""><span>by The Treasure Box Singapore</span></span>
-              <span class="bar"><i style="width: 67.5%"></i></span>
-              <span class="cr"><b class="num">S$6,750</b><span>raised of S$10,000</span><em>68%</em></span>
-            </span>
-          </a>
+        </rd-for>
         </div>
-      </div>
-      <div class="call"><a class="btn btn-p" href="#">Explore all causes <span aria-hidden="true">&#8594;</span></a></div>
     </div>
   </section>
   <section class="partners">
@@ -228,7 +203,7 @@
         <span class="mail">hello@agathos.be</span>
       </div>
       <div class="ft-c"><b>Get Started</b><a href="#">Host an Event</a><a href="#">Register an Organization</a></div>
-      <div class="ft-c"><b>Connect &amp; Explore</b><a href="redesign-support-a-cause.html">Support a Cause</a><a href="#">Join an Event</a><a href="redesign-organisation.html">View Organizations</a></div>
+      <div class="ft-c"><b>Connect &amp; Explore</b><a href="redesign-support-a-cause.html">Support a Cause</a><a href="redesign-events.html">Join an Event</a><a href="redesign-organisation.html">View Organizations</a></div>
       <div class="ft-c"><b>About Us</b><a href="#">Our Story</a><a href="#">Our Team</a><a href="#">Advisory Board</a><a href="#">How It Works</a></div>
     </div>
     <div class="wrap ft-x"><span><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></span><span>© 2023 Agathos Investments Pte Ltd</span></div>
@@ -238,6 +213,8 @@
 </script>
 
 <script src="assets/redesign.js"></script>
+<script src="assets/redesign-sac-data.js"></script>
+<script src="assets/redesign-cards.js"></script>
 <script src="assets/redesign-home.js"></script>
 </body>
 </html>

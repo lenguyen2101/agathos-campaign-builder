@@ -48,6 +48,7 @@ body{margin:0}
 .agx .cz{margin:28px -20px 0;padding:8px 20px 44px;overflow:hidden}
 .agx .ctrack{display:flex;gap:24px;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .agx .cc{width:384px;flex:none;padding:10px}
+.agx .ctrack .pcard{width:384px;flex:none}
 .agx .cc .ph{display:block;height:244px}
 .agx .cc .meta{margin-bottom:12px}
 .agx .cb{display:block;padding:18px 10px 12px}
@@ -131,6 +132,7 @@ body{margin:0}
 .agx.m .cz{margin:18px -18px 0;padding:8px 18px 30px;overflow-x:auto}
 .agx.m .ctrack{gap:14px;transform:none !important}
 .agx.m .cc{width:298px;padding:8px}
+.agx.m .ctrack .pcard{width:298px}
 .agx.m .cc .ph{height:196px;border-radius:18px}
 .agx.m .cb{padding:14px 8px 10px}
 .agx.m .ct{font-size:18px;height:46px}

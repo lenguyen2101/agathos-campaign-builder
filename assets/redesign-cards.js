@@ -9,6 +9,17 @@
 
   var IMG = 'assets/img/redesign/';
   var TRUST = { AGATHOS_VERIFIED: 'agathos Trustmark', CHARITY_REGISTERED: 'Registered Charity' };
+  var TRUST_ICON = { AGATHOS_VERIFIED: IMG + 'badges/agathos-trustmark.svg', CHARITY_REGISTERED: IMG + 'badges/registered-charity.svg' };
+  /* The live cause icons (agathos.be/content/images/icons/cause-icons), saved under the cause key. */
+  var CAUSE_ICON = ['ANIMALWELFARE', 'ARTS', 'CHILDREN', 'COMMUNITY', 'DISABILITY', 'DISCIPLESHIP', 'EDUCATION', 'ELDERLY', 'ENVIRONMENT',
+    'FAMILIES', 'FOODSECURITY', 'GENDER_EQUALITY', 'HEALTHCARE', 'HUMANITARIAN', 'LEGACY', 'MARKETPLACE_INNOVATION', 'MARRIAGE_FAMILY',
+    'MENTALHEALTH', 'MISSIONS_EVANGELISM', 'POVERTY', 'SPORTS', 'WATER_SANITATION', 'WORSHIP_PRAYER'];
+  var CAUSE_ALIAS = { ANIMAL: 'ANIMALWELFARE', GENDER: 'GENDER_EQUALITY' };
+
+  function causeIcon(c) {
+    var k = CAUSE_ALIAS[c] || c;
+    return CAUSE_ICON.indexOf(k) >= 0 ? IMG + 'causes/' + k + '.svg' : '';
+  }
 
   function money(n, cur) {
     var sym = !cur || cur === 'SGD' ? 'S$' : cur === 'USD' ? 'US$' : cur + ' ';
@@ -32,10 +43,11 @@
     var btn = intro ? 'Find Out More' : (done || !funded) ? 'View Details' : '';
     var by = p.orgName || p.userName || '';
     var trust = intro ? [] : (p.trust || []).map(function (t) {
-      return { label: TRUST[t] || t, cls: t === 'CHARITY_REGISTERED' ? 'tm tm-c' : 'tm tm-a' };
+      return { label: TRUST[t] || t, icon: TRUST_ICON[t] || '', cls: t === 'CHARITY_REGISTERED' ? 'tm tm-c' : 'tm tm-a' };
     });
     return {
       id: p.id,
+      href: p.id === 102475 ? 'redesign-project.html' : '#',
       title: p.title,
       img: p.img ? IMG + p.img : '',
       phCls: p.img ? 'ph' : 'ph none',
@@ -43,6 +55,7 @@
       done: done,
       hasBadge: !!p.taxDeduction || done,
       cause: p.causes && p.causes.length ? (labels[p.causes[0]] || p.causes[0]) : '',
+      causeIcon: p.causes && p.causes.length ? causeIcon(p.causes[0]) : '',
       causes: (p.causes || []).map(function (c) { return labels[c] || c; }),
       country: p.country || '',
       by: by,
@@ -76,10 +89,11 @@
       charity: !!o.registeredCharity,
       about: o.about || '',
       causes: (o.causes || []).map(function (c) { return global.AGX.causeLabels[c] || c; }),
+      causeBadges: (o.causes || []).map(function (c) { return { label: global.AGX.causeLabels[c] || c, icon: causeIcon(c) }; }),
       hasCauses: !!(o.causes && o.causes.length),
       place: o.country || ''
     };
   }
 
-  global.AGXCards = { project: project, org: org, money: money };
+  global.AGXCards = { project: project, org: org, money: money, causeIcon: causeIcon };
 })(window);

@@ -12,6 +12,7 @@ Bản concept redesign phía donor (Home, Project, Organisation, luồng Donate)
 | Donate | `redesign-donate.html` | Theo đúng bản task 237 trên `main` (`task237.html`, sau vòng góp ý của Josias 18/12): Donate, Love Gift, Claim Tax Deduction, Tax Deduction Details, Donate As Guest. Chỉ phần nhìn là của redesign |
 | Campaign | `redesign-campaign.html` | Đúng nội dung trang campaign thật "Hidden Causes. Visible Impact." (agathos.be/campaigns/Hidden-Causes-Visible-Impact-1) |
 | Support a Cause | `redesign-support-a-cause.html` | Đúng cấu trúc trang Support a Cause thật: tab Projects / Organizations, lọc, Load More, tham số URL |
+| Join an Event | `redesign-events.html` | Đúng cấu trúc trang Events thật (agathos.be/events): tab Upcoming / Past, danh sách theo ngày, bộ lọc, See more, thẻ Create Event |
 | Bộ nút | `redesign-buttons.html` | Mọi loại nút ở mọi trạng thái, đặt trong ngữ cảnh, desktop và điện thoại; tab Current / New để so bộ cũ với bộ mới |
 
 Mỗi trang tự đổi giữa desktop và mobile theo chiều rộng cửa sổ, không có file mobile riêng.
@@ -26,7 +27,7 @@ python3 -m http.server 3000
 
 Rồi mở `http://localhost:3000/redesign.html`. Mở thẳng file bằng `file://` cũng chạy, vì mọi đường dẫn đều là tương đối.
 
-Trên Vercel (`cleanUrls` đang bật) các trang nằm ở `/redesign`, `/redesign-project`, `/redesign-organisation`, `/redesign-donate`, `/redesign-campaign`, `/redesign-support-a-cause`.
+Trên Vercel (`cleanUrls` đang bật) các trang nằm ở `/redesign`, `/redesign-project`, `/redesign-organisation`, `/redesign-donate`, `/redesign-campaign`, `/redesign-support-a-cause`, `/redesign-events`.
 
 ## File
 
@@ -37,6 +38,7 @@ redesign-organisation.html         Organisation
 redesign-donate.html               Donate
 redesign-campaign.html             Campaign
 redesign-support-a-cause.html      Support a Cause
+redesign-events.html               Join an Event
 redesign-buttons.html              trang mẫu bộ nút (Current / New)
 assets/redesign.css                style dùng chung: font, màu, nav, footer, nút, hình vẽ tay
 assets/redesign-<trang>.css        style riêng từng trang
@@ -45,6 +47,12 @@ assets/redesign-<trang>.js         dữ liệu và trạng thái của từng tr
 assets/redesign-cards.css|js       thẻ project và organization, chip lọc, ô chọn, hộp mời đăng nhập (Campaign, Support a Cause)
 assets/redesign-sac-data.js        dữ liệu công khai chép từ agathos.be ngày 21/12/2026
 assets/img/redesign/sac/           ảnh project, banner và logo organization của dữ liệu trên (90 file)
+assets/redesign-events-data.js     dữ liệu Join an Event chép từ agathos.be ngày 21/12/2026
+assets/img/redesign/ev/            ảnh 22 event; banner Events ở assets/img/redesign/events-banner.jpg
+assets/img/redesign/causes/        icon cause của agathos.be, đặt tên theo mã cause (23 file)
+assets/img/redesign/badges/        icon agathos Trustmark và Registered Charity của agathos.be
+assets/img/redesign/social/        icon X, Instagram, Facebook, LinkedIn (pill Who We Are) và Facebook, WhatsApp (modal Share) của agathos.be
+assets/img/redesign/share/         mã QR của link chia sẻ project Nepal
 assets/img/redesign/               ảnh project, logo, logo đối tác
 assets/fonts/bricolage-grotesque-* font tiêu đề (Be Vietnam Pro dùng lại file có sẵn)
 ```
@@ -113,6 +121,8 @@ Ba công tắc ở đầu trang Donate (bộ mức, khách hay đã đăng nhậ
 
 Campaign và Support a Cause dùng dữ liệu thật, chép từ API công khai của agathos.be ngày 21/12/2026 (`assets/redesign-sac-data.js`): campaign 1, 57 project (24 Ongoing, 33 Completed), 28 organization, số đếm theo category, organization theo category và theo nước. Chỉ giữ trường mà thẻ trên trang thật hiện; không có email, số điện thoại hay tên người liên hệ.
 
+Join an Event cũng dùng dữ liệu thật chép ngày 21/12/2026 (`assets/redesign-events-data.js`): 4 event Upcoming, 18 Past, giá vé thấp nhất của vé đang bán, ảnh đầu của từng event. Giờ hiện theo giờ Singapore. "Hôm nay" của trang cố định là 21/12/2026, nên trang không đổi theo ngày xem.
+
 Những phần sau là mẫu, chưa phải nội dung thật:
 
 - Season 3 đến 6 của project Nepal.
@@ -163,4 +173,49 @@ Những phần sau là mẫu, chưa phải nội dung thật:
   - Sửa thêm cho khớp: link Support a Cause trên nav, menu điện thoại và footer của Home, Project, Organisation, và breadcrumb của Project, giờ trỏ sang `redesign-support-a-cause.html`; nút "View Campaign" của slide campaign trên hero Home trỏ sang `redesign-campaign.html` (các slide khác giữ link cũ).
   - Sitemap: `docs/redesign-sitemap.md`, 35 route cấp 1 của agathos.be, 6 trang đã có concept.
   - Kiểm tra: jsdom desktop và điện thoại cho 2 trang mới, **188/188 qua** (đúng chữ trang thật, đúng luật thẻ trên cả 57 project, lọc, Load More, tham số URL, hộp mời đăng nhập đóng bằng ×, vùng mờ, Esc, thanh nổi); 4 trang cũ 34/34, Donate 88/88, trang mẫu nút 20/20; server local trả 200 cho mọi file mới và 90 ảnh. Chưa xem bằng mắt.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+- 21/12/2026, anh: *"Dựng tiếp trang Join an Event"*. `redesign-events.html`, theo trang agathos.be/events:
+  - Banner Events với câu mô tả (điện thoại không có câu mô tả, như trang thật); tab Upcoming / Past; event xếp theo ngày dạng dòng thời gian, mỗi event có giờ, địa chỉ, tên, người tổ chức và giá ("From S$…", "Free", "Sold Out", "Event Ended"); See more 6 event một lần.
+  - Bộ lọc Location (Singapore), Date (Today, This weekend, This month), Ticket Type (Free, Paid), Clear All: cột trái trên desktop, sheet từ đáy trên điện thoại với nút "Filter (by Location, Data..)" có số bộ lọc đang chọn. Chọn lại lần nữa thì bỏ chọn. Đổi tab thì bộ lọc về trống.
+  - Thẻ Create Event bên phải (dưới danh sách trên điện thoại), nút Create Event mở hộp mời đăng nhập "Create an account to start your event now!", link Learn about events.
+  - Luật lấy đúng từ code trang thật: Upcoming là event ONGOING, Past là COMPLETED; cả hai tab lấy 6 event một lần theo giờ bắt đầu tăng dần, rồi nhóm theo ngày (Upcoming cũ trước, Past mới trước); event trả phí không còn vé đang bán hiện "Sold Out", event đã xong hiện "Event Ended"; "This weekend" thực ra là cả tuần Chủ nhật đến thứ Bảy; lọc ngày nghĩa là event bắt đầu và kết thúc trong khoảng đó.
+  - Giữ đúng như trang thật dù có thể muốn sửa trong redesign: nút lọc ghi "Data.." (đúng ra là "Date"); tab Past mở ra là 6 event cũ nhất (2025 đến 03/2026), phải bấm See more mới tới event gần đây; "This weekend" lọc cả tuần.
+  - Khác trang thật: tab nằm trên URL dạng `?tab=past` thay cho `/events/past`; tiêu đề "Filters" chỉ hiện một lần trong sheet điện thoại (trang thật hiện hai lần); event chưa trỏ đi đâu vì chưa có trang concept chi tiết event.
+  - Link Join an Event trên nav, menu điện thoại và footer của Home, Project, Organisation, Campaign, Support a Cause giờ trỏ sang `redesign-events.html`.
+  - Kiểm tra: jsdom desktop và điện thoại **93/93 qua** (giờ và nhóm ngày đối chiếu tay với dữ liệu API, trạng thái vé, See more, mọi bộ lọc, khoảng ngày thử bằng 3 event giả trong tháng 12, sheet và hộp mời đóng bằng ×, vùng mờ, Esc, URL); các trang khác vẫn qua: 188/188, 34/34, Donate 88/88, nút 20/20; server local trả 200 cho mọi file mới và 22 ảnh. Đo bằng file font: nút lọc và dòng ngày dài nhất vừa một dòng ở máy 320px. Chưa xem bằng mắt.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+- 21/12/2026, anh (kèm 5 ảnh, rồi thêm 6 tin nhắn trong lúc làm): *"Trong project details sao thiếu cái tính năng này rồi? / Sửa các tab khác nó bị chưa align top, đồng bộ lại cho đẹp / Enhance cái season bar cho đẹp hơn đi em"*, *"Cái box Who We Are là phải làm kĩ mấy cái pill social nữa em"*, *"mấy cái badge này em đang để ở đâu"*, *"Làm đẹp bộ badge luôn nha em"*, *"Sửa lại ảnh thumbnail cho đúng production đi"*, *"làm modal Share luôn nha"*, *"Bỏ cục này đi, thừa quá"* (khối "6 seasons / one page").
+  - Dữ liệu lấy từ trang và API công khai của agathos.be ngày 21/12: project 102475, tổ chức 574 (NCFN), code của trang project.
+  - Ảnh: 10 ảnh trên trang concept đúng là 10 ảnh thật nhưng sai thứ tự; giờ theo thứ tự thật (ảnh bìa là khu phố bị lũ). Chú thích ảnh trước đây do concept tự viết; giờ chỉ ảnh 10 có chú thích, đúng như trang thật: "NCF Nepal initially visited to Nuwakot flood area." Thẻ Nepal trên Home đổi sang ảnh bìa thật và chữ "N" thay cho logo cờ Nepal (NCFN không có ảnh đại diện trên production).
+  - Hộp xem ảnh toàn màn hình: bấm ảnh hoặc nút phóng to; số thứ tự, nút đóng, mũi tên, phím ← → và Esc, dải ảnh nhỏ, chú thích nếu ảnh có. Đóng lại thì trang ở đúng ảnh vừa xem.
+  - Breakdown of total raised: đóng sẵn, bấm mở ra Online S$17,417 và Offline S$0, như trang thật (ô Processing chỉ hiện khi lớn hơn 0; project này là 0).
+  - Tab Message Board, Updates, Contributions: trước đây cột phải dài hơn nội dung tab nên lưới giãn hàng, đẩy nội dung xuống dưới thanh tab. Giờ hai cột tách riêng, nội dung tab nào cũng nằm sát dưới thanh tab.
+  - Dải season: nền trắng có viền; số season đổi màu theo trạng thái (đang mở: navy có vòng sáng; sắp mở: vàng; dự kiến: viền nét đứt); dấu chấm trạng thái; season đang chọn có viền xanh; nút mũi tên tròn, tắt ở đầu và cuối; mờ dần ở mép. Bỏ khối "6 seasons / one page" theo lời anh.
+  - Who We Are: chữ "N" như trang thật; đoạn giới thiệu là nguyên văn của tổ chức (trước đây concept rút gọn), hiện 5 dòng, Read more mở hộp đọc toàn bộ như trang thật; pill mạng xã hội. NCFN chỉ có một link, loại Website trỏ tới facebook.com/ncfnepals, nên trang thật và concept đều ghi "www.facebook.com" với icon quả cầu.
+  - Modal Share: ảnh bìa, tên, "by N National Churches Fellowship of Nepal", link `https://agathos.be/projects-template/Nepal-Flash-Flood-Relief-Program-102475` (đúng link trang thật đưa ra), Copy đổi thành Copied 2 giây, mã QR, Save QR Code tải ảnh QR với tên file như trang thật, nút Facebook và WhatsApp. Trên điện thoại là sheet từ đáy.
+  - Bộ badge: badge cause có icon thật của agathos.be trên mọi thẻ và dưới tên project; agathos Trustmark (nền xanh nhạt, vệt sáng chạy qua như trang thật) và Registered Charity (nền xanh lá nhạt) có icon thật; badge cause trên thẻ tổ chức cũng đổi sang kiểu này. Project Nepal không có trust mark trên production (API trả về rỗng) nên trang Project không hiện. Trang mẫu nút có thêm mục Badges để xem đủ các loại.
+  - Kiểm tra: jsdom desktop và điện thoại **138/138 qua** (thứ tự ảnh, chú thích, hộp xem ảnh, Breakdown, 4 tab, dải season, Who We Are, Share, badge trên Home, Support a Cause, Campaign). Các bài cũ vẫn qua: 34/34, 188/188, 93/93, 88/88, 20/20. Đo bằng file font: tên season dài nhất vừa một dòng (210.5px trong 214px trên desktop; 196.4px trong 202px trên điện thoại). Mã QR tạo từ đúng link bằng thư viện segno, chưa quét thử bằng điện thoại. Chưa xem bằng mắt trên trình duyệt.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+- 21/12/2026, anh (ảnh cụm lọc Support a Cause, sau khi chê tab, segment và nút đang chọn trông y như nút chính): *"Redesign cho WOW mà thông minh hơn coi"*. Dựng lại cụm lọc Support a Cause, logic lọc và URL giữ đúng trang thật:
+  - Nguyên tắc: nền navy đặc chỉ dành cho nút hành động. Cái gì đang lọc (chip, ô Status/Country khác mặc định, nút "+N more" đang mở) đều cùng một kiểu: nền xanh rất nhạt, viền navy 1.5px.
+  - Tab Projects / Organizations: chữ lớn, gạch chân gradient xanh trời → navy mọc ra khi chọn, nằm ở đáy dải đầu trang. Lớp dùng chung `utab` trong `redesign.css`; tab Upcoming / Past trang Join an Event dùng chung lớp này.
+  - Ô Status / Country chuyển lên cùng hàng với tab, bên phải; hiện nhãn xám + giá trị đậm ("Status Ongoing"). Trang tổ chức: ô Country + nút Create Organization.
+  - Chip category có icon cause thật của agathos.be, số đếm trong bong bóng trắng. Desktop: một hàng, hiện số chip vừa một dòng + "+N more" mở bảng "All Categories" 3 cột (icon, tên, số, dấu ✓ ở mục đang chọn). Chọn một mục đang ẩn thì nó thế vào chỗ chip cuối cùng của hàng, giống cách trang thật làm trên điện thoại. Điện thoại: mọi chip trong một hàng cuộn ngang, có mờ ở mép phải, chip đang chọn tự cuộn vào tầm nhìn.
+  - Từ 5 hàng điều khiển xuống 2 hàng trên desktop.
+  - Đo bằng file font: Projects Ongoing hiện 5/14 chip + "+9 more" (1067px trong 1200px), Completed 5/11 + "+6 more" (1041px), Organizations 5/17 + "+12 more" (1165px). Hàng rộng nhất trong bảng 308px trong ô 384px. Ô "Country United States" 218px trong 232px. Tab "Organizations" trên máy 320px: 115px trong 142px.
+  - Kiểm tra: jsdom desktop và điện thoại 208/208 (thêm bài đo chip giả lập 1200px: số chip hiện, "+N more", mở/đóng bảng bằng ×, Esc, bấm ra ngoài, chọn mục ẩn thế chỗ chip cuối, đổi tab thì bảng đóng và chip tính lại). Các bài cũ vẫn qua: 93/93, 34/34, 138/138, 88/88, 20/20. Chưa xem bằng mắt trên trình duyệt.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+- 21/12/2026, anh: *"đổi 4 mục nội dung Project sang rich text đi / rồi update mấy chỗ của Project details sao cho đồng bộ nãy giờ anh yêu cầu sửa đi, pill badge gì đâu ko thấy"*. Trang Project:
+  - 4 mục Introduction, Background & Context, Scope & Activities, Breakdowns giờ là đúng rich text chủ project nhập trên production (API `projects/public/102475`): đoạn văn, chữ đậm, gạch chân, tiêu đề, danh sách; canh đều (justify) giữ như họ chọn. Bỏ font Arial dán từ Word và các thẻ bọc thừa dán từ ChatGPT trong ô Breakdowns; chữ không đổi một ký tự (giữ cả "unncessary", "evemntually"). Đã bỏ: 6 thẻ icon, hình vẽ tay cạnh Target Beneficiaries, hộp vàng, 2 thẻ Phase có vòng số và chip season. Chữ đậm không còn tô xanh.
+  - Tab Project / Message Board / Updates / Contributions dùng chung kiểu tab gạch chân với Support a Cause và Join an Event. Ô season đang chọn dùng kiểu "đang chọn" mới (nền xanh rất nhạt, viền navy).
+  - Badge: "Registered Charity" của NCFN (production: tổ chức là Registered Charity) hiện cạnh tên tổ chức dưới tiêu đề và trong Who We Are. Badge cause Humanitarian giữ dưới tiêu đề. Không có agathos Trustmark vì project này không có trust mark nào trên production.
+  - Similar Projects dùng cùng thẻ với Support a Cause, lấy từ dữ liệu thật: số tiền đúng production (thẻ Children's Ministry trước ghi S$6,750 / S$10,000, thật là S$40 / S$14,350), tên tổ chức và tiêu đề giữ nguyên như chủ nhập.
+  - "Days to go" 265 → 262, theo `daysToGo` của bản ghi thật ngày 21/12/2026.
+  - Kiểm tra: trang Project 176/176 (chữ 4 mục trùng từng ký tự với trường thật, chỉ có thẻ rich text, không còn khối trang trí, tab dùng chung, 262 ngày, badge, 3 thẻ Similar đúng số). Các bài khác: Support a Cause 208/208, Events 93/93, 4 trang 34/34, Donate 88/88, bộ nút 20/20. Đo bằng file font: dòng "by National Churches Fellowship of Nepal" 315px + badge ~160px vừa một dòng trên desktop; trên điện thoại badge xuống dòng riêng. Chưa xem bằng mắt trên trình duyệt.
+  - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+- 21/12/2026, anh: *"sửa luôn thẻ Children's Ministry trên Home đi / Nói chung remake agathos cho đẹp hơn đó em / Mình đang làm lại full Agathos mà, em phải kĩ"*.
+  - Home, mục Make a difference today: 4 thẻ giờ dùng cùng thẻ với Support a Cause và Similar Projects, lấy từ dữ liệu thật (cùng 4 project, carousel giữ nguyên 384px / 298px). Thẻ Children's Ministry: S$6,750 / S$10,000 / 68% → S$40 / S$14,350 / 0%, tiêu đề đúng dấu nháy cong như chủ nhập. Thẻ Cambodia: tên tổ chức trước bị viết lại thành "Fire and Rain International Ministries", giờ đúng như chủ nhập "FIRE AND RAIN INTERNATIONAL MINISTRIES". Ảnh là ảnh bìa thật của từng project. Thẻ Nepal: chữ tắt người đăng giờ là "NC" như thẻ Nepal ở Support a Cause (trước là "N").
+  - Thẻ Nepal trên Home, Support a Cause và Similar Projects giờ link sang trang Project concept (các project khác chưa có trang concept nên vẫn chưa đi đâu).
+  - Rà cả site: không còn trạng thái đang chọn nào dùng nền navy của nút chính. Thẻ project trên trang Organisation khớp số tiền thật; riêng phần trăm ở đó ghi 1 chữ số thập phân (0.3%) còn thẻ chung làm tròn (0%), chưa đổi.
+  - Kiểm tra: Project + Home 179/179, Support a Cause 208/208, Events 93/93, 4 trang 34/34, Donate 88/88, bộ nút 20/20. Chưa xem bằng mắt trên trình duyệt.
   - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
