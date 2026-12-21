@@ -13,13 +13,13 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Trang thật | Route | Concept | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- |
 | Home | `/` | `redesign.html` | Có | Hero và nav theo `home.html`; Agathos Impact ở vị trí 2, có Trusted by our partners |
-| Support a Cause | `/support-a-cause` | `redesign-support-a-cause.html` | Có (21/12) | Hai tab Projects / Organizations, lọc, Load More, tham số URL như trang thật. Dữ liệu chép từ agathos.be ngày 21/12 |
+| Support a Cause | `/support-a-cause` | `redesign-support-a-cause.html` | Có (21/12) | Hai tab Projects / Organizations, lọc, Load More, tham số URL như trang thật. Điện thoại theo UX trang thật: chip 3 hàng + "+N more" mở bottom sheet (dòng của panel desktop, 1 cột), Status / Country chung một hàng dưới chip. Country có ô gõ tìm như trang thật. Dữ liệu chép từ agathos.be ngày 21/12 |
 | Campaign | `/campaigns/:campaignSlug` | `redesign-campaign.html` | Có (21/12) | Campaign 1 "Hidden Causes. Visible Impact.", đúng nội dung trang thật |
 | Project (chi tiết) | `/projects/<slug>-<id>` | `redesign-project.html` | Có | Theo trang project Nepal thật |
 | Donate | trong trang Project | `redesign-donate.html` | Có | Theo task 237 trên `main` (vòng Josias 18/12) |
 | Organization (chi tiết) | `/organization/…` | `redesign-organisation.html` | Có (21/12) | Theo trang thật; The Treasure Box Singapore, `?id=574` NCFN; tab Projects / Events (`?tab=events`). Dữ liệu chép từ agathos.be ngày 21/12 |
 | `/projects` | `/projects` | | Chưa | Chưa rõ route này có trang danh sách riêng hay chỉ chứa trang chi tiết |
-| Join an Event | `/events`, `/events/past` | `redesign-events.html` | Có (21/12) | Tab Upcoming / Past, danh sách theo ngày, bộ lọc Location / Date / Ticket Type, See more, thẻ Create Event. Header làm mới theo concept (dải sáng, chip số event, hình vẽ tự vẽ). Dữ liệu chép từ agathos.be ngày 21/12 |
+| Join an Event | `/events`, `/events/past` | `redesign-events.html` | Có (21/12) | Tab Upcoming / Past, danh sách theo ngày, bộ lọc Location / Date / Ticket Type, See more, thẻ Create Event. Header làm mới theo concept (dải sáng, chip số event, hình vẽ tự vẽ). Ẩn thẻ "Antioch Campus 2027" (ảnh xấu), chip còn 3 upcoming. Dữ liệu chép từ agathos.be ngày 21/12 |
 | Event (chi tiết) | `/events/:projectSlug` | | Chưa | |
 | Funding box | `/funding-box/:projectSlug` | | Chưa | |
 | Stories | `/stories`, `/stories/:storySlug` | | Chưa | |
@@ -83,7 +83,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Header, menu điện thoại, footer | `assets/redesign.css`, chép vào từng trang | Có |
 | Bộ nút (Main, Yellow, Outline, White, Soft) | `assets/redesign.css`, mẫu ở `redesign-buttons.html` | Có |
 | Thẻ project, thẻ organization | `assets/redesign-cards.css`, `assets/redesign-cards.js` | Có (21/12): theo luật của thẻ trên agathos.be |
-| Chip lọc, ô chọn, Load More, hộp mời đăng nhập | `assets/redesign-cards.css` | Có (21/12) |
+| Chip lọc, ô chọn (menu tự vẽ, không dùng dropdown của trình duyệt), Load More, hộp mời đăng nhập | `assets/redesign-cards.css` | Có (21/12) |
 | Dữ liệu thật chép từ agathos.be | `assets/redesign-sac-data.js`, `assets/redesign-events-data.js`, `assets/redesign-org-data.js` | Có (21/12): 57 project, 28 organization, campaign 1; 22 event (4 Upcoming, 18 Past); chi tiết 2 organization |
 
 ## Tiến độ

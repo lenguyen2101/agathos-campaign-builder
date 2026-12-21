@@ -5,7 +5,9 @@
    - 6 cards a page, "Load More" adds the next 6
    Category chips: desktop shows the chips that fit on one line plus "+N more" (the rest open in an
    All Categories panel); a selected chip that would be hidden takes the last visible place, as the
-   live mobile row does. Phones show every chip in one scrolling row. */
+   live mobile row does.
+   Phones follow the live mobile page: chips wrap to at most 3 lines plus "+N more", which opens an
+   All Categories bottom sheet (picking a chip closes it); the Status / Country row sits under the chips. */
 (function () {
   'use strict';
 
@@ -36,6 +38,8 @@
       oPage: 0,
       modal: false,
       cats: false,
+      sel: '',
+      q: '',
       fit: null
     };
   }
@@ -98,6 +102,23 @@
       super();
       this.state = fromUrl();
       document.addEventListener('keydown', e => {
+        if (this.state.sel) {
+          if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); this.closeSel(); return; }
+          const input = document.querySelector('.fq');
+          const opts = Array.prototype.slice.call(document.querySelectorAll('.fmenu .fopt'));
+          if (e.key === 'Enter' && input && document.activeElement === input) {
+            e.preventDefault();
+            if (opts[0]) opts[0].click();
+            return;
+          }
+          if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+          e.preventDefault();
+          const i = opts.indexOf(document.activeElement);
+          if (e.key === 'ArrowUp' && i <= 0 && input) { input.focus(); return; }
+          const n = e.key === 'ArrowDown' ? Math.min(opts.length - 1, i + 1) : Math.max(0, i - 1);
+          if (opts[n]) opts[n].focus();
+          return;
+        }
         if (e.key !== 'Escape') return;
         if (this.state.cats) this.setState({ cats: false });
         else if (this.state.modal) this.setState({ modal: false });
@@ -110,16 +131,6 @@
     }
 
     chipsRef(el, chips, selected, sig) {
-      if (RD.isMobile()) {
-        if (this.scrolledTo !== sig) {
-          this.scrolledTo = sig;
-          const on = el.querySelector('[aria-pressed="true"]');
-          if (on && (on.offsetLeft + on.offsetWidth > el.scrollLeft + el.clientWidth || on.offsetLeft < el.scrollLeft)) {
-            el.scrollLeft = Math.max(0, on.offsetLeft - 18);
-          }
-        }
-        return;
-      }
       const box = el.parentNode;
       const meas = box.querySelector('.fmeasure');
       if (!meas) return;
@@ -128,7 +139,8 @@
       const more = meas.querySelector('.fmore');
       const widths = Array.prototype.map.call(cs, c => c.getBoundingClientRect().width);
       const gap = parseFloat(getComputedStyle(el).columnGap) || 8;
-      const keys = fitChips(chips.map(c => c.key), widths, w, gap, 1, more ? more.getBoundingClientRect().width : 0, selected);
+      const maxLines = RD.isMobile() ? 3 : 1;
+      const keys = fitChips(chips.map(c => c.key), widths, w, gap, maxLines, more ? more.getBoundingClientRect().width : 0, selected);
       const fit = { sig: sig, keys: keys.join('|') };
       const old = this.state.fit;
       if (!old || old.sig !== fit.sig || old.keys !== fit.keys) this.setState({ fit: fit });
@@ -137,6 +149,26 @@
     go(patch) {
       this.setState(patch);
       toUrl(this.state);
+    }
+
+    closeSel() {
+      this.refocus = this.state.sel;
+      this.setState({ sel: '', q: '' });
+    }
+
+    /* A freshly opened menu moves focus to its selected option, as a native select does;
+       a searchable one (Country, as on agathos.be) puts the caret in its field instead. */
+    menuRef(el, search) {
+      if (this.menuEl === el) return;
+      this.menuEl = el;
+      if (search) return;
+      (el.querySelector('[aria-selected="true"]') || el.querySelector('.fopt')).focus();
+    }
+
+    qRef(el) {
+      if (this.qEl === el) return;
+      this.qEl = el;
+      el.focus();
     }
 
     projects(s) {
@@ -175,17 +207,44 @@
       const counts = isProjects ? (A.projectCauseCounts[s.pStatus] || []) : this.orgCauseCounts(s);
       const chips = [chip('ALL', 'All Categories', 0, cat, pick)].concat(
         counts.filter(c => L[c.causeName]).map(c => chip(c.causeName, L[c.causeName], c.projectCount, cat, pick)));
-      const sig = [s.tab, s.pStatus, s.pCountry, s.oCountry, cat, RD.isMobile() ? 'm' : 'd'].join('|');
-      const fit = s.fit && s.fit.sig === sig && !RD.isMobile() ? s.fit.keys.split('|') : null;
+      const mobile = RD.isMobile();
+      const sig = [s.tab, s.pStatus, s.pCountry, s.oCountry, cat, mobile ? 'm' : 'd'].join('|');
+      const fit = s.fit && s.fit.sig === sig ? s.fit.keys.split('|') : null;
       const chipsShown = fit ? chips.filter(c => fit.indexOf(c.key) >= 0) : chips;
+      const catsOpen = !!s.cats && chips.length > chipsShown.length;
 
-      const sync = v => el => { if (el.value !== v) el.value = v; };
-      const sel = (cap, opts, v, def, ref, pickSel) => ({
-        cap: cap, opts: opts, value: labelOf(opts, v), cls: v === def ? 'fpill' : 'fpill on', ref: ref, pick: pickSel
-      });
-      const pickStatus = e => this.go({ pStatus: e.target.value, pCat: 'ALL', pPage: 0, cats: false });
-      const pickPCountry = e => this.go({ pCountry: e.target.value, pCat: 'ALL', pPage: 0, cats: false });
-      const pickOCountry = e => this.go({ oCountry: e.target.value, oCat: 'ALL', oPage: 0, cats: false });
+      const sel = (key, cap, opts, v, def, pickSel, search) => {
+        const open = s.sel === key;
+        const searching = open && !!search;
+        const typed = searching ? s.q.trim().toLowerCase() : '';
+        const shown = typed ? opts.filter(o => o.label.toLowerCase().indexOf(typed) >= 0) : opts;
+        const cls = v === def ? 'fpill' : 'fpill on';
+        return {
+          cap: cap,
+          value: labelOf(opts, v),
+          cls: cls,
+          qcls: cls + ' fq-on',
+          open: open,
+          searching: searching,
+          btn: !searching,
+          query: searching ? s.q : '',
+          onQuery: e => this.setState({ q: e.target.value }),
+          qRef: el => this.qRef(el),
+          none: shown.length === 0,
+          toggle: () => this.setState({ sel: open ? '' : key, q: '', cats: false }),
+          close: () => this.closeSel(),
+          pillRef: el => { if (this.refocus === key) { this.refocus = null; el.focus(); } },
+          menuRef: el => this.menuRef(el, searching),
+          opts: shown.map(o => ({
+            label: o.label,
+            on: o.value === v,
+            pick: () => { this.refocus = key; if (o.value === v) this.setState({ sel: '', q: '' }); else pickSel(o.value); }
+          }))
+        };
+      };
+      const pickStatus = v => this.go({ pStatus: v, pCat: 'ALL', pPage: 0, cats: false, sel: '', q: '' });
+      const pickPCountry = v => this.go({ pCountry: v, pCat: 'ALL', pPage: 0, cats: false, sel: '', q: '' });
+      const pickOCountry = v => this.go({ oCountry: v, oCat: 'ALL', oPage: 0, cats: false, sel: '', q: '' });
 
       return Object.assign(this.navVals(), {
         tabs: [
@@ -196,19 +255,27 @@
         isOrgs: !isProjects,
         panelLabel: isProjects ? 'Projects' : 'Organizations',
         sels: isProjects
-          ? [sel('Status', STATUS, s.pStatus, 'ONGOING', sync(s.pStatus), pickStatus),
-             sel('Country', P_COUNTRIES, s.pCountry, 'ALL', sync(s.pCountry), pickPCountry)]
-          : [sel('Country', O_COUNTRIES, s.oCountry, 'ALL', sync(s.oCountry), pickOCountry)],
+          ? [sel('pStatus', 'Status', STATUS, s.pStatus, 'ONGOING', pickStatus),
+             sel('pCountry', 'Country', P_COUNTRIES, s.pCountry, 'ALL', pickPCountry, true)]
+          : [sel('oCountry', 'Country', O_COUNTRIES, s.oCountry, 'ALL', pickOCountry, true)],
+        selsTop: !mobile,
+        selsBelow: mobile,
 
         chips: chips,
         chipsN: chips.length,
         chipsShown: chipsShown,
         hidden: chips.length - chipsShown.length,
         chipsRef: el => this.chipsRef(el, chips, cat, sig),
-        catsOpen: !!s.cats && chips.length > chipsShown.length,
+        catsOpen: catsOpen,
+        catsPanel: catsOpen && !mobile,
+        catsSheet: catsOpen && mobile,
         cats: chips,
         toggleCats: () => this.setState({ cats: !s.cats }),
         closeCats: () => this.setState({ cats: false }),
+        closeCatsBg: e => { if (e.target && e.target.classList && e.target.classList.contains('fsheet-bg')) this.setState({ cats: false }); },
+        lockRef: this._lref || (this._lref = el => {
+          document.documentElement.style.overflow = el.querySelector('.fsheet') ? 'hidden' : '';
+        }),
 
         pCards: pShown.map(p => AGXCards.project(p)),
         pHas: pShown.length > 0,

@@ -12,7 +12,9 @@
 (function () {
   'use strict';
 
-  const D = window.AGX_EVENTS;
+  // Hidden on the concept only (anh, 21/12/2026: the thumbnail of "Antioch Campus 2027" looks bad); the data file stays as copied.
+  const HIDDEN = [44];
+  const EVENTS = window.AGX_EVENTS.events.filter(e => HIDDEN.indexOf(e.id) < 0);
   const SIZE = 6;
   const SG = 8 * 3600 * 1000;
   const NOW = Date.parse('2026-12-21T12:00:00+08:00');
@@ -124,7 +126,7 @@
 
     matches(s) {
       const range = s.date ? span(s.date) : null;
-      return D.events.filter(e => e.status === (s.past ? 'COMPLETED' : 'ONGOING') &&
+      return EVENTS.filter(e => e.status === (s.past ? 'COMPLETED' : 'ONGOING') &&
         (!s.country || e.country === s.country) &&
         (!s.ticketType || e.eventType === s.ticketType) &&
         (!range || (Date.parse(e.start) >= range[0] && Date.parse(e.end) <= range[1])));
@@ -146,7 +148,7 @@
       const fcount = ['country', 'date', 'ticketType'].filter(k => s[k]).length;
 
       return Object.assign(this.navVals(), {
-        upCount: String(D.totals.ONGOING),
+        upCount: String(EVENTS.filter(e => e.status === 'ONGOING').length),
         tabs: [
           { label: 'Upcoming', on: !s.past, pick: () => { if (s.past) this.go({ past: false, country: '', date: '', ticketType: '', page: 0 }); } },
           { label: 'Past', on: s.past, pick: () => { if (!s.past) this.go({ past: true, country: '', date: '', ticketType: '', page: 0 }); } }

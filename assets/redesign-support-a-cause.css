@@ -1,7 +1,8 @@
 /* Agathos redesign concept: Support a Cause page (redesign-support-a-cause.html), Projects and Organizations tabs.
    Structure follows agathos.be/support-a-cause. */
 
-.agx .sc-band{position:relative;flex:none;padding:64px 0 0;background:linear-gradient(180deg,#F5FAFF 0%,#FFFFFF 100%);border-top:1px solid #E4EAF3}
+/* z-index: the Status and Country menus open over the cards below the band */
+.agx .sc-band{position:relative;z-index:2;flex:none;padding:64px 0 0;background:linear-gradient(180deg,#F5FAFF 0%,#FFFFFF 100%);border-top:1px solid #E4EAF3}
 .agx .sc-h{font-size:64px}
 .agx .sc-d{max-width:640px;margin-top:16px;font-size:18px}
 .agx .sc-bar{display:flex;align-items:center;gap:20px;margin-top:36px;border-bottom:1px solid #E4EAF3}
@@ -15,9 +16,9 @@
 .agx.m .sc-d{margin-top:12px;font-size:15.5px}
 .agx.m .sc-bar{flex-direction:column;align-items:stretch;gap:0;margin-top:24px;border-bottom:0}
 .agx.m .sc-tabs{border-bottom:1px solid #E4EAF3}
-.agx.m .sc-sels{flex-direction:column;align-items:stretch;gap:8px;margin:16px 0 0}
-.agx.m .sc-sels:has(.sc-create){flex-direction:row}
-.agx.m .sc-sels:has(.sc-create) .fpill{flex:1;min-width:0;width:auto}
+.agx.m .sc-sels{gap:8px;margin:16px 0 0}
+.agx.m .sc-sels .fsel{flex:1;min-width:0}
+.agx.m .sc-sels .fsel + .fsel .fmenu{left:auto;right:0}
 .agx.m .sc-create{width:44px;padding:0;flex:none}
 .agx.m .sc-panel{padding-top:16px}
 .agx.m .sc-grid{margin-top:20px}

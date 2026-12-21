@@ -77,16 +77,41 @@
 .agx .fcat[aria-pressed="true"]{background:#E3F1FE;color:#354FA2;box-shadow:inset 0 0 0 1.5px #354FA2}
 .agx .fcat[aria-pressed="true"] small{background:#FFFFFF}
 .agx .fcat[aria-pressed="true"] .fck{opacity:1;transform:none}
-.agx .fpill{position:relative;display:inline-flex;align-items:center;gap:7px;width:232px;height:44px;padding:0 38px 0 18px;border-radius:999px;background:#F2F5FA;white-space:nowrap;cursor:pointer;transition:background .2s,box-shadow .2s}
-.agx .fpill:hover{background:#E8F1FB}
-.agx .fpill:focus-within{outline:3px solid rgba(95,181,249,0.65);outline-offset:2px}
+.agx .fsel{position:relative}
+.agx .fpill{position:relative;display:inline-flex;align-items:center;gap:7px;width:232px;height:44px;margin:0;padding:0 38px 0 18px;border:0;border-radius:999px;background:#F2F5FA;color:#1F2433;font:inherit;text-align:left;white-space:nowrap;cursor:pointer;transition:background .2s,box-shadow .2s}
+.agx .fpill:hover,.agx .fpill[aria-expanded="true"]{background:#E8F1FB}
+.agx .fpill:focus-visible{outline:3px solid rgba(95,181,249,0.65);outline-offset:2px}
 .agx .fpill .fk{font-size:13.5px;font-weight:600;color:#646E85}
 .agx .fpill .fv{font-size:14.5px;font-weight:700;color:#1F2433}
 .agx .fpill .fchev{position:absolute;right:16px;top:50%;margin-top:-6px;color:#646E85}
-.agx .fpill select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.agx .fpill[aria-expanded="true"] .fchev{transform:rotate(180deg)}
 .agx .fpill.on{background:#E3F1FE;box-shadow:inset 0 0 0 1.5px #354FA2}
 .agx .fpill.on .fv,.agx .fpill.on .fchev{color:#354FA2}
-@media (prefers-reduced-motion:reduce){.agx .fchip,.agx .fic,.agx .fchev,.agx .fcat .fck{transition:none}.agx .fcats{animation:none}}
+.agx .fsel-bg{position:fixed;inset:0;z-index:40}
+.agx .fmenu{position:absolute;left:0;top:calc(100% + 8px);z-index:41;min-width:100%;max-height:360px;overflow-y:auto;padding:6px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(53,79,162,0.08),0 32px 64px -24px rgba(24,33,74,0.4);transform-origin:50% 0;animation:fc-in .22s cubic-bezier(.2,.8,.2,1)}
+.agx .fopt{display:flex;align-items:center;gap:10px;width:100%;height:40px;margin:0;padding:0 12px 0 14px;border:0;border-radius:14px;background:transparent;color:#1F2433;font:inherit;font-size:14.5px;font-weight:600;text-align:left;white-space:nowrap;transition:background .15s,color .15s}
+.agx .fopt + .fopt{margin-top:2px}
+.agx .fopt .fl{flex:1}
+.agx .fopt:hover,.agx .fopt:focus-visible{background:#F3F7FC;outline:0}
+.agx .fopt:focus-visible{box-shadow:inset 0 0 0 2px rgba(95,181,249,0.65)}
+.agx .fopt .fck{flex:none;color:#354FA2;opacity:0}
+.agx .fopt[aria-selected="true"]{background:#E3F1FE;color:#354FA2}
+.agx .fopt[aria-selected="true"] .fck{opacity:1}
+/* Country: the open pill becomes a type-to-search field, as on agathos.be; it sits above the click-outside layer */
+.agx .fpill.fq-on{z-index:41;cursor:text;background:#E8F1FB}
+.agx .fpill.fq-on .fchev{transform:rotate(180deg)}
+.agx .fq{flex:1;min-width:0;width:100%;margin:0;padding:0;border:0;outline:0;background:transparent;font:inherit;font-size:14.5px;font-weight:700;color:#1F2433}
+.agx .fq::placeholder{color:#9AA3B5;opacity:1}
+.agx .fnone{padding:10px 14px;font-size:14px;color:#646E85;white-space:nowrap}
+/* All Categories bottom sheet, phones only */
+.agx .fsheet-bg{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(24,33,74,0.42);animation:lb-in .2s ease both}
+.agx .fsheet{width:100%;max-width:600px;max-height:85vh;overflow-y:auto;padding:10px 14px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#FFFFFF;box-shadow:0 -20px 50px rgba(24,33,74,0.25);animation:fs-up .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fs-up{from{transform:translateY(100%)}to{transform:none}}
+.agx .fsheet-h{display:block;width:36px;height:4px;margin:4px auto 16px;border-radius:999px;background:#D5DCE6}
+.agx .fsheet h2{padding:0 10px 12px;font:600 20px/1.2 'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-0.02em;color:#1F2433}
+.agx .fsheet .fcats-grid{grid-template-columns:minmax(0,1fr);gap:4px}
+.agx .fsheet .fcat .fl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.agx .fchip,.agx .fic,.agx .fchev,.agx .fcat .fck{transition:none}.agx .fcats,.agx .fmenu,.agx .fsheet,.agx .fsheet-bg{animation:none}}
 .agx .empty{padding:64px 0 24px;text-align:center}
 .agx .empty b{display:block;font-size:20px;font-weight:600;color:#1F2433}
 .agx .lmore{display:flex;justify-content:center;margin-top:36px}
@@ -107,12 +132,16 @@
 .agx.m .pcard .pb{padding:14px 8px 10px}
 .agx.m .pn{font-size:18px;height:46px}
 .agx.m .pcr{flex-wrap:wrap;row-gap:6px}
-.agx.m .fchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
-.agx.m .fchips::-webkit-scrollbar{display:none}
 .agx.m .fchip{height:38px;padding:0 12px 0 5px}
 .agx.m .fic{width:26px;height:26px}
-.agx.m .fmeasure,.agx.m .fcats,.agx.m .fcats-bg{display:none}
-.agx.m .fpill{width:100%}
+.agx.m .fcats,.agx.m .fcats-bg{display:none}
+/* phones: two pills share a row, so the caption sits above the value */
+.agx.m .fpill{width:100%;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;padding:0 30px 0 16px}
+.agx.m .fpill .fk{font-size:11.5px;line-height:1.2}
+/* 16px: iOS zooms the page when a smaller text field gets focus */
+.agx.m .fpill .fv{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:16px;line-height:1.25}
+.agx.m .fq{flex:none;align-self:stretch}
+.agx.m .fpill .fchev{right:14px}
 .agx.m .lmore{margin-top:24px}
 .agx.m .lmore .btn{width:100%}
 .agx.m .amodal{align-items:flex-end;padding:0}
