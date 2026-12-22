@@ -22,8 +22,8 @@
     { src: 'nepal-roadside.jpg', label: 'roadside distribution' },
     { src: 'nepal-survey.jpg', label: 'looking over the flooded area', caption: 'NCF Nepal initially visited to Nuwakot flood area.' }
   ];
-  /* The season rail: six 288px tabs with 8px gaps (1768px) in a 1074px window. */
-  const RAIL_STEP = 296, RAIL_MAX = 694, RAIL_LAST = 3;
+  /* The season list at the end of the page shows this many rows before "Show all". */
+  const LIST_MAX = 4;
 
   class ProjectPage extends RD.Page {
     constructor() {
@@ -36,13 +36,20 @@
           else if (e.key === 'ArrowRight') this.stepLb(1);
           return;
         }
+        if (s.sm) {
+          const opts = [...document.querySelectorAll('.sko')], i = opts.indexOf(document.activeElement);
+          if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); this.closeSeasons(); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); opts[Math.min(opts.length - 1, i + 1)].focus(); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); opts[Math.max(0, i - 1)].focus(); }
+          return;
+        }
         if (e.key !== 'Escape') return;
         if (s.share) this.setState({ share: false });
         else if (s.who) this.setState({ who: false });
       });
     }
     componentWillUnmount() { this._dead = true; clearInterval(this._timer); clearTimeout(this._copyT); }
-    st() { return Object.assign({ season: 1, p: 0, notify: false, r: 0, all: false, tab: 0, bd: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
+    st() { return Object.assign({ season: 1, sm: false, p: 0, notify: false, all: false, tab: 0, bd: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
     photoSet(season) { return season === 1 ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9]; }
     start() {
       clearInterval(this._timer);
@@ -52,6 +59,16 @@
         if (s.lb) return;
         this.setState({ p: (s.p + 1) % this.photoSet(s.season).length });
       }, 7000);
+    }
+    openSeasons() {
+      this.setState({ sm: true });
+      const on = document.querySelector('.sko[aria-pressed="true"]');
+      if (on) on.focus({ preventScroll: true });
+    }
+    closeSeasons() {
+      this.setState({ sm: false });
+      const b = document.querySelector('.skb');
+      if (b) b.focus({ preventScroll: true });
     }
     stepLb(d) {
       const s = this.st();
@@ -93,23 +110,25 @@
       const lbk = set[lbi];
       const data = this.seasonData();
       const sel = data[s.season - 1];
-      const pickS = (n) => () => { this.setState({ season: n, p: 0, notify: false, r: Math.max(0, Math.min(RAIL_LAST, n - 2)) }); this.start(); };
+      const pickS = (n) => () => { this.setState({ season: n, p: 0, notify: false, sm: false }); this.start(); };
       const bgClose = (cls, key) => (e) => { if (e.target && e.target.classList && e.target.classList.contains(cls)) this.setState({ [key]: false }); };
       const vals = {
         stageRef: this._sref || (this._sref = (el) => {
           if (el && !this._on) { this._on = true; this.start(); }
           const o = this.st();
-          document.documentElement.style.overflow = o.lb || o.share || o.who ? 'hidden' : '';
+          document.documentElement.style.overflow = o.lb || o.share || o.who || (o.sm && RD.isMobile()) ? 'hidden' : '';
         }),
-        seasons: data.map((d) => ({ n: d.n, name: d.name, line: d.line, on: d.n === s.season, pick: pickS(d.n), cls: 'tab st-' + d.status })),
-        railCls: 'srv' + (s.r > 0 ? ' fl' : '') + (s.r < RAIL_LAST ? ' fr' : ''),
-        railStyle: 'transform: translateX(-' + Math.min(s.r * RAIL_STEP, RAIL_MAX) + 'px)',
-        railPrev: () => this.setState({ r: Math.max(0, s.r - 1) }),
-        railNext: () => this.setState({ r: Math.min(RAIL_LAST, s.r + 1) }),
-        railAtStart: s.r === 0,
-        railAtEnd: s.r === RAIL_LAST,
+        seasons: data.map((d) => ({ n: d.n, name: d.name, line: d.line, on: d.n === s.season, pick: () => { pickS(d.n)(); this.closeSeasons(); }, cls: 'sko st-' + d.status })),
+        seasonCount: data.length,
+        manySeasons: data.length > LIST_MAX,
+        seasonsOpen: s.sm,
+        seasonMenu: s.sm && !RD.isMobile(),
+        seasonSheet: s.sm && RD.isMobile(),
+        toggleSeasons: () => (s.sm ? this.closeSeasons() : this.openSeasons()),
+        closeSeasons: () => this.closeSeasons(),
+        closeSeasonsBg: (e) => { if (e.target && e.target.classList && e.target.classList.contains('fsheet-bg')) this.closeSeasons(); },
         isOpen: sel.status === 'open', notOpen: sel.status !== 'open',
-        sel: { n: sel.n, when: sel.when, lead: sel.status === 'next' ? 'Same page and same link. The 65 supporters of Season 1 carry over, so nobody starts from zero.' : 'This season is planned and its dates are not fixed yet. It will open on this same page, with the supporters of earlier seasons already on board.' },
+        sel: { n: sel.n, name: sel.name, line: sel.line, cls: 'sks st-' + sel.status, when: sel.when, lead: sel.status === 'next' ? 'Same page and same link. The 65 supporters of Season 1 carry over, so nobody starts from zero.' : 'This season is planned and its dates are not fixed yet. It will open on this same page, with the supporters of earlier seasons already on board.' },
         ptabs: ['Project', 'Message Board', 'Updates', 'Contributions'].map((label, k) => ({ label: label, on: s.tab === k, pick: () => this.setState({ tab: k }) })),
         similar: SIMILAR.map(id => AGXCards.project(window.AGX.projects.find(x => x.id === id))),
         isT0: s.tab === 0, isT1: s.tab === 1, isT2: s.tab === 2, isT3: s.tab === 3,
@@ -146,7 +165,7 @@
         closeWho: () => this.setState({ who: false }),
         closeWhoBg: bgClose('pm-bg', 'who')
       };
-      for (let k = 1; k <= data.length; k++) { vals['ps' + k] = pickS(k); vals['row' + k] = (k > 4 && !s.all ? 'display: none' : (k === s.season ? 'background: #F5FAFF' : 'background: transparent')); }
+      for (let k = 1; k <= data.length; k++) { vals['ps' + k] = pickS(k); vals['row' + k] = (k > LIST_MAX && !s.all ? 'display: none' : (k === s.season ? 'background: #F5FAFF' : 'background: transparent')); }
       for (let k = 0; k < PHOTOS.length; k++) { vals['g' + k] = g(k); vals['t' + k] = t(k); vals['pick' + k] = pick(k); }
       Object.assign(vals, this.navVals());
       return vals;

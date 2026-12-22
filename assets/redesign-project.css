@@ -155,46 +155,40 @@ body{margin:0}
 .agx.m .cols{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:20px}
 .agx.m .lcol,.agx.m .rcol{display:contents}
 
-/* Season rail: a 1074px window (1200 - 2 border - 16 padding - 96 arrows - 12 gap) over six 288px tabs. */
-.agx .srh{margin:30px 0 0;font-size:15px;line-height:20px;font-weight:600;color:#1F2433;white-space:nowrap}
-.agx .srail{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px;border-radius:30px;background:#FFFFFF;border:1px solid #E4EAF3;box-shadow:0 18px 40px -26px rgba(24,33,74,0.4)}
-.agx .srv{flex:1;min-width:0;overflow:hidden;border-radius:22px}
-.agx .srv.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
-.agx .srv.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}
-.agx .srv.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
-.agx .srt{display:flex;gap:8px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.agx .tab{position:relative;display:flex;align-items:center;gap:12px;width:288px;height:68px;flex:none;text-align:left;border:0;padding:0 14px 0 12px;border-radius:22px;background:transparent;color:#646E85;cursor:pointer;transition:background .3s,box-shadow .3s}
-.agx .tab:hover{background:#F5FAFF}
-.agx .tab[aria-pressed="true"]{background:#E3F1FE;box-shadow:inset 0 0 0 1.5px #354FA2}
-.agx .tab > span{display:block;flex:1;min-width:0}
-.agx .tab b{display:block;font-size:15px;font-weight:600;line-height:1.3;color:#1F2433;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agx .tab small{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.4;margin-top:3px;color:#646E85;white-space:nowrap;overflow:hidden}
-.agx .tab[aria-pressed="true"] small{color:#354FA2}
-.agx .tab .sd{display:block;width:7px;height:7px;border-radius:50%;flex:none;background:#B8C2D6}
-.agx .tab i{position:relative;display:block;width:36px;height:36px;flex:none;border-radius:50%;text-align:center;line-height:36px;font-size:14px;font-weight:700;font-style:normal;font-variant-numeric:lining-nums;background:#FFFFFF;color:#646E85;box-shadow:inset 0 0 0 1.5px #C9D2E6}
-.agx .tab.st-open i{background:linear-gradient(180deg,#4A68C6,#2E4794);color:#FFFFFF;box-shadow:0 6px 14px -6px rgba(53,79,162,0.8)}
-.agx .tab.st-open i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(95,181,249,0.75);animation:sr-pulse 2.4s ease-out infinite}
-.agx .tab.st-open .sd{background:#5FB5F9;box-shadow:0 0 0 3px rgba(95,181,249,0.28)}
-.agx .tab.st-next i{background:linear-gradient(180deg,#FFE08A,#F7CE54);color:#18214A;box-shadow:0 6px 14px -8px rgba(237,185,46,0.9)}
-.agx .tab.st-next .sd{background:#F7CE54}
-.agx .tab.st-plan i{background:#FFFFFF;box-shadow:none;border:1.5px dashed #B8C2D6;line-height:33px}
-@keyframes sr-pulse{0%{transform:scale(.86);opacity:1}100%{transform:scale(1.32);opacity:0}}
-.agx .srb{display:flex;gap:8px;flex:none;width:96px}
-.agx .sra{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid #DCE4F0;background:#FFFFFF;color:#354FA2;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 4px 10px -4px rgba(24,33,74,0.18);transition:transform .2s,background .2s,box-shadow .2s,border-color .2s,opacity .2s}
-.agx .sra:hover{transform:translateY(-1px);border-color:#5FB5F9;background:#F3F9FF}
-.agx .sra:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
-.agx .tab:focus-visible,.agx .sra:focus-visible{outline:3px solid rgba(95,181,249,0.65);outline-offset:2px}
-.agx.m .srh{margin-top:22px}
-.agx.m .srail{display:block;margin-top:10px;padding:12px 0 12px 10px;border-radius:24px}
-.agx.m .srv{overflow-x:auto;border-radius:0;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
-.agx.m .srv::-webkit-scrollbar{display:none}
-.agx.m .srt{transform:none !important;padding:2px 10px 2px 2px}
-/* Phone: 272px tabs, 14px names and 32px numbers leave 202px; the longest name ("Ready for the next monsoon") is 196.4px */
-.agx.m .tab{width:272px;height:62px}
-.agx.m .tab b{font-size:14px}
-.agx.m .tab i{width:32px;height:32px;line-height:32px;font-size:13px}
-.agx.m .tab.st-plan i{line-height:29px}
-.agx.m .srb{display:none}
+/* Season picker: only the chosen season shows; the button opens the list (menu on desktop, bottom sheet on phones).
+   Season names are typed by the project owner, so a very long one wraps instead of being cut. */
+.agx .sk{position:relative;display:flex;align-items:center;gap:24px;margin-top:26px}
+.agx .skb{display:flex;align-items:center;gap:16px;min-width:0;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left}
+.agx .skb:focus-visible{outline:3px solid rgba(95,181,249,0.65);outline-offset:6px;border-radius:14px}
+.agx .skt{display:block;min-width:0}
+.agx .skt small{display:block;font-size:14px;line-height:20px;font-weight:600;color:#354FA2;white-space:nowrap}
+.agx .skt b{display:block;font:600 24px/30px 'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-0.02em;color:#1F2433;overflow-wrap:anywhere}
+.agx .skc{display:flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border-radius:50%;background:#EAF5FE;color:#354FA2;transition:transform .2s,background .2s}
+.agx .skb:hover .skc{background:#D6EBFD}
+.agx .skb[aria-expanded="true"] .skc{transform:rotate(180deg)}
+.agx .sks{display:flex;align-items:center;gap:9px;align-self:flex-end;flex:none;font-size:14px;line-height:30px;color:#646E85;white-space:nowrap}
+.agx .skd{display:block;width:7px;height:7px;flex:none;border-radius:50%;background:#B8C2D6}
+.agx .st-open .skd{background:#5FB5F9;box-shadow:0 0 0 3px rgba(95,181,249,0.28)}
+.agx .st-next .skd{background:#F7CE54}
+.agx .sk .fmenu{width:400px;max-height:none}
+.agx .sko{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;margin:0;padding:6px 14px 6px 10px;border:0;border-radius:16px;background:transparent;color:inherit;font:inherit;text-align:left;transition:background .15s}
+.agx .sko + .sko{margin-top:2px}
+.agx .sko:hover,.agx .sko:focus-visible{background:#F3F7FC;outline:0}
+.agx .sko:focus-visible{box-shadow:inset 0 0 0 2px rgba(95,181,249,0.65)}
+.agx .sko[aria-pressed="true"]{background:#E3F1FE}
+.agx .sko > span{display:block;min-width:0}
+.agx .sko b{display:block;font-size:15px;line-height:20px;font-weight:600;color:#1F2433;overflow-wrap:anywhere}
+.agx .sko[aria-pressed="true"] b{color:#354FA2}
+.agx .sko small{display:block;font-size:13px;line-height:18px;color:#646E85;white-space:nowrap}
+.agx .skn{display:block;width:36px;height:36px;flex:none;border-radius:50%;background:#FFFFFF;color:#646E85;text-align:center;font-size:14px;line-height:36px;font-weight:700;font-style:normal;font-variant-numeric:lining-nums}
+.agx .st-open .skn{background:linear-gradient(180deg,#4A68C6,#2E4794);color:#FFFFFF}
+.agx .st-next .skn{background:linear-gradient(180deg,#FFE08A,#F7CE54);color:#18214A}
+.agx .st-plan .skn{border:1.5px dashed #A9B5CB;line-height:33px}
+.agx.m .sk{display:block;margin-top:20px;padding:12px 0;border-top:1px solid #E4EAF3;border-bottom:1px solid #E4EAF3}
+.agx.m .skb{width:100%;justify-content:space-between}
+/* 20px keeps the longest name ("Safe water for every village", 253px) on one line in the 268px of a 360px phone */
+.agx.m .skt b{font-size:20px;line-height:26px}
+.agx.m .sks{margin-top:2px;padding-left:3px;line-height:20px}
 
 /* Photos: the whole photo opens the viewer */
 .agx .gal{cursor:zoom-in}
@@ -265,7 +259,7 @@ body{margin:0}
 .agx.m .title .meta .loc{flex:0 1 auto}
 
 @media (prefers-reduced-motion: reduce){
-  .agx .tab.st-open i::after{animation:none;opacity:.5}
+  .agx .skc{transition:none}
   .agx .lb,.agx .pm-bg,.agx .pm,.agx .bdp{animation:none}
 }
 

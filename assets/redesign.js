@@ -191,9 +191,7 @@
         { n: 1, name: 'Immediate relief', status: 'open', line: 'Open now · Aug to Dec 2026', when: 'August to December 2026', label: 'Open now', meta: 'S$17,417 raised · 65 gifts' },
         { n: 2, name: 'Recovery and rebuilding', status: 'next', line: 'Opens January 2027', when: 'Opens January 2027', label: 'Opens January 2027', meta: '65 supporters carry over' },
         { n: 3, name: 'Safe water for every village', status: 'plan', line: 'Planned for mid 2027', when: 'Planned for mid 2027', label: 'Planned', meta: 'Mid 2027' },
-        { n: 4, name: 'Back to school', status: 'plan', line: 'Planned for late 2027', when: 'Planned for late 2027', label: 'Planned', meta: 'Late 2027' },
-        { n: 5, name: 'Livelihoods', status: 'plan', line: 'Planned for 2028', when: 'Planned for 2028', label: 'Planned', meta: '2028' },
-        { n: 6, name: 'Ready for the next monsoon', status: 'plan', line: 'Planned for 2028', when: 'Planned for 2028', label: 'Planned', meta: '2028' }
+        { n: 4, name: 'Back to school', status: 'plan', line: 'Planned for late 2027', when: 'Planned for late 2027', label: 'Planned', meta: 'Late 2027' }
       ];
     }
   }

@@ -69,17 +69,15 @@
         <button class="btn btn-o btn-sm" onClick="{{openShare}}" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3.500M7.500 8L12 3.500 16.500 8M5 13v7h14v-7" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
       </div>
     </div>
-    <h2 class="srh" id="seasontop">Project seasons</h2>
-    <div class="srail" role="group" aria-labelledby="seasontop">
-      <div class="{{railCls}}"><div class="srt" style="{{railStyle}}">
-        <rd-for list="{{seasons}}" as="it">
-          <button class="{{it.cls}}" onClick="{{it.pick}}" aria-pressed="{{it.on}}"><i>{{it.n}}</i><span><b>{{it.name}}</b><small><em class="sd"></em>{{it.line}}</small></span></button>
-        </rd-for>
-      </div></div>
-      <span class="srb">
-        <button class="sra" onClick="{{railPrev}}" disabled="{{railAtStart}}" aria-label="Earlier seasons"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button class="sra" onClick="{{railNext}}" disabled="{{railAtEnd}}" aria-label="Later seasons"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-      </span>
+    <div class="sk" id="seasontop">
+      <button class="skb" onClick="{{toggleSeasons}}" aria-expanded="{{seasonsOpen}}"><span class="skt"><small>Season {{sel.n}} of {{seasonCount}}</small><b>{{sel.name}}</b></span><span class="skc"><svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <span class="{{sel.cls}}"><i class="skd"></i>{{sel.line}}</span>
+      <rd-if value="{{seasonMenu}}"><div class="fsel-bg" onClick="{{closeSeasons}}"></div><div class="fmenu" role="group" aria-label="Project seasons">
+        <rd-for list="{{seasons}}" as="it"><button class="{{it.cls}}" onClick="{{it.pick}}" aria-pressed="{{it.on}}"><i class="skn">{{it.n}}</i><span><b>{{it.name}}</b><small>{{it.line}}</small></span></button></rd-for>
+      </div></rd-if>
+      <rd-if value="{{seasonSheet}}"><div class="fsheet-bg" onClick="{{closeSeasonsBg}}"><div class="fsheet" role="dialog" aria-modal="true" aria-labelledby="sk-t"><i class="fsheet-h" aria-hidden="true"></i><h2 id="sk-t">Project seasons</h2>
+        <rd-for list="{{seasons}}" as="it"><button class="{{it.cls}}" onClick="{{it.pick}}" aria-pressed="{{it.on}}"><i class="skn">{{it.n}}</i><span><b>{{it.name}}</b><small>{{it.line}}</small></span></button></rd-for>
+      </div></div></rd-if>
     </div>
     <div class="cols">
       <div class="lcol">
@@ -300,17 +298,7 @@ When disasters occur, we provide relief materials and support affected families 
               <span class="tlx"><b>Season 4 · Back to school</b><small>Classrooms and school supplies in the flood valleys.</small></span>
               <span class="tlm"><span class="chip chip-s">Planned</span><small>Late 2027</small></span>
             </a>
-            <a class="tlr" href="#seasontop" onClick="{{ps5}}" style="{{row5}}">
-              <span class="tli"><img src="assets/img/redesign/nepal-roadside.jpg" alt=""><i>5</i></span>
-              <span class="tlx"><b>Season 5 · Livelihoods</b><small>Seeds, tools and livestock so families can earn again.</small></span>
-              <span class="tlm"><span class="chip chip-s">Planned</span><small>2028</small></span>
-            </a>
-            <a class="tlr" href="#seasontop" onClick="{{ps6}}" style="{{row6}}">
-              <span class="tli"><img src="assets/img/redesign/nepal-river-crossing.jpg" alt=""><i>6</i></span>
-              <span class="tlx"><b>Season 6 · Ready for the next monsoon</b><small>Early warning and safer river crossings.</small></span>
-              <span class="tlm"><span class="chip chip-s">Planned</span><small>2028</small></span>
-            </a>
-            <button class="tlmore" onClick="{{toggleAll}}" aria-expanded="{{all}}">{{allLabel}}</button>
+            <rd-if value="{{manySeasons}}"><button class="tlmore" onClick="{{toggleAll}}" aria-expanded="{{all}}">{{allLabel}}</button></rd-if>
           </div>
     </section>
     <section class="blk sim">

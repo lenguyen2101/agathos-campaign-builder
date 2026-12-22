@@ -7,7 +7,7 @@ Bản concept redesign phía donor (Home, Project, Organisation, luồng Donate)
 | Trang | File | Ghi chú |
 | --- | --- | --- |
 | Home | `redesign.html` | Hero và nav lấy từ `home.html`, Agathos Impact ở vị trí 2, Trusted by our partners |
-| Project | `redesign-project.html` | Theo cấu trúc trang project Nepal thật: 4 tab, Introduction, Background & Context, Scope & Activities, Breakdowns, Similar Projects, dải season |
+| Project | `redesign-project.html` | Theo cấu trúc trang project Nepal thật: 4 tab, Introduction, Background & Context, Scope & Activities, Breakdowns, Similar Projects, chọn season |
 | Project private | `redesign-project-private.html` | Đúng nội dung project thật "Please Support agathos" (agathos.be/projects/Please-Support-agathos-34751), có dòng Private Project và popup mới |
 | Organisation | `redesign-organisation.html` | Theo cấu trúc trang The Treasure Box Singapore thật |
 | Donate | `redesign-donate.html` | Theo đúng bản task 237 trên `main` (`task237.html`, sau vòng góp ý của Josias 18/12): Donate, Love Gift, Claim Tax Deduction, Tax Deduction Details, Donate As Guest. Chỉ phần nhìn là của redesign |
@@ -117,7 +117,7 @@ Ba công tắc ở đầu trang Donate (bộ mức, khách hay đã đăng nhậ
 - Hình vẽ tay là của platform, chỉ dùng ba màu thương hiệu, chỉ đặt trên phần chữ cố định do platform viết.
 - Không gạch chân vàng và không đặt hình vẽ cạnh nội dung do PO nhập (tên project, tên tổ chức, đoạn mô tả), vì độ dài không kiểm soát được.
 - Tag nằm dưới ảnh, không đè lên ảnh.
-- Từ 3 season trở lên: dải season cuộn ngang, danh sách hiện 4 và bấm để xem hết.
+- Đầu trang Project chỉ hiện season đang chọn ("Season 1 of 4"), bấm để mở danh sách. Danh sách cuối trang hiện tối đa 4 season, từ 5 season có nút xem hết.
 
 ## Dữ liệu mẫu
 
@@ -127,7 +127,7 @@ Join an Event cũng dùng dữ liệu thật chép ngày 21/12/2026 (`assets/red
 
 Những phần sau là mẫu, chưa phải nội dung thật:
 
-- Season 3 đến 6 của project Nepal.
+- Season 3 và 4 của project Nepal.
 - Nội dung tab Message Board và Updates.
 - Dòng địa điểm Singapore ở trang Organisation (trang thật để trống).
 - Đoạn giới thiệu Agathos trên ảnh team trong ngăn Love Gift: chữ tạm lấy câu của team trên trang chủ, có nhãn "Placeholder copy", chờ chữ thật (như task 237).
@@ -347,3 +347,10 @@ Những phần sau là mẫu, chưa phải nội dung thật:
   - Sáu ảnh hero đều 1600 × 900 (16:9), không phải đổi ảnh. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
 
 - **22/12/2026, dấu cộng của nút Create là icon vẽ.** Anh (kèm ảnh nút): *"icon dấu cộng này sao nhìn nó kì kì vậy em"*. Trước đó là ký tự "+" của font: cao 42% cỡ chữ trong khi chữ C cao 76%, và tâm nằm thấp hơn tâm chữ C. Giờ là icon cao 80% cỡ chữ, nét tròn đầu, canh giữa với chữ. Đổi ở mọi trang redesign có nút này (header, menu điện thoại) và trang mẫu nút. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
+
+- **22/12/2026, mockup còn 4 season.** Anh: *"giảm mockup từ 6 còn 4 seasons thôi"*. Bỏ Season 5 (Livelihoods) và Season 6 (Ready for the next monsoon) ở phần chọn season và danh sách cuối trang Project. Danh sách không còn nút "Show all", nút này tự hiện lại khi project có từ 5 season. Đã commit 22/12/2026.
+- **22/12/2026, dải season đổi thành "Chọn season".** Anh thấy dải season chưa ổn trên desktop lẫn điện thoại, có thể do bị nhét vào khung. Em dựng 3 hướng gắn vào trang Project thật (A. Timeline, B. Chọn season, C. Now, next, later), anh: *"anh pick B nha"*. Trang so sánh tạm đã xoá.
+  - Bỏ khung, vòng số, mũi tên và dòng title "Project seasons". Thay bằng "Season 1 of 4", tên season và nút mũi tên tròn; trạng thái ("Open now · Aug to Dec 2026") nằm cạnh trên desktop, nằm dưới trên điện thoại.
+  - Bấm vào mở danh sách season: desktop là menu ngay dưới nút, điện thoại là sheet từ dưới lên, tiêu đề "Project seasons". Chọn một season thì ảnh và khung Give đổi theo. Đóng bằng bấm ra ngoài hoặc Esc; đi bằng phím mũi tên được.
+  - Tên season do PO nhập, nên tên quá dài thì xuống dòng, không bị cắt.
+  - Kiểm tra: jsdom 1440px và 390px. Đo bằng file font: tên dài nhất 303px ở cỡ 24px, 253px ở cỡ 20px trên điện thoại. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
