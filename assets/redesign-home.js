@@ -48,5 +48,26 @@
     }
   }
 
+  /* S$1M+ counts in thousands without the plus: "S$640K+" is wider than its card. */
+  const COUNTS = {
+    '91': { to: 91, text: n => String(n) },
+    'S$1M+': { to: 1000, text: n => 'S$' + n + 'K' },
+    '2,500+': { to: 2500, text: n => n.toLocaleString('en-US') + '+' }
+  };
+
+  function countUp(card, delay) {
+    const node = card.querySelector('.num').firstChild, end = node.nodeValue, c = COUNTS[end];
+    if (!c) return;
+    const t0 = performance.now() + delay;
+    const tick = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 1600));
+      node.nodeValue = p === 1 ? end : c.text(Math.round(c.to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   RD.mount(HomePage);
+  RD.reveal('.impact .eyebrow, .impact .h2, .sec .ch, .ctrack .pcard, .partners .h2, .pg .pt, .rh, .rg .rf, .tp .pol, .tp .tt, .verse .wrap');
+  RD.reveal('.imp-g .st', countUp);
 })();

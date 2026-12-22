@@ -1,7 +1,8 @@
 /* Agathos redesign concept: Home page styles. Shared styles are in redesign.css. */
 body{margin:0}
 
-.agx .hero{position:relative;margin:4px 24px 0;height:680px;border-radius:36px;overflow:hidden;background:#354FA2;flex:none}
+/* the live banner's height rule, desktop and phone. Divided by the page zoom: narrow desktop windows scale the page down, vh included */
+.agx .hero{position:relative;margin:4px 24px 0;height:calc(clamp(520px,100dvh - 80px,860px) / var(--rd-zoom,1));border-radius:36px;overflow:hidden;background:#354FA2;flex:none}
 .agx .hero .sl{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .agx .hero .scrim{position:absolute;left:0;top:0;right:0;bottom:0;z-index:3;background:linear-gradient(90deg,rgba(22,32,74,0.80) 0%,rgba(22,32,74,0.42) 44%,rgba(22,32,74,0) 70%),linear-gradient(0deg,rgba(22,32,74,0.72) 0%,rgba(22,32,74,0) 54%)}
 .agx .hc{position:absolute;z-index:4;left:0;right:0;bottom:48px}
@@ -103,7 +104,7 @@ body{margin:0}
 .agx .verse .tk{font-size:17px;line-height:1.55;color:#646E85;margin-top:22px}
 .agx .verse blockquote{margin:18px auto 0;max-width:790px;text-wrap:balance;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:38px;line-height:1.24;letter-spacing:-0.028em;font-weight:500;color:#354FA2}
 .agx .verse cite{display:block;font-style:normal;margin-top:22px;font-size:15px;font-weight:600;color:#1F2433}
-.agx.m .hero{margin:0 12px;height:580px;border-radius:26px}
+.agx.m .hero{margin:0 12px;border-radius:26px}
 .agx.m .hero .scrim{background:linear-gradient(0deg,rgba(22,32,74,0.86) 0%,rgba(22,32,74,0.55) 46%,rgba(22,32,74,0.05) 78%)}
 .agx.m .hc{bottom:20px}
 .agx.m .hc-in{width:auto;margin:0 18px;flex-direction:column;align-items:stretch;gap:22px}

@@ -42,7 +42,7 @@
       });
     }
     componentWillUnmount() { this._dead = true; clearInterval(this._timer); clearTimeout(this._copyT); }
-    st() { return Object.assign({ season: 1, p: 0, freq: 'once', notify: false, r: 0, all: false, tab: 0, bd: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
+    st() { return Object.assign({ season: 1, p: 0, notify: false, r: 0, all: false, tab: 0, bd: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
     photoSet(season) { return season === 1 ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9]; }
     start() {
       clearInterval(this._timer);
@@ -94,8 +94,6 @@
       const data = this.seasonData();
       const sel = data[s.season - 1];
       const pickS = (n) => () => { this.setState({ season: n, p: 0, notify: false, r: Math.max(0, Math.min(RAIL_LAST, n - 2)) }); this.start(); };
-      const seg = (on) => on ? 'background: #FFFFFF; color: #354FA2; box-shadow: 0 4px 12px rgba(53,79,162,0.12)' : 'background: transparent; color: #646E85';
-      const monthly = s.freq === 'monthly';
       const bgClose = (cls, key) => (e) => { if (e.target && e.target.classList && e.target.classList.contains(cls)) this.setState({ [key]: false }); };
       const vals = {
         stageRef: this._sref || (this._sref = (el) => {
@@ -130,11 +128,6 @@
         lbBg: (e) => { const c = e.target && e.target.classList; if (c && (c.contains('lb') || c.contains('lb-stage'))) this.closeLb(); },
         bdOpen: s.bd,
         toggleBd: () => this.setState({ bd: !s.bd }),
-        once: () => this.setState({ freq: 'once' }), monthly: () => this.setState({ freq: 'monthly' }),
-        isOnce: !monthly, isMonthly: monthly,
-        segOnce: seg(!monthly), segMonthly: seg(monthly),
-        cta: monthly ? 'Give monthly' : 'Give now',
-        freqNote: monthly ? 'A monthly gift carries on into the next season. Change or stop it any time.' : 'One gift to Season 1. You will get updates as the relief reaches families.',
         notify: s.notify,
         toggleNotify: () => this.setState({ notify: !s.notify }),
         notifyCls: s.notify ? 'btn btn-s' : 'btn btn-y',
@@ -161,4 +154,5 @@
   }
 
   RD.mount(ProjectPage);
+  RD.reveal('.pane > .pb, .trust, .recent, .who, .blk > .h2, .blk > .sub, .tl, .simh, .simg .pcard');
 })();

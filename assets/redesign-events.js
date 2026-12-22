@@ -16,6 +16,7 @@
   const HIDDEN = [44];
   const EVENTS = window.AGX_EVENTS.events.filter(e => HIDDEN.indexOf(e.id) < 0);
   const SIZE = 6;
+  const CARDS = '.ev-date, .ev-card';
   const SG = 8 * 3600 * 1000;
   const NOW = Date.parse('2026-12-21T12:00:00+08:00');
   const IMG = 'assets/img/redesign/';
@@ -173,7 +174,7 @@
         has: shown.length > 0,
         none: all.length === 0,
         more: shown.length < all.length,
-        seeMore: () => this.setState({ page: s.page + 1 }),
+        seeMore: () => RD.revealAdded(CARDS, () => this.setState({ page: s.page + 1 })),
 
         modal: !!s.modal,
         openCreate: () => this.setState({ modal: true }),
@@ -184,4 +185,5 @@
   }
 
   toUrl(RD.mount(EventsPage).state);
+  RD.reveal(CARDS + ', .ev-filters, .ev-create');
 })();

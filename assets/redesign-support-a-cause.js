@@ -14,6 +14,7 @@
   const A = window.AGX;
   const L = A.causeLabels;
   const SIZE = 6;
+  const CARDS = '.sc-grid .pcard, .sc-grid .ocard';
   const STATUS = [{ value: 'ONGOING', label: 'Ongoing' }, { value: 'COMPLETED', label: 'Completed' }];
   const P_COUNTRIES = [{ value: 'ALL', label: 'All' }].concat(
     Array.from(new Set(A.projects.map(p => p.country).filter(Boolean))).sort().map(c => ({ value: c, label: c })));
@@ -281,13 +282,13 @@
         pHas: pShown.length > 0,
         pNone: isProjects && pAll.length === 0,
         pMore: pShown.length < pAll.length,
-        pLoadMore: () => this.go({ pPage: s.pPage + 1 }),
+        pLoadMore: () => RD.revealAdded(CARDS, () => this.go({ pPage: s.pPage + 1 })),
 
         oCards: oShown.map(o => AGXCards.org(o)),
         oHas: oShown.length > 0,
         oNone: !isProjects && oAll.length === 0,
         oMore: oShown.length < oAll.length,
-        oLoadMore: () => this.go({ oPage: s.oPage + 1 }),
+        oLoadMore: () => RD.revealAdded(CARDS, () => this.go({ oPage: s.oPage + 1 })),
 
         modal: !!s.modal,
         openCreate: () => this.setState({ modal: true }),
@@ -298,4 +299,5 @@
   }
 
   toUrl(RD.mount(SupportPage).state);
+  RD.reveal(CARDS);
 })();

@@ -128,4 +128,5 @@
   }
 
   RD.mount(OrganisationPage);
+  RD.reveal('.about, .og .pcard');
 })();

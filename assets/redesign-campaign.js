@@ -66,4 +66,5 @@
   }
 
   RD.mount(CampaignPage);
+  RD.reveal('.cp-about-h, .cp-about-b, .cp-spot, .cp-all .h2, .cp-all .sub, .cp-grid .pcard');
 })();

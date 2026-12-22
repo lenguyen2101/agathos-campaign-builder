@@ -5,6 +5,19 @@
 (function () {
   'use strict';
 
+  /* the project the donation goes to: redesign-donate.html is Nepal, ?project=34751 is "Please Support agathos".
+     tiers and tax come from the live project: 34751 has defaultLoveGiftTier STANDARD (10/15/20) and taxDeduction false (22/12/2026).
+     bar: the concept preview switches at the top. */
+  const IMG = 'assets/img/redesign/';
+  const PROJECTS = {
+    '102475': { title: 'Nepal Flash Flood Relief Program', photo: IMG + 'nepal-flood-town.jpg', alt: 'Flooded town in Nepal', by: 'NCF Nepal', logo: IMG + 'owner-nepal.jpg', logoCls: '', back: 'redesign-project.html', bar: true, tiers: '5', tax: true },
+    '34751': { title: 'Please Support agathos', photo: IMG + 'agathos-team-office.jpg', alt: 'The agathos team at the office', by: 'agathos', logo: IMG + 'owner-agathos.jpg', logoCls: 'lo', back: 'redesign-project-private.html', bar: false, tiers: '10', tax: false }
+  };
+  const PID = PROJECTS[RD.query('project')] ? RD.query('project') : '102475';
+  const PRJ = PROJECTS[PID];
+  /* Donate is a popup on the live project page: coming back from it does not open the Private Project popup again */
+  sessionStorage.setItem('agxDonate', PID);
+
   const TIERS = { '5': [5, 10, 15], '10': [10, 15, 20] };
   /* the line under each tier is a draft for the team (task237 plan D2) */
   const WHY = [
@@ -15,8 +28,8 @@
   /* stand-in for the paragraph on what Agathos stands for (Josias, 18/12: "Copy pending"): the homepage's line from the team */
   const ABOUT = 'Agathos doesn\u2019t charge platform fees. We depend on love gifts from donors like you so that we can continue supporting our partners.';
   const PAY = [
-    { v: 'card', name: 'Credit card', note: '' },
-    { v: 'paynow', name: 'PayNow', note: 'For Singapore Only' }
+    { v: 'card', name: 'Credit card', note: '', monthly: true },
+    { v: 'paynow', name: 'PayNow', note: 'For Singapore Only', monthly: false }
   ];
   const TITLES = { form: 'Donate', claim: 'Claim Tax Deduction', details: 'Tax Deduction Details', email: 'Donate As Guest' };
   const TO_PAY = 'Opens the AXS payment page, as today';
@@ -43,8 +56,8 @@
 
   /* Review shortcuts. redesign-donate.html?state=<name> opens the flow in that state:
      filled, love, other, claim, details, guest. ?user=in starts signed in, ?tax=off starts with
-     tax deduction off, ?tiers=10 uses the 10/15/20 tiers (default 5/10/15). */
-  const tiersQ = RD.query('tiers') === '10' ? '10' : '5';
+     tax deduction off, ?tiers=10 uses the 10/15/20 tiers (default 5/10/15), ?gift=monthly starts on Monthly Donation. */
+  const tiersQ = TIERS[RD.query('tiers')] ? RD.query('tiers') : PRJ.tiers;
   const FILLED = { amount: '100', lg: 0, pay: 'card' };
   const otherQ = String(Math.round(100 * TIERS[tiersQ][0] / 100));
   const PRESETS = {
@@ -57,6 +70,7 @@
   };
   const BASE = {
     step: 'form', dir: '', guest: true, taxOn: true, tiers: '5',
+    gift: 'once', agree: false, agreeErr: false,
     amount: '', lg: 0, lgOther: '', otherAuto: false, pay: '',
     drawer: false, drawerOut: false, draft: 0, draftOther: '', draftAuto: false,
     paySheet: false, payOut: false,
@@ -65,7 +79,8 @@
   };
   const START = Object.assign({}, PRESETS[RD.query('state')] || {}, { tiers: tiersQ },
     RD.query('user') === 'in' ? { guest: false } : {},
-    RD.query('tax') === 'off' ? { taxOn: false } : {});
+    RD.query('tax') === 'off' || !PRJ.tax ? { taxOn: false } : {},
+    RD.query('gift') === 'monthly' ? { gift: 'monthly' } : {});
 
   class DonatePage extends RD.Page {
     st() { return Object.assign({}, BASE, START, this.state || {}); }
@@ -76,12 +91,17 @@
     /* Other Amount opens filled with the default tier's gift (5% or 10%), as a plain number the donor can backspace */
     otherDefault(s) { const c = this.tierC(s, 0); return c ? String(c / 100) : ''; }
     lgC(s) { return s.lg === 'other' ? Math.round(num(s.lgOther) * 100) : this.tierC(s, s.lg); }
+    /* Give Once / Monthly Donation, as production: monthly takes only the methods that can recur (the card), so it is picked already;
+       the method picked for Give Once is kept for when the donor switches back */
+    pays(s) { return s.gift === 'monthly' ? PAY.filter((p) => p.monthly) : PAY; }
+    payV(s) { const m = this.pays(s); return m.length === 1 ? m[0].v : s.pay; }
+    setGift(v) { clearTimeout(this._drawer); clearTimeout(this._paySheet); this.setState({ gift: v, agree: false, agreeErr: false, drawer: false, drawerOut: false, paySheet: false, payOut: false }); }
     /* when the button of the step can be pressed (task237 plan D11) */
     canGo(s) {
       if (s.step === 'email') return emailOk(s.email);
       if (s.step === 'details') return !!s.name.trim() && !!s.nric.trim() && (!s.guest || emailOk(s.email)) && s.consent;
       if (s.step === 'claim') return true;
-      return this.amountC(s) > 0 && !!s.pay;
+      return this.amountC(s) > 0 && !!this.payV(s);
     }
 
     focus(sel, caretEnd) {
@@ -107,6 +127,13 @@
     goOn() {
       const s = this.st();
       if (!this.canGo(s)) return;
+      if (s.step === 'form' && s.gift === 'monthly' && !s.agree) {
+        this.setState({ agreeErr: true });
+        this.focus('.mcf input');
+        const box = document.querySelector('#rd-app .mcf');
+        if (box.scrollIntoView) box.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' });
+        return;
+      }
       if (s.step === 'form' && s.taxOn) return this.goStep('claim');
       if (s.step === 'form' && s.guest) return this.goStep('email');
       this.toast(TO_PAY);
@@ -160,7 +187,7 @@
       const s = this.st();
       if (s.paySheet && !s.payOut) return this.closePay();
       if (s.drawer && !s.drawerOut) return this.closeDrawer();
-      location.href = 'redesign-project.html';
+      location.href = PRJ.back;
     }
 
     renderVals() {
@@ -168,10 +195,12 @@
       const P = TIERS[s.tiers];
       const amountC = this.amountC(s), lgC = this.lgC(s), totalC = amountC + lgC;
       const cur = M ? s.draft : s.lg, curOther = M ? s.draftOther : s.lgOther;
-      const payM = PAY.filter((p) => p.v === s.pay)[0];
+      const monthly = s.gift === 'monthly', pays = this.pays(s), pay = this.payV(s), payFixed = pays.length === 1;
+      const payM = PAY.filter((p) => p.v === pay)[0];
       const sw = (on) => 'sw' + (on ? ' on' : '');
       const go = s.dir ? ' go-' + s.dir : '';
       return {
+        prj: PRJ, stageCls: 'stage' + (PRJ.bar ? '' : ' nb'),
         title: TITLES[s.step],
         canBack: s.step !== 'form',
         back: () => this.back(),
@@ -179,6 +208,12 @@
         mainCls: 'pmain' + go,
         sideCls: 'pside st-' + s.step + go,
         isForm: s.step === 'form', isClaim: s.step === 'claim', isDetails: s.step === 'details', isEmail: s.step === 'email',
+        isOnce: !monthly, isMonthly: monthly, guestOnce: s.guest && !monthly,
+        onceCls: 'seg' + (monthly ? '' : ' on'), monthlyCls: 'seg' + (monthly ? ' on' : ''),
+        giveOnce: () => this.setGift('once'), giveMonthly: () => this.setGift('monthly'),
+        agree: s.agree, agreeErr: s.agreeErr,
+        agreeCls: 'ck' + (s.agree ? ' on' : '') + (s.agreeErr ? ' bad' : ''),
+        toggleAgree: () => this.setState({ agree: !s.agree, agreeErr: false }),
         guest: s.guest, user: !s.guest, taxOn: s.taxOn, taxOff: !s.taxOn,
 
         t5: s.tiers === '5', t10: s.tiers === '10', t5Cls: sw(s.tiers === '5'), t10Cls: sw(s.tiers === '10'),
@@ -187,7 +222,7 @@
         setGuest: () => this.restart({ guest: true }), setUser: () => this.restart({ guest: false }),
         setTaxOn: () => this.restart({ taxOn: true }), setTaxOff: () => this.restart({ taxOn: false }),
         /* a click on the shade around the panel closes it */
-        stageClick: (e) => { if (e.target.classList && e.target.classList.contains('stage')) location.href = 'redesign-project.html'; },
+        stageClick: (e) => { if (e.target.classList && e.target.classList.contains('stage')) location.href = PRJ.back; },
 
         amount: s.amount,
         setAmount: (e) => this.setState({ amount: clean(val(e)) }),
@@ -200,12 +235,12 @@
         lgRowCls: 'row lgrow' + (s.drawer && !s.drawerOut ? ' on' : ''),
         openDrawer: () => this.openDrawer(),
 
-        pays: PAY.map((p) => ({
-          name: p.name, pre: p.note ? p.note + ' · ' : '', on: s.pay === p.v, isCard: p.v === 'card', isPaynow: p.v === 'paynow',
-          cls: 'opt' + (s.pay === p.v ? ' on' : ''), pick: () => this.pickPay(p.v)
+        pays: pays.map((p) => ({
+          name: p.name, pre: p.note ? p.note + ' · ' : '', on: pay === p.v, isCard: p.v === 'card', isPaynow: p.v === 'paynow',
+          cls: 'opt' + (pay === p.v ? ' on' : ''), pick: () => { if (!payFixed) this.pickPay(p.v); }
         })),
-        payNone: !s.pay, payChosen: !!s.pay, payName: payM ? payM.name : '',
-        payIsCard: s.pay === 'card', payIsPaynow: s.pay === 'paynow',
+        payNone: !pay, payChosen: !!pay && !payFixed, payFixed: payFixed, payName: payM ? payM.name : '',
+        payIsCard: pay === 'card', payIsPaynow: pay === 'paynow',
         openPay: () => this.openPay(),
         paySheet: s.paySheet && s.step === 'form' && M,
         payCls: 'dw pys' + (s.payOut ? ' out' : ''),
@@ -243,9 +278,9 @@
         toggleUpdates: () => this.setState({ updates: !s.updates }),
 
         amountText: fmt(amountC), lgText: fmt(lgC), totalText: fmt(totalC),
-        /* from S$1,000 the total is set a little smaller, so "Total Donation" and the amount stay on one line */
-        totCls: totalC >= 100000 ? 'long' : '',
-        showPayRow: s.step !== 'form' && !!s.pay,
+        /* from S$1,000 the total is set a little smaller, so "Total Donation" and the amount stay on one line; "/ Month" takes room, so monthly goes by length */
+        totCls: monthly ? (fmt(totalC).length > 8 ? 'xl' : fmt(totalC).length > 6 ? 'long' : '') : totalC >= 100000 ? 'long' : '',
+        showPayRow: s.step !== 'form' && !!pay,
         showTag: s.step === 'details',
         goOff: !this.canGo(s),
         goOn: () => this.goOn(),

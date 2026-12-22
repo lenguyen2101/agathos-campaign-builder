@@ -229,6 +229,7 @@
       var w = document.documentElement.clientWidth;
       var z = !isMobile() && w < DESKTOP_MIN ? w / DESKTOP_MIN : 1;
       root.style.zoom = z === 1 ? '' : String(z);
+      root.style.setProperty('--rd-zoom', String(z));
     }
 
     root.addEventListener('click', function (e) {
@@ -263,6 +264,58 @@
     return page;
   }
 
+  /* ---------- scroll reveal ---------- */
+
+  /* Blocks fade up once, when they come 48px into the window; blocks on one row follow
+     each other 0.1 s apart. They run on the Web Animations API, not on a class: a render
+     drops any class that is not in the template.
+       RD.reveal(selector, onShow)       every match on the page now; onShow(el, delay) is optional
+       RD.revealAdded(selector, change)  only the matches that change() adds, e.g. Load More */
+  var waiting = new WeakMap(), watcher = null;
+
+  function canReveal() {
+    return !!(global.IntersectionObserver && Element.prototype.animate) &&
+      !(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  function bottom(el) { return el.getBoundingClientRect().bottom; }
+
+  function show(entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting || !waiting.has(e.target)) return;
+      var line = bottom(e.target);
+      Array.prototype.filter.call(e.target.parentNode.children, function (el) {
+        return waiting.has(el) && Math.abs(bottom(el) - line) < 2;
+      }).forEach(function (el, i) {
+        var w = waiting.get(el), delay = i * 100;
+        waiting.delete(el);
+        watcher.unobserve(el);
+        w.anim.effect.updateTiming({ delay: delay });
+        w.anim.play();
+        if (w.onShow) w.onShow(el, delay);
+      });
+    });
+  }
+
+  function hold(el, onShow) {
+    var anim = el.animate([{ opacity: 0, translate: '0 28px' }, { opacity: 1, translate: '0 0' }],
+      { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    anim.pause();
+    waiting.set(el, { anim: anim, onShow: onShow });
+    if (!watcher) watcher = new IntersectionObserver(show, { rootMargin: '0px 0px -48px 0px' });
+    watcher.observe(el);
+  }
+
+  function reveal(selector, onShow) {
+    if (canReveal()) document.querySelectorAll(selector).forEach(function (el) { hold(el, onShow); });
+  }
+
+  function revealAdded(selector, change) {
+    var before = new Set(document.querySelectorAll(selector));
+    change();
+    if (canReveal()) document.querySelectorAll(selector).forEach(function (el) { if (!before.has(el)) hold(el); });
+  }
+
   function refresh() { for (var i = 0; i < mounted.length; i++) { mounted[i].fit(); mounted[i].render(); } }
   if (mq) {
     if (mq.addEventListener) mq.addEventListener('change', refresh);
@@ -278,6 +331,8 @@
     mount: mount,
     isMobile: isMobile,
     query: query,
+    reveal: reveal,
+    revealAdded: revealAdded,
     render: renderTemplate
   };
 })(window);

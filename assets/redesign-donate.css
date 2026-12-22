@@ -11,6 +11,7 @@
 .gv .bk-t{margin-top:26px;font-size:42px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
 .gv .shade{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(24,33,74,0.66)}
 .gv .stage{position:relative;padding:18px 0 56px}
+.gv .stage.nb{padding-top:56px}
 /* review bar: the note on its own line, the three switches under it (one line would need about 1190px) */
 .gv .pv{width:1080px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center;gap:8px 22px;color:#FFFFFF;font-size:13.5px;line-height:1;background:#18214A;border-radius:22px;padding:10px 10px 10px 20px}
 .gv .pv > b{grid-column:1 / -1;font-weight:500;opacity:.86;white-space:nowrap}
@@ -32,6 +33,18 @@
 .gv .pmain{padding:30px 36px 36px 30px;min-width:0;min-height:716px;overflow-x:clip}
 .gv .pside{background:#F5FAFF;border-left:1px solid #E4EAF3;padding:26px 26px 28px;min-width:0}
 .gv .blk + .blk{margin-top:28px}
+/* Give Once / Monthly Donation, the first thing in the form as in production */
+.gv .segs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#EFF7FE;margin-bottom:26px}
+.gv .seg{flex:1;height:48px;padding:0;border:0;border-radius:999px;background:none;color:#646E85;font-size:15.5px;font-weight:600;line-height:1;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.gv .seg:hover{color:#354FA2}
+.gv .seg.on{background:#FFFFFF;color:#354FA2;box-shadow:0 4px 12px rgba(53,79,162,0.12)}
+/* monthly: the line to agree to, under the payment method */
+.gv .mcf{margin-top:22px;animation:gv-fade .26s ease-out}
+.gv .mcf .ck.on{border-color:#354FA2;background:#F5FAFF}
+.gv .mcf .ck.bad{border-color:#C0392B}
+.gv .mcf .ck b{font-weight:600;color:#354FA2}
+.gv .mcf .err{margin-top:8px;font-size:13.5px;line-height:1.45;color:#C0392B}
+.gv .st b .mo{margin-left:6px;font-size:15px;font-weight:600;font-style:normal;letter-spacing:0;color:#646E85}
 .gv .fl{display:block;font-size:15.5px;line-height:1.3;font-weight:600;color:#1F2433;margin-bottom:10px}
 .gv .amt{display:flex;align-items:center;gap:12px;height:76px;padding:0 24px;border:1.5px solid #C9D2E6;border-radius:22px;background:#FFFFFF;transition:border-color .2s,box-shadow .2s}
 .gv .amt:focus-within{border-color:#354FA2;box-shadow:0 0 0 4px #DFF0FE}
@@ -69,6 +82,7 @@
 .gv .sname{margin-top:14px;font-size:19px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
 .gv .sby{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px;margin-top:7px;font-size:14px;line-height:1.3;color:#646E85}
 .gv .sby img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.gv .sby img.lo{object-fit:contain;padding:2px;border:1px solid #E4EAF3;background:#FFFFFF}
 .gv .sby b{font-weight:500;color:#1F2433}
 .gv .sum{margin-top:18px;background:#FFFFFF;border:1px solid #E4EAF3;border-radius:22px;padding:15px 18px 16px}
 .gv .sr{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:14.5px;line-height:1.4;color:#646E85;padding:4px 0}
@@ -78,6 +92,7 @@
 .gv .st b{font-size:32px;font-weight:700;letter-spacing:-0.03em;color:#1F2433;line-height:1.15;font-variant-numeric:lining-nums;white-space:nowrap}
 /* from S$1,000 the total is set a little smaller, so "Total Donation" and the amount stay on one line (S$12,345.50 fits) */
 .gv .st b.long{font-size:24px}
+.gv .st b.xl{font-size:18px}
 .gv .tagl{text-align:right;margin-top:8px}
 .gv .tag{display:inline-block;height:28px;padding:0 12px 0 8px;border-radius:999px;background:#EAF5FE;color:#354FA2;font-size:12.5px;font-weight:700;letter-spacing:.04em;line-height:28px;white-space:nowrap}
 .gv .tag svg{vertical-align:-3px;margin-right:5px}
@@ -211,10 +226,13 @@
 .agx.m.gv .pside .st{border-top:0;margin-top:0;padding-top:0}
 .agx.m.gv .pside .st b{font-size:26px}
 .agx.m.gv .pside .st b.long{font-size:21px}
+.agx.m.gv .pside .st b.xl{font-size:18px}
 .agx.m.gv .pside .acts{margin-top:12px}
 /* a guest reads the note at the end of the form */
 .agx.m.gv .fine.inm{display:block;margin:18px 0 0}
 .agx.m.gv .blk + .blk{margin-top:22px}
+.agx.m.gv .segs{margin-bottom:20px}
+.agx.m.gv .seg{height:44px;font-size:15px}
 .agx.m.gv .amt{height:66px;padding:0 18px;border-radius:20px}
 .agx.m.gv .amt > span{font-size:22px}
 .agx.m.gv .amt input{font-size:28px}
@@ -261,7 +279,7 @@
 .agx.m.gv .recap{background:#F5FAFF;border:1px solid #E4EAF3;border-radius:20px;padding:13px 16px 14px;margin-bottom:20px}
 .agx.m.gv .recap .st span{font-size:14.5px}
 .agx.m.gv .recap .st b{font-size:22px}
-.agx.m.gv .recap .st b.long{font-size:18px}
+.agx.m.gv .recap .st b.long,.agx.m.gv .recap .st b.xl{font-size:18px}
 .agx.m.gv .recap .sr.hl b{color:#1F2433}
 .agx.m.gv .recap .sr.pm{margin-top:6px}
 .agx.m.gv .nl{margin-bottom:20px}

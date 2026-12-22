@@ -8,6 +8,7 @@ Bản concept redesign phía donor (Home, Project, Organisation, luồng Donate)
 | --- | --- | --- |
 | Home | `redesign.html` | Hero và nav lấy từ `home.html`, Agathos Impact ở vị trí 2, Trusted by our partners |
 | Project | `redesign-project.html` | Theo cấu trúc trang project Nepal thật: 4 tab, Introduction, Background & Context, Scope & Activities, Breakdowns, Similar Projects, dải season |
+| Project private | `redesign-project-private.html` | Đúng nội dung project thật "Please Support agathos" (agathos.be/projects/Please-Support-agathos-34751), có dòng Private Project và popup mới |
 | Organisation | `redesign-organisation.html` | Theo cấu trúc trang The Treasure Box Singapore thật |
 | Donate | `redesign-donate.html` | Theo đúng bản task 237 trên `main` (`task237.html`, sau vòng góp ý của Josias 18/12): Donate, Love Gift, Claim Tax Deduction, Tax Deduction Details, Donate As Guest. Chỉ phần nhìn là của redesign |
 | Campaign | `redesign-campaign.html` | Đúng nội dung trang campaign thật "Hidden Causes. Visible Impact." (agathos.be/campaigns/Hidden-Causes-Visible-Impact-1) |
@@ -34,6 +35,7 @@ Trên Vercel (`cleanUrls` đang bật) các trang nằm ở `/redesign`, `/redes
 ```
 redesign.html                      Home
 redesign-project.html              Project
+redesign-project-private.html      Project private (Please Support agathos)
 redesign-organisation.html         Organisation
 redesign-donate.html               Donate
 redesign-campaign.html             Campaign
@@ -279,3 +281,69 @@ Những phần sau là mẫu, chưa phải nội dung thật:
   - Chữ giá trị trên pill điện thoại lên 16px vì iOS tự phóng to trang khi ô gõ dưới 16px. Đo bằng file font: "Completed" 90.1px vừa cả máy 320px; "United States" 111.1px vừa từ máy 358px, máy 320px bị cắt "…".
   - Kiểm tra: Support a Cause + Campaign 322/322 (thêm bài: ô gõ, lọc, No data, Enter, mũi tên, Esc, tab Organizations gõ "nep" ra Nepal, sheet dùng dòng panel). Events 102/102, Project + Home 182/182, Organisation 240/240, 4 trang 34/34, Donate 88/88, bộ nút 20/20. Chưa xem bằng mắt trên trình duyệt.
   - Commit và push lên nhánh `redesign-concept` ngày 21/12/2026, theo lệnh của anh.
+
+- **22/12/2026, phần trăm chỉ 1 số thập phân.** Anh (kèm ảnh "23.54% of S$74,000"): *"Phần trăm 1 số thập phân thôi"*. Khung Give trên trang Project: 23.54% → 23.5% (S$17,417 / S$74,000). Rà mọi trang redesign: đây là chỗ duy nhất hiện phần trăm có số thập phân. Đã commit 22/12/2026.
+
+- **22/12/2026, season bar có title "Project seasons".** Anh: *"Season bar vì là 1 tính năng mới, có nên thêm title nho nhỏ để người ta hiểu ko nhỉ"*, em đề xuất chữ và vị trí, anh *"ok"*. Lý do: trên thanh không có chữ "season" nào, còn khung Give ghi "Season 1 · Open now".
+  - Một dòng 15px đậm 600 màu `#1F2433`, ngay trên thanh, canh trái, không khung, không câu giải thích; cả desktop và điện thoại. Phần bên dưới bị đẩy xuống 30px. Link từ danh sách season nhảy tới title này.
+  - Kiểm tra: jsdom 1440px và 390px, title nằm ngay trên thanh, đủ 6 season, bấm Season 2 vẫn chọn đúng, không lỗi. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
+
+- **22/12/2026, bỏ badge Registered Charity trong khung Who We Are** (trang Project). Anh (kèm ảnh): *"Bỏ cái badge ở đây"*. Badge cạnh tên tổ chức ở đầu trang giữ nguyên. Đã commit 22/12/2026.
+
+- **22/12/2026, Home có animation khi cuộn.** Anh: *"trang home ko có animation khi scroll view gì hết nhỉ"*, em đề xuất hai hiệu ứng của `home.html` cũ, anh *"ok thêm vào Home đi em"*. Chỉ Home; các trang redesign khác chưa có.
+  - Hiện dần: 31 khối dưới hero (tiêu đề, thẻ, logo đối tác, ảnh team, câu Kinh Thánh) mờ dần và trượt lên 28px trong 0,7 giây khi cuộn tới, mỗi khối một lần. Các thẻ cùng hàng cách nhau 0,1 giây.
+  - Số đếm lên trong 1,6 giây: 91, S$1M+, 2,500+. S$1M+ đếm theo nghìn (S$640K) rồi chốt S$1M+, bỏ dấu + lúc đang đếm vì "S$444K+" rộng 434.7px, thẻ bị cắt từ 396px; bỏ dấu + thì rộng nhất 376.4px (đo bằng file font).
+  - Máy bật giảm chuyển động hoặc trình duyệt không hỗ trợ: trang hiện đủ, đứng yên.
+  - Dùng Web Animations, không dùng class: hero đổi slide mỗi 5 giây làm trang render lại và xoá class thêm ngoài template. Code ở `assets/redesign-home.js`.
+  - Kiểm tra: jsdom 1440px và 390px với bộ quan sát cuộn giả lập (31 khối, thứ tự trong hàng, số về đúng giá trị cuối, hero đổi slide giữa chừng không làm chạy lại, không khối nào bị ẩn sau khi cuộn hết). Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
+
+- **22/12/2026, trang Project: badge Registered Charity lên chung hàng với badge category.** Anh (kèm ảnh): *"Tên tổ chức maybe có vài case rất dài, em đem cái badge "regis..." lên chung hàng với badge category nha em"*. Thứ tự: category, Registered Charity, địa điểm.
+  - Desktop: hai badge cùng cao 36px. Điện thoại: cùng cao 32px, chữ 13px (badge category trước đây 36px) để hai badge vừa một hàng; địa điểm xuống hàng dưới.
+  - Dòng "by <tổ chức>" giờ chỉ còn avatar và tên; tên dài thì xuống dòng ngay cạnh avatar, không rớt xuống dưới avatar.
+
+- **22/12/2026, animation khi cuộn cho các trang chính còn lại.** Anh: *"thêm animation này cho các trang CHÍNH còn lại luôn đi em"*. Support a Cause, Campaign, Project, Organisation, Join an Event. Không làm: Donate (hộp form nổi trên trang Project, không phải trang cuộn) và trang mẫu nút.
+  - Code chuyển từ Home sang dùng chung: `RD.reveal` và `RD.revealAdded` trong `assets/redesign.js`; mỗi trang chỉ khai báo danh sách khối. Khối hiện khi vào màn hình 48px (Home trước đó tính theo 12% chiều cao khối, đổi để đoạn văn dài không bị trống lâu).
+  - Support a Cause: thẻ project / organization. Campaign: About, Spotlight, tiêu đề và thẻ "In this campaign". Project: 4 mục nội dung, Giving Guarantee, Recent Donations, Who We Are, danh sách season, Similar Projects. Organisation: Who we are, thẻ project. Events: ngày, thẻ event, khung Filters, khung Create Event.
+  - Load More / See more: thẻ mới thêm cũng hiện dần. Đổi tab, đổi bộ lọc, đổi season: nội dung hiện ngay, không chạy hiệu ứng. Tab, bộ lọc, season bar, gallery, khung Give không có hiệu ứng. Số đếm lên chỉ có ở Impact trên Home.
+  - Kiểm tra: jsdom 1440px và 390px với bộ quan sát cuộn giả lập, qua hết: không khối nào bị ẩn sau khi cuộn hết, Load More / See more, tab, lọc, giảm chuyển động, trình duyệt không hỗ trợ; Donate và trang mẫu nút không đổi. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
+
+- **22/12/2026, trang project private "Please Support agathos" và popup Private Project mới.** Anh: *"khi bấm vào love gift sẽ vào project details (mới, private) … các nội dung giống production"*, kèm task *"Revise Private Page Pop-up to be more 'friendly'"* (đang chạy quảng cáo cho project private, sợ popup làm khách bỏ đi; phải giữ ý chỉ người quen với project mới cho).
+  - Nút "Leave a love gift" trên Home mở trang này.
+  - Nguồn: API công khai của project 34751, danh sách đóng góp, và code trang project trong bundle `main.b7bab311e789c41de57e` (chunk 5088), đọc ngày 22/12/2026. `accessType` là `UNLISTED`.
+  - Theo luật trang thật cho project private: breadcrumb không có Support a Cause, không có Similar Projects, dòng "Private Project" + "Learn more" nằm ngay trên nút Give. Không có Breakdowns (chủ project để trống), chưa có tin nhắn và update nên hiện "Log in to leave a message" và "Check back soon for updates". Không có season.
+  - Popup trên trang thật tự mở mỗi lần vào trang (`useEffect` khi `accessType` khác PUBLIC) và mở lại khi bấm Learn more. Concept giữ đúng như vậy; đóng bằng nút, bấm ra ngoài hoặc Esc.
+  - Chữ cũ: icon khoá đỏ, "Private Project", "For supporters who are connected to or familiar with this cause. Please proceed if you're comfortable and aligned with the project.", nút "Got It!".
+  - Hình: cánh cửa mở, có người ra vẫy tay đón khách. Anh chọn hình A trong 3 hình cùng nét vẽ (*"Popup chọn hình A"*, 22/12/2026), thay hình nhóm người giơ tay ban đầu.
+  - Chữ mới: nhãn "Private Project", "Welcome, glad you're here", "This project is shared privately with people who know the cause.", "New to it? Have a look around first, and give when you're comfortable.", nút "View Project". Chờ team duyệt.
+  - Người cho: xem mục "người cho có tên" bên dưới. Khung Give chỉ có một nút Give now, như trang thật.
+  - Nút Give now: xem mục "Give now của Please Support agathos" bên dưới. Chưa nối: link hồ sơ agathos.
+  - Kiểm tra: jsdom 1440px và 390px, 71/71 (chữ, số tiền, 10 lượt đóng góp so với dữ liệu thật; popup mở, đóng, khoá cuộn; tab, Share, xem ảnh). Bài animation của các trang khác và Home vẫn qua. Chưa xem bằng mắt trên trình duyệt, chưa quét thử mã QR. Đã commit 22/12/2026.
+
+- **22/12/2026, Give Once / Monthly Donation chuyển vào popup Donate.** Anh (kèm ảnh khung Give): *"cái segment tab này nên nằm ở trong popup Donate (giống production hiện tại) chứ để ở ngoài box này vừa chật mà anh thấy ko hợp lý"*.
+  - Bỏ khỏi khung Give trên trang Project và Project private: còn một nút "Give now"; bỏ luôn câu nhỏ dưới nút ("One gift to Season 1…").
+  - Trong Donate: nằm đầu form, trên Donation Amount, chữ "Give Once" và "Monthly Donation" như trang thật.
+  - Luật lấy từ code trang thật (chunk 3769, đọc 22/12/2026): Monthly chỉ nhận cách trả tiền có `allowRecurring` (API ngày 22/12: credit true, paynow false, cả hai project) nên còn Credit card, chọn sẵn; khách chỉ còn nút Login/Sign Up, không có Donate As Guest; tổng tiền có "/ Month"; phải tick câu "I would like to donate … today and each month thereafter…", chưa tick mà bấm Continue thì báo "Please review and click to confirm the declaration statement to proceed". Đổi về Give Once thì cách trả tiền đã chọn vẫn còn, dấu tick phải tick lại (như trang thật).
+  - Trang thật chỉ hiện lựa chọn này khi project gây quỹ định kỳ, còn hơn 1 tháng và chưa đủ goal; cả hai project đều đủ điều kiện.
+  - Khác trang thật: đổi qua lại thì số tiền đã nhập được giữ (trang thật xoá về trống); "/ Month" hiện cả ở bước Tax Deduction Details (trang thật chỉ hiện ở form). Chưa làm: khung nhắc "You have a donation plan for this project!" cho người đang có plan.
+  - Xem nhanh: `redesign-donate.html?gift=monthly`, thêm `&user=in` để xem bản đã đăng nhập.
+  - Đo bằng file font: "S$999.50 / Month" cỡ cũ rộng 349.7px trong khung 306px, nên số tổng của Monthly nhỏ lại theo độ dài (32 / 24 / 18px).
+
+- **22/12/2026, người cho có tên trong Contributions và Recent Donations** (trang Project private và Project). Anh (kèm ảnh): *"Cho vài case người thật thay vì Suppoter (Guest) đi em"*.
+  - Dòng nào có tên là theo dữ liệu thật: 10 lượt gần nhất của project private có 5 tài khoản, 4 khách, 1 offline; 3 lượt của Nepal đều là tài khoản. Khách vẫn là "A supporter".
+  - Hiện username như trang thật, avatar là chữ cái đầu. **Username là mẫu**, không phải người cho thật, vì đây là tên người kèm số tiền họ cho.
+  - Kiểm tra (cả hai mục): jsdom 1440px và 390px, Donate 72/72, Project 14/14. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
+
+- **22/12/2026, Give now của "Please Support agathos" bấm được.** Anh (kèm ảnh nút): *"Làm nút Give Now ở project Please Support agathos bấm được như thật nha, khỏi cần cái thanh bar config donation ở top"*.
+  - Mở `redesign-donate.html?project=34751`: ảnh, tên project và tổ chức agathos; không có thanh "Concept preview". Trang Donate của Nepal vẫn còn thanh này.
+  - Theo dữ liệu thật ngày 22/12/2026: `taxDeduction` false nên không có bước khấu trừ thuế, khách đi thẳng sang bước nhập email; `defaultLoveGiftTier` STANDARD nên mức love gift là 10 / 15 / 20%.
+  - Đóng Donate (nút ×, bấm ra ngoài, Esc, nút Back của trình duyệt) thì về lại trang private và popup Private Project không bật lại, vì trên trang thật Donate là popup ngay trên trang đó. Tải lại trang thì popup vẫn bật như thường.
+  - Bước cuối và nút Login/Sign Up chỉ hiện thông báo, chưa có trang thanh toán và trang đăng nhập concept.
+  - Kiểm tra: jsdom 1440px và 390px, Donate 98/98, trang private 73/73. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
+
+- **22/12/2026, hero Home cao theo đúng luật của trang thật.** Anh (kèm ảnh slide Daniel): *"Tăng height của section hero này lên thêm tầm 80px cho tôi xem thử, vì ở production đang follow ratio nhất định, mình ko nên làm khác ratio"*; xem bản 760px xong anh chọn: *"làm hero theo đúng luật chiều cao của production đi em"*.
+  - Trang thật (chunk 4500): cao `100dvh − 80px`, thấp nhất 520px, cao nhất 860px, cùng một luật cho desktop và điện thoại. Concept giờ y như vậy; trước đó desktop cố định 680px, điện thoại 580px.
+  - Cửa sổ desktop hẹp hơn 1280px thì trang concept tự thu nhỏ, nên chiều cao chia cho mức thu nhỏ (`--rd-zoom` trong `assets/redesign.js`) để ra đúng số px của luật.
+  - Header concept cao 88px (trang thật 80px) và có khe 4px, nên khi chưa chạm mức 860px, đáy hero nằm dưới mép cửa sổ 12px.
+  - Sáu ảnh hero đều 1600 × 900 (16:9), không phải đổi ảnh. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
+
+- **22/12/2026, dấu cộng của nút Create là icon vẽ.** Anh (kèm ảnh nút): *"icon dấu cộng này sao nhìn nó kì kì vậy em"*. Trước đó là ký tự "+" của font: cao 42% cỡ chữ trong khi chữ C cao 76%, và tâm nằm thấp hơn tâm chữ C. Giờ là icon cao 80% cỡ chữ, nét tròn đầu, canh giữa với chữ. Đổi ở mọi trang redesign có nút này (header, menu điện thoại) và trang mẫu nút. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.

@@ -91,6 +91,8 @@
 .agx .btn-s{--bx-sheen:rgba(95,181,249,0.3);background:#EAF5FE;color:#354FA2}
 .agx .btn-s:hover,.agx .btn-s.is-h{box-shadow:0 12px 24px -12px rgba(53,79,162,0.4)}
 .agx .btn-sm{height:44px;padding:0 20px;font-size:14.5px}
+/* the plus of + Create is drawn: the font's own + is about half the height of the C and sits below its middle */
+.agx .btn .plus{flex:none;width:.8em;height:.8em;margin-right:-3px}
 .agx .btn:active,.agx .btn.is-p{transform:translateY(0) scale(.97);transition-duration:.1s}
 .agx .btn:focus-visible,.agx .btn.is-f{outline:3px solid rgba(95,181,249,0.65);outline-offset:3px}
 .agx .btn:disabled{background:#E4EAF3;border-color:#E4EAF3;color:#9AA4B8;box-shadow:none;cursor:not-allowed;transform:none}

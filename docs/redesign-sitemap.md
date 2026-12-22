@@ -16,6 +16,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Support a Cause | `/support-a-cause` | `redesign-support-a-cause.html` | Có (21/12) | Hai tab Projects / Organizations, lọc, Load More, tham số URL như trang thật. Điện thoại theo UX trang thật: chip 3 hàng + "+N more" mở bottom sheet (dòng của panel desktop, 1 cột), Status / Country chung một hàng dưới chip. Country có ô gõ tìm như trang thật. Dữ liệu chép từ agathos.be ngày 21/12 |
 | Campaign | `/campaigns/:campaignSlug` | `redesign-campaign.html` | Có (21/12) | Campaign 1 "Hidden Causes. Visible Impact.", đúng nội dung trang thật |
 | Project (chi tiết) | `/projects/<slug>-<id>` | `redesign-project.html` | Có | Theo trang project Nepal thật |
+| Project private | `/projects/<slug>-<id>` (`accessType` khác PUBLIC) | `redesign-project-private.html` | Có (22/12) | Project 34751 "Please Support agathos", mở từ nút Leave a love gift trên Home. Popup Private Project mới, chờ team duyệt chữ. Give now mở `redesign-donate.html?project=34751` |
 | Donate | trong trang Project | `redesign-donate.html` | Có | Theo task 237 trên `main` (vòng Josias 18/12) |
 | Organization (chi tiết) | `/organization/…` | `redesign-organisation.html` | Có (21/12) | Theo trang thật; The Treasure Box Singapore, `?id=574` NCFN; tab Projects / Events (`?tab=events`). Dữ liệu chép từ agathos.be ngày 21/12 |
 | `/projects` | `/projects` | | Chưa | Chưa rõ route này có trang danh sách riêng hay chỉ chứa trang chi tiết |

@@ -27,16 +27,15 @@ body{margin:0}
 .agx .trio div{flex:1;padding:12px 0 11px;border-radius:16px;background:#F5FAFF;text-align:center}
 .agx .trio b{display:block;font-size:22px;font-weight:700;letter-spacing:-0.03em;color:#354FA2;line-height:1.1;font-variant-numeric:lining-nums}
 .agx .trio small{display:block;font-size:12.5px;color:#646E85;font-weight:400;margin-top:1px}
-.agx .segs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#EFF7FE;margin-top:20px}
-.agx .seg{flex:1;height:44px;border:0;border-radius:999px;font-size:14.5px;font-weight:600;transition:background .25s,color .25s,box-shadow .25s}
 .agx .give .btn{display:flex;width:100%;margin-top:12px}
+.agx .give .trio + .btn,.agx .give .trio + .pv-row{margin-top:20px}
 .agx .give .note{display:block;font-size:13.5px;line-height:1.5;color:#646E85;margin-top:14px;text-align:center}
 .agx .give h3{font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;font-size:28px;line-height:1.16;letter-spacing:-0.025em;font-weight:600;color:#1F2433;margin-top:16px}
 .agx .give .lead{font-size:15px;line-height:1.55;color:#646E85;margin-top:10px}
 .agx .give .pad{margin-top:22px}
 .agx .blk{margin-top:84px}
 .agx.m .title .h1{font-size:34px;line-height:1.06;margin-top:12px}
-.agx.m .byline{flex-wrap:wrap;row-gap:8px;font-size:14.5px;margin-top:12px}
+.agx.m .byline{font-size:14.5px;margin-top:12px}
 .agx.m .gal{order:1;height:280px;border-radius:24px}
 .agx.m .gal .arrows{right:12px;bottom:12px}
 .agx.m .cap{order:2;font-size:15px;margin-top:12px}
@@ -87,6 +86,9 @@ body{margin:0}
 .agx .recent .r small{display:block;font-size:12.5px;color:#646E85;margin-top:1px}
 .agx .recent .r > b{font-weight:700;color:#1F2433;font-variant-numeric:lining-nums tabular-nums}
 .agx .recent .bw{display:flex;margin-top:10px}
+/* a donor with an account: the first letter of the username */
+.agx .recent .r > .av,.agx .li .ic .av{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#EAF5FE;color:#354FA2;font-size:15px;font-weight:700;font-style:normal;line-height:1}
+.agx .li .ic .av{width:44px;height:44px;font-size:17px}
 .agx .who{margin-top:30px;padding:24px 24px 22px;border-radius:24px;background:#FEF8E3;position:relative}
 .agx .who .oh b{display:block;font-size:15.5px;line-height:1.3;font-weight:600;color:#354FA2}
 .agx .hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -154,7 +156,8 @@ body{margin:0}
 .agx.m .lcol,.agx.m .rcol{display:contents}
 
 /* Season rail: a 1074px window (1200 - 2 border - 16 padding - 96 arrows - 12 gap) over six 288px tabs. */
-.agx .srail{display:flex;align-items:center;gap:12px;margin-top:30px;padding:8px;border-radius:30px;background:#FFFFFF;border:1px solid #E4EAF3;box-shadow:0 18px 40px -26px rgba(24,33,74,0.4)}
+.agx .srh{margin:30px 0 0;font-size:15px;line-height:20px;font-weight:600;color:#1F2433;white-space:nowrap}
+.agx .srail{display:flex;align-items:center;gap:12px;margin-top:10px;padding:8px;border-radius:30px;background:#FFFFFF;border:1px solid #E4EAF3;box-shadow:0 18px 40px -26px rgba(24,33,74,0.4)}
 .agx .srv{flex:1;min-width:0;overflow:hidden;border-radius:22px}
 .agx .srv.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .agx .srv.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}
@@ -181,7 +184,8 @@ body{margin:0}
 .agx .sra:hover{transform:translateY(-1px);border-color:#5FB5F9;background:#F3F9FF}
 .agx .sra:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
 .agx .tab:focus-visible,.agx .sra:focus-visible{outline:3px solid rgba(95,181,249,0.65);outline-offset:2px}
-.agx.m .srail{display:block;margin-top:22px;padding:12px 0 12px 10px;border-radius:24px}
+.agx.m .srh{margin-top:22px}
+.agx.m .srail{display:block;margin-top:10px;padding:12px 0 12px 10px;border-radius:24px}
 .agx.m .srv{overflow-x:auto;border-radius:0;-webkit-mask-image:none;mask-image:none;scrollbar-width:none}
 .agx.m .srv::-webkit-scrollbar{display:none}
 .agx.m .srt{transform:none !important;padding:2px 10px 2px 2px}
@@ -248,15 +252,51 @@ body{margin:0}
 .agx .pm-org b{font-size:17px;line-height:1.3;font-weight:600;color:#1F2433}
 .agx .pm-tx{margin-top:16px;font-size:15.5px;line-height:1.65;color:#1F2433;white-space:pre-wrap;tab-size:2}
 
-/* The large cause badge under the title */
+/* The large cause and trust badges above the title. On a phone the two share a row from 360px wide. */
 .agx .title .meta{overflow:visible}
 .agx .title .meta .cat{height:36px;gap:8px;padding:0 15px 0 12px;font-size:14px}
 .agx .title .meta .cat img{width:28px;height:28px}
+.agx .title .meta .tm{flex:none;height:36px;gap:7px;padding:0 14px 0 4px;font-size:14px}
+.agx .title .meta .tm img{width:28px;height:28px}
+.agx.m .title .meta{flex-wrap:wrap;gap:8px}
+.agx.m .title .meta .cat{height:32px;gap:7px;padding:0 12px 0 11px;font-size:13px}
+.agx.m .title .meta .tm{height:32px;gap:6px;padding:0 12px 0 3px;font-size:13px}
+.agx.m .title .meta .cat img,.agx.m .title .meta .tm img{width:26px;height:26px}
+.agx.m .title .meta .loc{flex:0 1 auto}
 
 @media (prefers-reduced-motion: reduce){
   .agx .tab.st-open i::after{animation:none;opacity:.5}
   .agx .lb,.agx .pm-bg,.agx .pm,.agx .bdp{animation:none}
 }
-.agx .byline .tm{margin-left:4px}
-.agx.m .byline .tm{margin-left:0}
-.agx .who .wtm{display:flex;margin-top:10px}
+
+/* Private project (redesign-project-private.html) */
+.agx .lo{background:#FFFFFF;box-shadow:inset 0 0 0 1px #E4EAF3;overflow:hidden}
+.agx .lo img{display:block;width:100%;height:100%;padding:3px;object-fit:contain;border-radius:50%}
+.agx .li .ic .lo{display:block;width:44px;height:44px;border-radius:50%}
+.agx .li .ic .lo img{width:44px;height:44px;border-radius:50%;object-fit:contain}
+.agx .recent .r > .lo{border-radius:50%}
+.agx .sh-by .lo{background:#FFFFFF}
+.agx .who .oh small{display:block;margin-top:2px;font-size:13.5px;color:#646E85}
+.agx .give.pv .amount{flex-wrap:wrap;row-gap:6px;margin-top:0}
+.agx .pv-row{display:flex;align-items:center;gap:10px;margin-top:16px;padding:6px 6px 6px 8px;border-radius:999px;background:#FEF8E3}
+.agx .pv-row i{width:32px;height:32px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#FFFFFF;color:#354FA2}
+.agx .pv-row b{flex:1;min-width:0;font-size:14.5px;font-weight:600;color:#1F2433;white-space:nowrap}
+.agx .pv-row button{height:36px;flex:none;padding:0 12px;border:0;border-radius:999px;background:none;color:#354FA2;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.agx .pv-row button:hover{background:#FFFFFF}
+.agx .pv-row button:focus-visible{outline:3px solid rgba(95,181,249,0.65);outline-offset:2px}
+.agx .mb-in{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:18px 20px;border-radius:22px;background:#F5FAFF;font-size:15.5px;color:#1F2433}
+.agx .pv-m{background:rgba(24,33,74,0.5);animation:lb-in .2s ease both}
+.agx .pv-m .box{width:480px;max-height:100%;overflow:auto;padding:14px 14px 32px;outline:0}
+.agx .pv-art{display:flex;align-items:flex-end;justify-content:center;height:176px;margin-bottom:22px;border-radius:20px;background:linear-gradient(180deg,#EAF5FE,#FEF8E3)}
+.agx .pv-art svg{width:292px;margin-bottom:8px}
+.agx .pv-m .chip{gap:6px}
+.agx .pv-m h2{margin-top:14px;font-size:30px;line-height:1.15}
+.agx .pv-m p{max-width:380px;margin:12px auto 0;font-size:16px;color:#3A4257;text-wrap:balance}
+.agx .pv-m p + p{margin-top:8px}
+.agx .pv-m .btn{width:calc(100% - 44px);margin-top:26px}
+.agx.m .pv-m .box{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+.agx.m .pv-art{height:150px;margin-bottom:20px}
+.agx.m .pv-art svg{width:248px;margin-bottom:7px}
+.agx.m .pv-m h2{font-size:26px}
+.agx.m .pv-m .btn{width:calc(100% - 20px)}
+@media (prefers-reduced-motion: reduce){.agx .pv-m,.agx .pv-m .box{animation:none}}
