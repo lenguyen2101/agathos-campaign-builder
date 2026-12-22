@@ -1,0 +1,11 @@
+/* Shared by /task240 and /task243, on top of home.css, task219.css and task237.css:
+   the Donate panel of /task237 in a clear frame over the project page. It shows once the panel is open. */
+.cp-dn{position:fixed;inset:0;z-index:70;width:100%;height:100%;border:0;background:transparent;visibility:hidden;}
+.cp-dn.on{visibility:visible;}
+
+/* small phones: "33 days to go" and Tax-deductible keep one line down to 360px; below that the pill drops as a whole */
+@media (max-width:389px){
+  .pp-give{padding-left:14px;padding-right:14px;}
+  .pp-give .days{flex-wrap:wrap;}
+  .pp-give .t37-tax{font-size:12.5px;}
+}

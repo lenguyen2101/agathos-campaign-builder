@@ -312,7 +312,7 @@ Những phần sau là mẫu, chưa phải nội dung thật:
   - Nguồn: API công khai của project 34751, danh sách đóng góp, và code trang project trong bundle `main.b7bab311e789c41de57e` (chunk 5088), đọc ngày 22/12/2026. `accessType` là `UNLISTED`.
   - Theo luật trang thật cho project private: breadcrumb không có Support a Cause, không có Similar Projects, dòng "Private Project" + "Learn more" nằm ngay trên nút Give. Không có Breakdowns (chủ project để trống), chưa có tin nhắn và update nên hiện "Log in to leave a message" và "Check back soon for updates". Không có season.
   - Popup trên trang thật tự mở mỗi lần vào trang (`useEffect` khi `accessType` khác PUBLIC) và mở lại khi bấm Learn more. Concept giữ đúng như vậy; đóng bằng nút, bấm ra ngoài hoặc Esc.
-  - Chữ cũ: icon khoá đỏ, "Private Project", "For supporters who are connected to or familiar with this cause. Please proceed if you're comfortable and aligned with the project.", nút "Got It!".
+  - Chữ cũ: icon khiên đỏ có dấu chấm than, "Private Project", "For supporters who are connected to or familiar with this cause. Please proceed if you're comfortable and aligned with the project.", nút "Got It!".
   - Hình: cánh cửa mở, có người ra vẫy tay đón khách. Anh chọn hình A trong 3 hình cùng nét vẽ (*"Popup chọn hình A"*, 22/12/2026), thay hình nhóm người giơ tay ban đầu.
   - Chữ mới: nhãn "Private Project", "Welcome, glad you're here", "This project is shared privately with people who know the cause.", "New to it? Have a look around first, and give when you're comfortable.", nút "View Project". Chờ team duyệt.
   - Người cho: xem mục "người cho có tên" bên dưới. Khung Give chỉ có một nút Give now, như trang thật.

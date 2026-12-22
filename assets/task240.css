@@ -1,0 +1,63 @@
+/* ============================================================================
+   Agathos: Project seasons on the Current project page (/task240, GitLab #240).
+   On top of task219.css (the project page). Selected is pale blue with a blue line.
+   ============================================================================ */
+
+/* ---------- the season bar: over the photo and the giving box ---------- */
+.ss{grid-column:1 / -1;min-width:0;}
+.ss h2{margin:0 0 10px;font-size:16px;font-weight:600;line-height:1.3;color:#222;}
+.ss-rail{position:relative;display:flex;gap:8px;padding:8px;border:1px solid #E5E7EB;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.04);overflow-x:auto;scrollbar-width:none;}
+.ss-rail::-webkit-scrollbar{display:none;}
+.ss-tab{position:relative;flex:1 0 240px;display:flex;align-items:center;gap:12px;min-width:0;height:66px;padding:0 12px;border:0;border-radius:10px;background:none;font:inherit;text-align:left;color:#555;cursor:pointer;transition:background .2s;}
+.ss-tab:hover,.ss-row:hover{background:#F8FBFF;}
+.ss-tab[aria-pressed="true"]{background:#EAF2FF;box-shadow:inset 0 0 0 1.5px #2C5BB7;}
+.ss-tab b{display:block;font-size:15px;font-weight:600;line-height:1.3;white-space:nowrap;color:#222;}
+.ss-tab small{display:block;margin-top:3px;font-size:13px;line-height:1.3;white-space:nowrap;color:#555;}
+.ss-tab[aria-pressed="true"] small{color:var(--pp-blue);}
+.ss-tab i,.ss-row i{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;font-size:15px;font-weight:700;font-style:normal;}
+.ss-tab.open i,.ss-row.open i{background:#2456B3;color:#fff;}
+.ss-tab.next i,.ss-row.next i{background:var(--hp-gold);color:var(--hp-navy);}
+.ss-tab.plan i,.ss-row.plan i{border:1.5px dashed #A9B4C6;background:#fff;color:#555;}
+
+/* ---------- the giving box ---------- */
+.ss-chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:600;font-style:normal;white-space:nowrap;}
+.ss-chip.open{background:#E7F5EE;color:#18794E;}
+.ss-chip.next{background:#FFF4D6;color:#7A5200;}
+.ss-chip.plan{background:#F1F4F9;color:#4B5563;}
+.pp-give > .ss-chip{margin-bottom:16px;}
+.ss-wait h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:#1F1F1F;}
+.ss-wait p{margin:10px 0 0;font-size:15px;line-height:1.55;color:#333;text-wrap:pretty;}
+.ss-wait .give{gap:8px;width:100%;border:0;font-family:inherit;font-size:18px;white-space:nowrap;cursor:pointer;}
+.ss-wait .give.done{background:#E4EFFF;color:var(--pp-blue);box-shadow:none;}
+.ss-wait .give svg{width:22px;height:22px;}
+.ss-now{display:flex;align-items:center;justify-content:center;height:52px;margin-top:10px;border:1.5px solid var(--pp-blue);border-radius:6px;background:#fff;font-size:16px;font-weight:600;white-space:nowrap;color:var(--pp-blue);}
+.ss-now:hover{background:#F4F8FF;color:var(--pp-blue);}
+.ss-wait .note{display:block;margin-top:14px;font-size:13px;line-height:1.5;text-align:center;color:#555;}
+
+/* ---------- every season, under the page ---------- */
+.ss-list{margin-top:40px;padding:32px 24px 16px;}
+.ss-list h3{margin-bottom:8px;}
+.ss-list .sub{max-width:72ch;margin:0 0 16px;font-size:16px;line-height:1.6;color:#333;text-wrap:pretty;}
+.ss-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;padding:18px 12px;border:0;border-top:1px solid #E5E7EB;background:none;font:inherit;text-align:left;color:#222;cursor:pointer;transition:background .2s;}
+.ss-row[aria-pressed="true"]{background:#F4F8FD;}
+.ss-row b{display:block;font-size:17px;font-weight:600;line-height:1.35;}
+.ss-row small{display:block;margin-top:4px;font-size:14.5px;line-height:1.5;color:#555;}
+.ss-row .mt{text-align:right;}
+.ss-row .mt small{margin-top:6px;font-size:13.5px;white-space:nowrap;}
+
+.ss-tab:focus-visible,.ss-row:focus-visible,.ss-wait .give:focus-visible,.ss-now:focus-visible{outline:3px solid rgba(55,185,255,.6);outline-offset:-2px;}
+
+@media (max-width:899px){
+  /* the bar sits right above the giving box, so what a season changes is seen at once */
+  .ss{order:3;margin-top:28px;}
+  .ss-rail{margin-right:calc(var(--hp-gutter) * -1);padding-right:var(--hp-gutter);border-right:0;border-radius:14px 0 0 14px;}
+  .ss-tab{height:62px;}
+  .ss-wait h3{font-size:20px;}
+  .pp-cols .pp-give{margin-top:16px;}
+  .ss-list{margin-top:25px;padding:26px 20px 8px;}
+  .ss-row{grid-template-columns:36px minmax(0,1fr);gap:4px 14px;align-items:start;margin:0 -8px;width:calc(100% + 16px);padding:16px 8px;}
+  .ss-row .mt{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:6px;text-align:left;}
+  .ss-row .mt small{margin:0;}
+  /* the number is in the circle, so the name keeps one line */
+  .ss-row .sn{display:none;}
+}
