@@ -1,0 +1,306 @@
+/* Agathos redesign concept: Donate page styles. Shared styles are in redesign.css.
+   The flow follows /task237 on main; the look is the redesign's. */
+.agx.gv{position:relative;display:block;background:#18214A}
+.gv .om{display:none}
+.gv .bk{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;background:#FFFFFF}
+.gv .bk-hd{width:1200px;margin:0 auto;height:88px;display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500;color:#1F2433}
+.gv .bk-hd img{height:44px;width:auto;margin-right:20px}
+.gv .bk-in{width:1200px;margin:14px auto 0}
+.gv .bk-ph{height:520px;border-radius:28px;overflow:hidden;width:780px}
+.gv .bk-ph img{width:100%;height:100%;object-fit:cover}
+.gv .bk-t{margin-top:26px;font-size:42px;line-height:1.1;letter-spacing:-0.03em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .shade{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(24,33,74,0.66)}
+.gv .stage{position:relative;padding:18px 0 56px}
+.gv .stage.nb{padding-top:56px}
+/* review bar: the note on its own line, the three switches under it (one line would need about 1190px) */
+.gv .pv{width:1080px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;align-items:center;gap:8px 22px;color:#FFFFFF;font-size:13.5px;line-height:1;background:#18214A;border-radius:22px;padding:10px 10px 10px 20px}
+.gv .pv > b{grid-column:1 / -1;font-weight:500;opacity:.86;white-space:nowrap}
+.gv .pvg{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.gv .pvg i{font-style:normal;opacity:.86;margin-right:4px}
+.gv .sw{display:inline-flex;align-items:center;white-space:nowrap;flex:none;height:32px;padding:0 13px;border-radius:999px;border:0;background:rgba(255,255,255,0.16);color:#FFFFFF;font-size:13.5px;font-weight:500;line-height:1}
+.gv .sw.on{background:#FFFFFF;color:#354FA2;font-weight:700}
+.gv .panel{position:relative;width:1080px;margin:0 auto;background:#FFFFFF;border-radius:32px;overflow:hidden;box-shadow:0 40px 90px rgba(8,13,44,0.42);animation:agx-rise .5s cubic-bezier(.2,.8,.2,1) both}
+.gv .phd{height:78px;display:grid;grid-template-columns:0 minmax(0,1fr) 44px;align-items:center;padding:0 22px 0 30px;border-bottom:1px solid #E4EAF3}
+.gv .phd > *{grid-row:1}
+.gv .phd h2{grid-column:2;outline:0}
+.gv .phd > a.ib{grid-column:3}
+.gv .phd.hb{grid-template-columns:58px minmax(0,1fr) 44px;padding-left:22px}
+.gv .phd button.ib,.gv .phd span.ib{grid-column:1;justify-self:start}
+.gv .phd h2{min-width:0;font-size:26px;line-height:1.15;letter-spacing:-0.025em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .ib{width:44px;height:44px;border-radius:50%;border:0;background:#EFF7FE;color:#354FA2;display:flex;align-items:center;justify-content:center;padding:0;flex:none;transition:background .2s}
+.gv .ib:hover{background:#DFF0FE}
+.gv .pbody{display:grid;grid-template-columns:minmax(0,1fr) 396px}
+.gv .pmain{padding:30px 36px 36px 30px;min-width:0;min-height:716px;overflow-x:clip}
+.gv .pside{background:#F5FAFF;border-left:1px solid #E4EAF3;padding:26px 26px 28px;min-width:0}
+.gv .blk + .blk{margin-top:28px}
+/* Give Once / Monthly Donation, the first thing in the form as in production */
+.gv .segs{display:flex;gap:4px;padding:4px;border-radius:999px;background:#EFF7FE;margin-bottom:26px}
+.gv .seg{flex:1;height:48px;padding:0;border:0;border-radius:999px;background:none;color:#646E85;font-size:15.5px;font-weight:600;line-height:1;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.gv .seg:hover{color:#354FA2}
+.gv .seg.on{background:#FFFFFF;color:#354FA2;box-shadow:0 4px 12px rgba(53,79,162,0.12)}
+/* monthly: the line to agree to, under the payment method */
+.gv .mcf{margin-top:22px;animation:gv-fade .26s ease-out}
+.gv .mcf .ck.on{border-color:#354FA2;background:#F5FAFF}
+.gv .mcf .ck.bad{border-color:#C0392B}
+.gv .mcf .ck b{font-weight:600;color:#354FA2}
+.gv .mcf .err{margin-top:8px;font-size:13.5px;line-height:1.45;color:#C0392B}
+.gv .st b .mo{margin-left:6px;font-size:15px;font-weight:600;font-style:normal;letter-spacing:0;color:#646E85}
+.gv .fl{display:block;font-size:15.5px;line-height:1.3;font-weight:600;color:#1F2433;margin-bottom:10px}
+.gv .amt{display:flex;align-items:center;gap:12px;height:76px;padding:0 24px;border:1.5px solid #C9D2E6;border-radius:22px;background:#FFFFFF;transition:border-color .2s,box-shadow .2s}
+.gv .amt:focus-within{border-color:#354FA2;box-shadow:0 0 0 4px #DFF0FE}
+.gv .amt > span{font-size:26px;font-weight:600;color:#646E85;line-height:1}
+.gv .amt input{flex:1;min-width:0;width:100%;border:0;outline:0;background:none;padding:0;font-family:inherit;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#1F2433;font-variant-numeric:lining-nums tabular-nums}
+.gv .amt input::placeholder{color:#9AA4B8;font-weight:500;font-size:22px;letter-spacing:0}
+/* the team's line sits under the Love Gift label, above the gift (Josias, 18/12) */
+.gv .note{margin:-4px 0 10px;font-size:14px;line-height:1.5;color:#646E85}
+.gv .row{display:flex;align-items:center;gap:10px;width:100%;min-height:66px;padding:0 20px;border:1.5px solid #C9D2E6;border-radius:20px;background:#FFFFFF;text-align:left;color:#1F2433;transition:border-color .2s,box-shadow .2s}
+.gv .row:hover{border-color:#354FA2}
+.gv .row > b{font-size:21px;font-weight:700;letter-spacing:-0.02em;color:#1F2433;line-height:1;font-variant-numeric:lining-nums;white-space:nowrap}
+.gv .lgrow.on{border-color:#354FA2;box-shadow:0 0 0 4px #DFF0FE}
+.gv .pc{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;background:#EAF5FE;color:#354FA2;font-size:12.5px;font-weight:700;font-style:normal;line-height:1;white-space:nowrap}
+.gv .chg{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:#354FA2;white-space:nowrap}
+.gv .opt{display:grid;grid-template-columns:22px 24px minmax(0,1fr) auto;align-items:center;column-gap:14px;width:100%;min-height:70px;padding:10px 18px;border:1.5px solid #C9D2E6;border-radius:20px;background:#FFFFFF;text-align:left;color:#1F2433;transition:border-color .2s,background .2s}
+.gv .opt + .opt{margin-top:10px}
+.gv .opt:hover{border-color:#354FA2}
+.gv .opt.on{border-color:#354FA2;background:#F5FAFF;box-shadow:inset 0 0 0 1px #354FA2}
+.gv .dot{width:22px;height:22px;border-radius:50%;border:2px solid #AEB9CF;flex:none;display:flex;align-items:center;justify-content:center;background:#FFFFFF}
+.gv .on > .dot,.gv .on .tb .dot{border-color:#354FA2}
+.gv .dot i{display:none;width:10px;height:10px;border-radius:50%;background:#354FA2}
+.gv .on > .dot i,.gv .on .tb .dot i{display:block}
+.gv .pi{flex:none;display:flex;line-height:0}
+.gv .ot{flex:1;min-width:0;display:block}
+.gv .ot b{display:block;font-size:16px;line-height:1.3;font-weight:600;color:#1F2433}
+.gv .ot small{display:block;font-size:12.5px;line-height:1.35;color:#646E85;margin-top:1px}
+.gv .ot small em{font-style:normal;font-weight:700;color:#1F2433}
+.gv .lg{display:block;text-align:right;line-height:0;white-space:nowrap}
+.gv .logos{display:inline-block;white-space:nowrap;line-height:0}
+.gv .logos img + img{margin-left:6px}
+.gv .logos img{height:24px;width:35px;display:inline-block;vertical-align:middle}
+.gv .logos img.wide{height:20px;width:85px}
+.gv .sph{height:190px;border-radius:20px;overflow:hidden;background:#EAF5FE}
+.gv .sph img{width:100%;height:100%;object-fit:cover}
+.gv .sname{margin-top:14px;font-size:19px;line-height:1.25;letter-spacing:-0.02em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .sby{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:8px;margin-top:7px;font-size:14px;line-height:1.3;color:#646E85}
+.gv .sby img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.gv .sby img.lo{object-fit:contain;padding:2px;border:1px solid #E4EAF3;background:#FFFFFF}
+.gv .sby b{font-weight:500;color:#1F2433}
+.gv .sum{margin-top:18px;background:#FFFFFF;border:1px solid #E4EAF3;border-radius:22px;padding:15px 18px 16px}
+.gv .sr{display:grid;grid-template-columns:1fr auto;gap:12px;font-size:14.5px;line-height:1.4;color:#646E85;padding:4px 0}
+.gv .sr b{font-weight:700;color:#1F2433;font-variant-numeric:lining-nums tabular-nums}
+.gv .st{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;border-top:1.5px dashed #C9D2E6;margin-top:10px;padding-top:12px}
+.gv .st span{font-size:15.5px;font-weight:600;color:#1F2433;white-space:nowrap}
+.gv .st b{font-size:32px;font-weight:700;letter-spacing:-0.03em;color:#1F2433;line-height:1.15;font-variant-numeric:lining-nums;white-space:nowrap}
+/* from S$1,000 the total is set a little smaller, so "Total Donation" and the amount stay on one line (S$12,345.50 fits) */
+.gv .st b.long{font-size:24px}
+.gv .st b.xl{font-size:18px}
+.gv .tagl{text-align:right;margin-top:8px}
+.gv .tag{display:inline-block;height:28px;padding:0 12px 0 8px;border-radius:999px;background:#EAF5FE;color:#354FA2;font-size:12.5px;font-weight:700;letter-spacing:.04em;line-height:28px;white-space:nowrap}
+.gv .tag svg{vertical-align:-3px;margin-right:5px}
+.gv .acts{margin-top:18px}
+.gv .acts .btn{width:100%}
+.gv .acts .btn + .btn{margin-top:10px}
+/* a button the step cannot take yet stays greyed until the step is complete (task237 plan D11) */
+.gv .fine{font-size:13px;line-height:1.5;color:#646E85;text-align:center;margin:0 0 14px}
+.gv .fine.inm{display:none}
+
+/* the love gift tiers: a drawer over the right column of the panel, the form stays in sight under a light shade */
+.gv .dw{position:absolute;top:79px;left:0;right:0;bottom:0;z-index:5}
+.gv .dsh{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(24,33,74,0.08);animation:gv-fade .18s ease-out both}
+.gv .drw{position:absolute;top:0;right:0;bottom:0;width:396px;display:flex;flex-direction:column;background:#FFFFFF;border-left:1px solid #E4EAF3;box-shadow:-16px 0 40px rgba(53,79,162,0.12);animation:gv-in .32s cubic-bezier(.2,.8,.2,1) both}
+.gv .dw.out .dsh{animation:gv-fadeout .2s ease-in forwards}
+.gv .dw.out .drw{animation:gv-out .2s ease-in forwards}
+@keyframes gv-in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes gv-out{from{opacity:1;transform:none}to{opacity:0;transform:translateX(28px)}}
+@keyframes gv-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes gv-down{from{opacity:1;transform:none}to{opacity:0;transform:translateY(40px)}}
+@keyframes gv-fade{from{opacity:0}to{opacity:1}}
+@keyframes gv-fadeout{from{opacity:1}to{opacity:0}}
+/* desktop: no title and no × on the drawer; a tier, the shade or Esc close it */
+.gv .dhd{display:none;grid-template-columns:30px 1fr 40px;align-items:center;gap:10px}
+.gv .dhd h3{font-size:19px;line-height:1.2;letter-spacing:-0.02em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .dhd.ps{grid-template-columns:1fr 40px}
+.gv .dhd .ib{width:40px;height:40px}
+.gv .dbd{flex:1;min-height:0;overflow:auto;padding:22px}
+.gv .dsave{display:none}
+/* what Agathos stands for, above the team photo (Josias, 18/12); the team's copy is pending, so it carries a tag */
+.gv .about{margin-bottom:14px}
+.gv .about .ptag{display:inline-block;margin-bottom:8px;padding:2px 8px;border:1px dashed #F7CE54;border-radius:6px;background:#FEF8E3;font-size:11.5px;font-weight:600;line-height:1.5;color:#1F2433;white-space:nowrap}
+.gv .about p{font-size:14px;line-height:1.55;color:#1F2433}
+.gv .dph{aspect-ratio:1200/770;border-radius:18px;overflow:hidden;background:#EAF5FE}
+.gv .dph img{width:100%;height:100%;object-fit:cover}
+.gv .tier{display:grid;grid-template-columns:22px 1fr;column-gap:12px;row-gap:5px;align-items:center;width:100%;padding:13px 16px;border:1.5px solid #C9D2E6;border-radius:18px;background:#FFFFFF;text-align:left;color:#1F2433;margin-top:10px;transition:border-color .2s,background .2s}
+.gv .tier:hover{border-color:#354FA2}
+.gv .tier.on{border-color:#354FA2;background:#F5FAFF;box-shadow:inset 0 0 0 1px #354FA2}
+.gv .ta{display:flex;align-items:center;gap:8px}
+.gv .ta b{font-size:19px;font-weight:700;letter-spacing:-0.02em;color:#1F2433;line-height:1.1;font-variant-numeric:lining-nums;white-space:nowrap}
+.gv .tl2{grid-column:2;font-size:13.5px;line-height:1.45;color:#646E85}
+.gv .tb{display:grid;grid-template-columns:22px 1fr;column-gap:12px;align-items:center;width:100%;grid-column:1 / 3;border:0;background:none;padding:0;text-align:left;color:#1F2433}
+.gv .tb b{font-size:16px;font-weight:600;color:#1F2433;white-space:nowrap}
+.gv .oin,.gv .oin2{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border:1.5px solid #354FA2;border-radius:14px;background:#FFFFFF;animation:gv-fade .18s ease-out}
+.gv .oin{grid-column:1 / 3;margin-top:5px}
+.gv .oin > span,.gv .oin2 > span{font-size:16px;font-weight:600;color:#646E85}
+.gv .oin input,.gv .oin2 input{flex:1;min-width:0;width:100%;border:0;outline:0;background:none;padding:0;font-family:inherit;font-size:18px;font-weight:700;color:#1F2433;font-variant-numeric:lining-nums tabular-nums}
+.gv .oin input::placeholder,.gv .oin2 input::placeholder{color:#9AA4B8;font-weight:500}
+.gv .why{display:none}
+
+/* changing step: the new content slides in from where it comes from (forward: the right, Back: the left);
+   the buttons rise in, and the Payment Method row and the tag fade in when they appear */
+@keyframes gv-stepf{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes gv-stepb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes gv-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gv .pmain.go-fwd > :not(.mproj){animation:gv-stepf .26s cubic-bezier(.2,.7,.2,1)}
+.gv .pmain.go-back > :not(.mproj){animation:gv-stepb .26s cubic-bezier(.2,.7,.2,1)}
+.gv .pside.go-fwd .acts > *,.gv .pside.go-back .acts > *{animation:gv-rise .26s ease-out}
+.gv .sum .pr,.gv .sum .tagl{animation:gv-fade .26s ease-out}
+
+.gv .claim{max-width:540px;margin:6px auto 0;text-align:center}
+.gv .cl-art{width:132px;margin:0 auto 18px}
+.gv .cl-box{background:#FEF8E3;border-radius:24px;padding:24px 26px}
+.gv .cl-box h3{font-size:23px;line-height:1.2;letter-spacing:-0.025em;font-weight:600;color:#1F2433;font-family:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif}
+.gv .cl-box p{margin-top:8px;font-size:15px;line-height:1.5;color:#1F2433}
+.gv .inf{display:grid;grid-template-columns:22px 1fr;gap:10px;text-align:left;margin-top:14px;padding:13px 16px;border-radius:16px;background:#EFF7FE;font-size:14.5px;line-height:1.5;color:#1F2433}
+.gv .inf b{font-weight:700;color:#354FA2}
+.gv .claim .acts{margin-top:20px}
+.gv .nl{list-style:none;margin:0 0 24px;padding:0}
+.gv .nl li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:14.5px;line-height:1.5;color:#1F2433}
+.gv .nl li + li{margin-top:12px;padding-top:12px;border-top:1px solid #E4EAF3}
+.gv .ni{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.gv .ni.b{background:#EAF5FE;color:#354FA2}
+.gv .ni.y{background:#FBE7A9;color:#1F2433}
+.gv .nl li > span:last-child{padding-top:4px}
+.gv .fd{display:block}
+.gv .fd + .fd{margin-top:20px}
+.gv .in{display:block;width:100%;height:58px;padding:0 18px;border:1.5px solid #C9D2E6;border-radius:18px;font-family:inherit;font-size:16px;font-weight:500;line-height:1.2;color:#1F2433;background:#FFFFFF;outline:0;transition:border-color .2s,box-shadow .2s}
+.gv .in:focus{border-color:#354FA2;box-shadow:0 0 0 4px #DFF0FE}
+.gv .in::placeholder{color:#9AA4B8;font-weight:400}
+.gv .help{display:block;margin-top:8px;font-size:13.5px;line-height:1.45;color:#646E85}
+.gv .cks{margin-top:22px}
+.gv .ck{display:grid;grid-template-columns:24px 1fr;gap:14px;align-items:start;padding:16px 18px;border:1.5px solid #E4EAF3;border-radius:18px;font-size:15px;line-height:1.45;color:#1F2433;cursor:pointer;background:#FFFFFF}
+.gv .ckw + .ckw{margin-top:10px}
+.gv .ck input{width:22px;height:22px;margin:0;accent-color:#354FA2}
+.gv .lead{font-size:15.5px;line-height:1.6;color:#1F2433;margin-bottom:22px}
+.gv .mproj{display:none}
+
+/* no payment page here: the last button says what production opens next */
+.gv .toast{position:fixed;left:50%;bottom:28px;z-index:40;padding:12px 18px;border-radius:999px;background:#1F2433;color:#FFFFFF;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;box-shadow:0 12px 30px rgba(8,13,44,0.3);opacity:0;transform:translate(-50%,12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.gv .toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- phone ---------- */
+.agx.m.gv{overflow:clip}
+.agx.m.gv .od{display:none}
+.agx.m.gv .om{display:block}
+.agx.m.gv .bk-hd{width:auto;margin:0 14px 0 18px;height:64px;justify-content:space-between}
+.agx.m.gv .bk-hd img{height:34px;margin:0}
+.agx.m.gv .bk-hd span{display:none}
+.agx.m.gv .bk-in{width:auto;margin:8px 18px 0}
+.agx.m.gv .bk-ph{width:auto;height:230px;border-radius:22px}
+.agx.m.gv .bk-t{font-size:30px;margin-top:18px}
+.agx.m.gv .stage{padding:12px 0 0}
+.agx.m.gv .pv{width:auto;margin:0 12px 12px;grid-template-columns:1fr;justify-content:stretch;gap:6px;font-size:12.5px;border-radius:18px;padding:8px 10px 8px 14px}
+.agx.m.gv .pv > b{display:none}
+.agx.m.gv .sw{height:28px;padding:0 9px;font-size:12px}
+.agx.m.gv .pvg{gap:6px}
+.agx.m.gv .pvg i{margin-right:auto}
+/* clip, not hidden: the bar at the bottom can then stick to the screen. A fade, not the desktop rise:
+   a transform on the panel would hold the sheets inside it instead of on the screen */
+.agx.m.gv .panel{width:auto;border-radius:24px 24px 0 0;overflow:clip;box-shadow:0 -10px 40px rgba(8,13,44,0.3);animation:gv-fade .4s ease-out both}
+.agx.m.gv .phd{height:64px;padding:0 12px 0 18px;grid-template-columns:0 minmax(0,1fr) 40px}
+.agx.m.gv .phd.hb{grid-template-columns:50px minmax(0,1fr) 40px;padding-left:12px}
+.agx.m.gv .phd h2{font-size:21px}
+.agx.m.gv .ib{width:40px;height:40px}
+.agx.m.gv .pbody{display:block}
+.agx.m.gv .pmain{padding:18px 18px 24px;min-height:520px}
+/* the project on every step, at the top */
+.agx.m.gv .mproj{display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;margin-bottom:20px}
+.agx.m.gv .mproj .th{width:76px;height:58px;border-radius:14px;overflow:hidden;background:#EAF5FE}
+.agx.m.gv .mproj .th img{width:100%;height:100%;object-fit:cover}
+.agx.m.gv .mproj .sname{margin-top:0;font-size:16.5px}
+.agx.m.gv .mproj .sby{margin-top:4px;font-size:13px}
+.agx.m.gv .mproj .sby img{width:20px;height:20px}
+/* the bar: Total Donation … S$105 on one line, the button(s) under it, stuck to the bottom of the screen; 24px under it */
+.agx.m.gv .pside{position:sticky;bottom:0;z-index:4;border-left:0;border-top:1px solid #E4EAF3;background:#FFFFFF;padding:12px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(53,79,162,0.08)}
+/* Claim Tax Deduction: the two buttons sit under its words; no total on this screen, as production */
+.agx.m.gv .pside.st-claim{display:none}
+.agx.m.gv .pside .sum{margin-top:0;border:0;padding:0;border-radius:0;background:none}
+.agx.m.gv .pside .sr,.agx.m.gv .pside .tagl,.agx.m.gv .pside .fine{display:none}
+.agx.m.gv .pside .st{border-top:0;margin-top:0;padding-top:0}
+.agx.m.gv .pside .st b{font-size:26px}
+.agx.m.gv .pside .st b.long{font-size:21px}
+.agx.m.gv .pside .st b.xl{font-size:18px}
+.agx.m.gv .pside .acts{margin-top:12px}
+/* a guest reads the note at the end of the form */
+.agx.m.gv .fine.inm{display:block;margin:18px 0 0}
+.agx.m.gv .blk + .blk{margin-top:22px}
+.agx.m.gv .segs{margin-bottom:20px}
+.agx.m.gv .seg{height:44px;font-size:15px}
+.agx.m.gv .amt{height:66px;padding:0 18px;border-radius:20px}
+.agx.m.gv .amt > span{font-size:22px}
+.agx.m.gv .amt input{font-size:28px}
+.agx.m.gv .note{font-size:13px;text-wrap:balance}
+.agx.m.gv .row{min-height:60px;padding:0 16px;border-radius:18px}
+.agx.m.gv .row > b{font-size:19px}
+.agx.m.gv .row.dash{border-style:dashed;justify-content:center;color:#354FA2;font-size:15px;font-weight:700}
+.agx.m.gv .opt{grid-template-columns:22px 24px minmax(0,1fr);min-height:64px;padding:10px 14px;border-radius:18px;column-gap:12px}
+/* the card logos go under the name, so the name keeps its line */
+.agx.m.gv .opt .lg{grid-column:3;text-align:left;margin-top:6px}
+.agx.m.gv .logos img{height:20px;width:29px}
+.agx.m.gv .logos img + img{margin-left:5px}
+.agx.m.gv .logos img.wide{height:17px;width:72px}
+/* sheets from the bottom of the screen: Love Gift (Save keeps the pick) and Select Payment Method */
+.agx.m.gv .dw{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;display:flex;flex-direction:column;justify-content:flex-end}
+.agx.m.gv .dsh{background:rgba(24,33,74,0.5)}
+.agx.m.gv .drw{position:relative;top:auto;right:auto;bottom:auto;width:100%;max-width:600px;max-height:calc(100% - 40px);margin:0 auto;border-left:0;border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(8,13,44,0.3);animation:gv-up .3s cubic-bezier(.2,.8,.2,1) both}
+.agx.m.gv .dw.out .drw{animation:gv-down .2s ease-in forwards}
+.agx.m.gv .dhd{display:grid;flex:none;padding:14px 12px 8px 18px}
+.agx.m.gv .dbd{padding:4px 18px 16px}
+.agx.m.gv .pys .dbd{padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+/* Save stays at the bottom of the sheet with 48px under it; the photo and the options scroll above it if they must */
+.agx.m.gv .dsave{display:block;flex:none;padding:12px 18px calc(48px + env(safe-area-inset-bottom));border-top:1px solid #E4EAF3;background:#FFFFFF}
+.agx.m.gv .dsave .btn{width:100%}
+.agx.m.gv .about{margin-bottom:12px}
+.agx.m.gv .about p{font-size:13.5px}
+/* phone: the tiers and Other Amount in a 2 × 2 grid, the amount and its % only */
+.agx.m.gv .tiers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.agx.m.gv .tier{margin-top:0;padding:12px;grid-template-columns:20px minmax(0,1fr);column-gap:10px;align-content:start}
+.agx.m.gv .tiers .dot{width:20px;height:20px}
+.agx.m.gv .tl2{display:none}
+.agx.m.gv .ta{flex-wrap:wrap;gap:2px 8px}
+.agx.m.gv .ta b{font-size:18px}
+.agx.m.gv .tb{grid-template-columns:20px 1fr;column-gap:10px}
+.agx.m.gv .tb b{font-size:14px}
+.agx.m.gv .oin2{height:52px;margin-top:10px}
+/* the line of the chosen tier, once, under the cards */
+.agx.m.gv .why{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:#FEF8E3;font-size:13.5px;line-height:1.45;color:#1F2433}
+.agx.m.gv .claim{margin-top:0}
+.agx.m.gv .cl-art{width:112px;margin-bottom:14px}
+.agx.m.gv .cl-box{padding:20px 18px;border-radius:22px}
+.agx.m.gv .cl-box h3{font-size:21px}
+/* steps: the totals at the top, as production */
+.agx.m.gv .recap{background:#F5FAFF;border:1px solid #E4EAF3;border-radius:20px;padding:13px 16px 14px;margin-bottom:20px}
+.agx.m.gv .recap .st span{font-size:14.5px}
+.agx.m.gv .recap .st b{font-size:22px}
+.agx.m.gv .recap .st b.long,.agx.m.gv .recap .st b.xl{font-size:18px}
+.agx.m.gv .recap .sr.hl b{color:#1F2433}
+.agx.m.gv .recap .sr.pm{margin-top:6px}
+.agx.m.gv .nl{margin-bottom:20px}
+.agx.m.gv .in{height:54px;border-radius:16px}
+.agx.m.gv .ck{padding:14px 14px;gap:12px;font-size:14.5px}
+.agx.m.gv .toast{font-size:12.5px;padding:11px 14px;bottom:auto;top:16px;transform:translate(-50%,-12px)}
+.agx.m.gv .toast.show{transform:translate(-50%,0)}
+/* small phones (320px): the tier cards keep the amount and its % on one line, and "Other Amount" on one line;
+   the Love Gift line keeps S$12,345.50 · Other · Change on one line */
+@media (max-width:360px){
+  .agx.m.gv .tiers{gap:6px}
+  .agx.m.gv .tier{grid-template-columns:16px minmax(0,1fr);column-gap:6px;padding:10px 9px}
+  .agx.m.gv .tiers .dot{width:16px;height:16px}
+  .agx.m.gv .tiers .dot i{width:8px;height:8px}
+  .agx.m.gv .tb{grid-template-columns:16px 1fr;column-gap:6px}
+  .agx.m.gv .ta{gap:2px 5px}
+  .agx.m.gv .ta b{font-size:15px}
+  .agx.m.gv .tier .pc{height:22px;padding:0 6px;font-size:11.5px}
+  .agx.m.gv .tb b{font-size:13px}
+  .agx.m.gv .lgrow{padding:0 14px;gap:8px}
+  .agx.m.gv .lgrow > b{font-size:17px}
+  .agx.m.gv .lgrow .pc{padding:0 8px}
+  .agx.m.gv .lgrow .chg{font-size:14px}
+}

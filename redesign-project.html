@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agathos redesign concept · Project</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<link rel="stylesheet" href="assets/redesign-cards.css">
+<link rel="stylesheet" href="assets/redesign-project.css">
+</head>
+<body class="rd">
+<div id="rd-app"></div>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;padding:24px">This concept page needs JavaScript to render.</p></noscript>
+
+<!-- Page markup. Template syntax is described at the top of assets/redesign.js. -->
+<script type="text/html" id="rd-page">
+<div class="agx">
+  <header class="hd">
+    <div class="hd-in">
+      <a class="logo" href="redesign.html"><img src="assets/img/redesign/agathos-logo.png" alt="agathos"></a>
+      <nav class="nav only-d" aria-label="Main">
+        <a href="redesign-support-a-cause.html">Support a Cause</a>
+        <a href="redesign-events.html">Join an Event</a>
+        <div class="dd">
+          <a class="ddt" href="#">About Us <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="ddm"><span>
+            <a href="#">Our Story</a>
+            <a href="#">Our Team</a>
+            <a href="#">Advisory Board</a>
+            <a href="#">How It Works</a>
+          </span></div>
+        </div>
+        <a href="#">News Highlights</a>
+        <a href="#">FAQ</a>
+      </nav>
+      <div class="hd-r">
+        <a class="lang only-d" href="#" aria-label="Language: English"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.600"/><path d="M3 12h18M12 3c2.600 2.400 3.900 5.400 3.900 9s-1.300 6.600-3.900 9c-2.600-2.400-3.900-5.400-3.900-9s1.300-6.600 3.900-9z" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></svg>EN</a>
+        <a class="btn btn-o btn-sm only-d" href="#"><svg class="plus" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8.5 1.5v14M1.5 8.5h14"/></svg>Create</a>
+        <a class="btn btn-p btn-sm" href="#">Log In / Sign Up</a>
+        <button class="burger" onClick="{{toggleMenu}}" aria-expanded="{{menuOpen}}" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+    <rd-if value="{{menuOpen}}">
+      <nav class="sheet" aria-label="Menu">
+        <a class="btn btn-o" href="#"><svg class="plus" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8.5 1.5v14M1.5 8.5h14"/></svg>Create</a>
+        <a href="redesign-support-a-cause.html">Support a Cause</a>
+        <a href="redesign-events.html">Join an Event</a>
+        <small>About Us</small>
+        <a class="sub2" href="#">Our Story</a>
+        <a class="sub2" href="#">Our Team</a>
+        <a class="sub2" href="#">Advisory Board</a>
+        <a class="sub2" href="#">How It Works</a>
+        <a href="#">News Highlights</a>
+        <a href="#">FAQ</a>
+      </nav>
+    </rd-if>
+  </header>
+
+  <div class="wrap" ref="{{stageRef}}">
+    <nav class="bc" aria-label="Breadcrumb"><a href="redesign.html">Home</a><span aria-hidden="true">&#8250;</span><a href="redesign-support-a-cause.html">Support a Cause</a><span aria-hidden="true">&#8250;</span><b>Nepal Flash Flood Relief Program</b></nav>
+    <div class="title">
+      <div class="l">
+        <div class="meta rise"><span class="cat"><img src="assets/img/redesign/causes/HUMANITARIAN.svg" alt="">Humanitarian</span><span class="tm tm-c"><img src="assets/img/redesign/badges/registered-charity.svg" alt="">Registered Charity</span><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>Rasuwa District, Nepal</span></div>
+        <h1 class="h1 rise r2">Nepal Flash Flood Relief Program</h1>
+        <div class="byline rise r3"><span class="org">N</span><span>by <a href="redesign-organisation.html?id=574">National Churches Fellowship of Nepal</a></span></div>
+      </div>
+      <div class="acts">
+        <a class="btn btn-o btn-sm" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h12v17l-6-4.500L6 21z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg>Bookmark</a>
+        <button class="btn btn-o btn-sm" onClick="{{openShare}}" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3.500M7.500 8L12 3.500 16.500 8M5 13v7h14v-7" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
+      </div>
+    </div>
+    <h2 class="srh" id="seasontop">Project seasons</h2>
+    <div class="srail" role="group" aria-labelledby="seasontop">
+      <div class="{{railCls}}"><div class="srt" style="{{railStyle}}">
+        <rd-for list="{{seasons}}" as="it">
+          <button class="{{it.cls}}" onClick="{{it.pick}}" aria-pressed="{{it.on}}"><i>{{it.n}}</i><span><b>{{it.name}}</b><small><em class="sd"></em>{{it.line}}</small></span></button>
+        </rd-for>
+      </div></div>
+      <span class="srb">
+        <button class="sra" onClick="{{railPrev}}" disabled="{{railAtStart}}" aria-label="Earlier seasons"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="sra" onClick="{{railNext}}" disabled="{{railAtEnd}}" aria-label="Later seasons"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </span>
+    </div>
+    <div class="cols">
+      <div class="lcol">
+        <div class="gal" onClick="{{openLb}}">
+          <img style="{{g0}}" src="assets/img/redesign/nepal-flood-town.jpg" alt="">
+          <img style="{{g1}}" src="assets/img/redesign/nepal-unloading.jpg" alt="">
+          <img style="{{g2}}" src="assets/img/redesign/nepal-distribution.jpg" alt="">
+          <img style="{{g3}}" class="p2" src="assets/img/redesign/nepal-handover-portrait.jpg" alt="">
+          <img style="{{g4}}" class="p1" src="assets/img/redesign/nepal-woman-relief.jpg" alt="">
+          <img style="{{g5}}" src="assets/img/redesign/nepal-box-handover.jpg" alt="">
+          <img style="{{g6}}" src="assets/img/redesign/nepal-relief-bags.jpg" alt="">
+          <img style="{{g7}}" src="assets/img/redesign/nepal-river-crossing.jpg" alt="">
+          <img style="{{g8}}" src="assets/img/redesign/nepal-roadside.jpg" alt="">
+          <img style="{{g9}}" src="assets/img/redesign/nepal-survey.jpg" alt="">
+          <div class="count"><span class="chip chip-d">Photo {{cur.n}} of {{cur.total}}</span></div>
+          <button class="gx" onClick="{{openLb}}" aria-label="View photos full screen" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <div class="arrows">
+            <button class="rb" onClick="{{prev}}" aria-label="Previous photo">&#8592;</button>
+            <button class="rb" onClick="{{next}}" aria-label="Next photo">&#8594;</button>
+          </div>
+        </div>
+        <rd-if value="{{cur.hasCap}}"><p class="cap">{{cur.caption}}</p></rd-if>
+        <div class="strip" role="group" aria-label="Photos in this season">
+          <button class="th" style="{{t0}}" onClick="{{pick0}}" aria-label="Photo: buildings along the river after the flood"><img src="assets/img/redesign/nepal-flood-town.jpg" alt=""></button>
+          <button class="th" style="{{t1}}" onClick="{{pick1}}" aria-label="Photo: volunteers unloading a truck"><img src="assets/img/redesign/nepal-unloading.jpg" alt=""></button>
+          <button class="th" style="{{t2}}" onClick="{{pick2}}" aria-label="Photo: food sacks at a village distribution"><img src="assets/img/redesign/nepal-distribution.jpg" alt=""></button>
+          <button class="th" style="{{t3}}" onClick="{{pick3}}" aria-label="Photo: handover day"><img src="assets/img/redesign/nepal-handover-portrait.jpg" alt=""></button>
+          <button class="th" style="{{t4}}" onClick="{{pick4}}" aria-label="Photo: a woman carrying relief home"><img src="assets/img/redesign/nepal-woman-relief.jpg" alt=""></button>
+          <button class="th" style="{{t5}}" onClick="{{pick5}}" aria-label="Photo: a box of food changes hands"><img src="assets/img/redesign/nepal-box-handover.jpg" alt=""></button>
+          <button class="th" style="{{t6}}" onClick="{{pick6}}" aria-label="Photo: relief bags laid out"><img src="assets/img/redesign/nepal-relief-bags.jpg" alt=""></button>
+          <button class="th" style="{{t7}}" onClick="{{pick7}}" aria-label="Photo: crossing the river by cable"><img src="assets/img/redesign/nepal-river-crossing.jpg" alt=""></button>
+          <button class="th" style="{{t8}}" onClick="{{pick8}}" aria-label="Photo: roadside distribution"><img src="assets/img/redesign/nepal-roadside.jpg" alt=""></button>
+          <button class="th" style="{{t9}}" onClick="{{pick9}}" aria-label="Photo: looking over the flooded area"><img src="assets/img/redesign/nepal-survey.jpg" alt=""></button>
+        </div>
+        <div class="ptabs utabs" role="tablist" aria-label="Sections of this project">
+          <rd-for list="{{ptabs}}" as="tb">
+            <button class="ptab utab" type="button" role="tab" aria-selected="{{tb.on}}" onClick="{{tb.pick}}">{{tb.label}}</button>
+          </rd-for>
+        </div>
+        <div class="pane">
+        <rd-if value="{{isT0}}">
+          <section class="pb">
+            <h3>Introduction</h3>
+            <div class="rt">
+              <p style="text-align: justify;">On the morning of 26 August 2026, a massive flash flood struck Nepal in the Rasuwa district and travelled downstream through the Bhote Koshi–Trishuli river system into Nuwakot and neighboring districts. Hundreds remain missing, including dozens of foreign nationals, and many families have lost loved ones, homes, and livelihoods</p>
+              <p style="text-align: justify;"><strong>NCFN's Rasuwa-Bhotekoshi Relief Program&nbsp;</strong>will provide emergency relief and early-recovery support to flood-affected households and church communities in Rasuwa, Nuwakot and Dhading districts, working through NCF Nepal's local church networks and other partners to ensure aid reaches families directly, transparently, and without unncessary delay.&nbsp;</p>
+            </div>
+          </section>
+          <section class="pb">
+            <h3>Background &amp; Context</h3>
+            <div class="rt">
+              <p style="text-align: justify;">Preliminary investigations indicate the disaster began when part of a high-altitude glacier near Langtang Lirung collapsed, triggering an avalanche of ice, rock, and debris that entered the Lhende Khola and generated a powerful flood destroying settlements, roads, bridges, hydropower facilities, and other essential infrastructure.&nbsp;</p>
+              <p style="text-align: justify;">As rescue operations and damage assessments continue, casualty figures remain subject to change. This disaster underscores Nepal's growing vulnerability to cascading Himalayan hazards and the urgent need for glacier monitoring, boundary early-warning systems, and climate-resilient infrastructure.&nbsp;</p>
+            </div>
+          </section>
+          <section class="pb">
+            <h3>Scope &amp; Activities</h3>
+            <div class="rt">
+              <h4><u><strong>Core Activities:</strong></u></h4>
+              <ul>
+              <li><p><strong>Emergency Food Distribution: </strong>Provision of ready-to-eat meals and essential food supplies to displaced households in shelters and localised communities&nbsp;</p>
+              </li>
+              <li><p><strong>Shelter and Non-Food Relief Items: </strong>Provision of tents, blankets, mattresses, warm clothing, and essential kitchen and cooking sets to displaced households.&nbsp;</p>
+              </li>
+              <li><p><strong>Water, sanitation and hygiene (WASH) support:</strong> Safe Drinking Water: Provision and distribution of household water filters to displaced and affected families to ensure access to safe drinking water and reduce the risk of waterborne diseases.&nbsp;</p>
+              </li>
+              <li><p><strong>First Aid Support:</strong> Provision of first-aid kits to displaced and affected families for immediate basic medical needs.</p>
+              </li>
+              <li><p><strong>Shelter and Facility Rehabilitation:</strong> Construction of temporary shelters and repair of damaged church and community facilities to provide safe spaces for worship, community services, and temporary shelter.&nbsp;</p>
+              </li>
+              <li><p><strong>Transitional Shelter and Early Recovery Assistance:</strong> Materials and support to help families move from emergency shelters toward safe, temporary, and evemntually permanent housing.&nbsp;</p>
+              </li>
+              </ul>
+              <h4><u>Target Beneficiaries:</u></h4>
+              <p>The program will support flood-affected families in Rasuwa, Nuwakot, and Dhading, especially those who have lost their homes, family members, or livelihoods. Priority will be given to families staying in temporary shelters or community buildings, as well as women, children, older people, and people with disabilities.</p>
+              <p>Support will be provided to affected families regardless of their religious background. NCF Nepal will work through its local church network to identify needs, verify beneficiaries, and distribute assistance fairly and transparently to the wider communities they serve.</p>
+            </div>
+          </section>
+          <section class="pb">
+            <h3>Breakdowns</h3>
+            <div class="rt">
+              <p>Funds will support a two-phase response:</p>
+              <p><strong>1. Immediate Relief:</strong> Food, safe drinking water, hygiene and first-aid supplies, clothing, bedding, CGI sheets, tarpaulins, and other essential items for affected families.</p>
+              <p><strong>2. Recovery &amp; Rebuilding:</strong> Livelihood support for farming, agriculture, livestock, and income-generating activities; construction of simple three-room houses for families who lost their homes; and counselling and pastoral care.</p>
+              <p>Funds will be prioritized based on verified needs and vulnerability. Additional funds will support more affected families and other verified recovery needs. If the target is not reached, available funds will be prioritized for the most vulnerable households. All funds will be used transparently and accounted for.</p>
+            </div>
+          </section>
+        </rd-if>
+        <rd-if value="{{isT1}}">
+          <section class="pb">
+            <h3>Message Board</h3>
+            <div class="lst">
+              <div class="li"><span class="ic"><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14 c0 -4 3 -6 7 -6 l24 0 c4 0 7 2 7 6 l0 18 c0 4 -3 6 -7 6 l-14 0 l-9 9 l1 -9 l-2 0 c-4 0 -7 -2 -7 -6 z" fill="#5FB5F9" stroke="none"/><path d="M8 12 c0 -4 3 -6 7 -6 l25 -1 c4 0 7 2 7 6 l0 19 c0 4 -3 6 -7 6 l-14 0 l-10 10 l1 -10 l-2 0 c-4 0 -7 -2 -7 -6 z"/><path d="M19 17 l16 0 M19 25 l10 0" stroke-width="2.2"/></svg></span><div><b>A supporter</b><p>Praying for every family in Rasuwa, and for the teams carrying relief up the valley.</p><small>10 Nov 2026</small></div></div>
+              <div class="li"><span class="ic"><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14 c0 -4 3 -6 7 -6 l24 0 c4 0 7 2 7 6 l0 18 c0 4 -3 6 -7 6 l-14 0 l-9 9 l1 -9 l-2 0 c-4 0 -7 -2 -7 -6 z" fill="#5FB5F9" stroke="none"/><path d="M8 12 c0 -4 3 -6 7 -6 l25 -1 c4 0 7 2 7 6 l0 19 c0 4 -3 6 -7 6 l-14 0 l-10 10 l1 -10 l-2 0 c-4 0 -7 -2 -7 -6 z"/><path d="M19 17 l16 0 M19 25 l10 0" stroke-width="2.2"/></svg></span><div><b>A supporter</b><p>Thank you for showing where the help goes. Standing with you.</p><small>21 Oct 2026</small></div></div>
+              <div class="li"><span class="ic"><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14 c0 -4 3 -6 7 -6 l24 0 c4 0 7 2 7 6 l0 18 c0 4 -3 6 -7 6 l-14 0 l-9 9 l1 -9 l-2 0 c-4 0 -7 -2 -7 -6 z" fill="#5FB5F9" stroke="none"/><path d="M8 12 c0 -4 3 -6 7 -6 l25 -1 c4 0 7 2 7 6 l0 19 c0 4 -3 6 -7 6 l-14 0 l-10 10 l1 -10 l-2 0 c-4 0 -7 -2 -7 -6 z"/><path d="M19 17 l16 0 M19 25 l10 0" stroke-width="2.2"/></svg></span><div><b>A supporter</b><p>May the churches there be a shelter for many this winter.</p><small>14 Oct 2026</small></div></div>
+            </div>
+            <div class="bw"><a class="btn btn-p" href="#">Leave a message</a></div>
+          </section>
+        </rd-if>
+        <rd-if value="{{isT2}}">
+          <section class="pb">
+            <h3>Updates</h3>
+            <div class="lst">
+              <div class="li"><img src="assets/img/redesign/nepal-relief-bags.jpg" alt=""><div><b>Relief bags packed and counted</b><p>Bags are laid out and counted before each distribution, so every household on the list receives one.</p><small>National Churches Fellowship of Nepal · Season 1</small></div></div>
+              <div class="li"><img src="assets/img/redesign/nepal-river-crossing.jpg" alt=""><div><b>Crossing the river by cable</b><p>Where the bridge is gone, teams carry supplies across the river by cable.</p><small>National Churches Fellowship of Nepal · Season 1</small></div></div>
+            </div>
+          </section>
+        </rd-if>
+        <rd-if value="{{isT3}}">
+          <section class="pb">
+            <h3>Contributions</h3>
+            <p>65 contributions so far, S$17,417 raised of S$74,000.</p>
+            <div class="lst">
+              <div class="li"><span class="ic"><i class="av">E</i></span><div><b>esther.goh</b><small>10 Nov 2026</small></div><span class="amt">S$30</span></div>
+              <div class="li"><span class="ic"><i class="av">M</i></span><div><b>marcuslee</b><small>21 Oct 2026</small></div><span class="amt">S$30</span></div>
+              <div class="li"><span class="ic"><i class="av">P</i></span><div><b>priya_nair</b><small>14 Oct 2026</small></div><span class="amt">S$100</span></div>
+            </div>
+            <div class="bw"><a class="btn btn-o btn-sm" href="#">Show More</a></div>
+          </section>
+        </rd-if>
+        </div>
+      </div>
+      <div class="rcol">
+      <aside class="right">
+        <rd-if value="{{isOpen}}">
+          <div class="card give">
+            <div class="w"><span class="chip chip-g">Season 1 · Open now</span></div>
+            <div class="amount"><span class="num">S$17,417</span><span>raised of S$74,000</span></div>
+            <div class="bar"><i style="width: 23.5%"></i></div>
+            <div class="trio">
+              <div><b>65</b><small>contributions</small></div>
+              <div><b>262</b><small>days to go</small></div>
+              <div><b>23.5%</b><small>of S$74,000</small></div>
+            </div>
+            <a class="btn btn-p" href="redesign-donate.html">Give now</a>
+            <div class="bdn">
+              <button class="bdt" onClick="{{toggleBd}}" aria-expanded="{{bdOpen}}" aria-controls="bd-panel"><span>Breakdown of total raised</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button>
+              <rd-if value="{{bdOpen}}">
+                <div class="bdp" id="bd-panel">
+                  <div><small>Online</small><b>S$17,417</b></div>
+                  <div><small>Offline</small><b>S$0</b></div>
+                </div>
+              </rd-if>
+            </div>
+          </div>
+        </rd-if>
+        <rd-if value="{{notOpen}}">
+          <div class="card give">
+            <div class="w"><span class="chip chip-y">Season {{sel.n}} · Not open yet</span></div>
+            <h3>{{sel.when}}</h3>
+            <p class="lead">{{sel.lead}}</p>
+            <div class="pad">
+              <button class="{{notifyCls}}" onClick="{{toggleNotify}}" aria-pressed="{{notify}}">{{notifyLabel}}</button>
+              <a class="btn btn-o" href="redesign-donate.html">Give to Season 1 now</a>
+            </div>
+            <span class="note">{{notifyNote}}</span>
+          </div>
+        </rd-if>
+        <div class="trust">
+          <span class="ic"><svg class="dl" viewBox="0 0 56 56" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 8 l19 7 l-1 16 c-1 12 -8 19 -18 23 c-10 -4 -17 -12 -17 -24 l0 -15 z" fill="#F7CE54" stroke="none"/><path d="M27 5 l20 7 l-1 17 c-1 12 -8 19 -19 23 c-10 -4 -17 -11 -17 -24 l1 -16 z"/><path d="M19 27 l6 7 l12 -14" stroke-width="3"/></svg></span>
+          <div>
+            <b>Our Giving Guarantee</b>
+            <small>If fraud is proven, we will return your donation, no questions asked. Protected for 12 months.</small>
+            <a href="#">Learn more</a>
+          </div>
+        </div>
+      </aside>
+      <aside class="right r2">
+        <div class="recent">
+          <h4 class="side-h">Recent Donations</h4>
+          <div class="r"><i class="av">E</i><span>esther.goh<small>10 Nov 2026</small></span><b>S$30</b></div>
+          <div class="r"><i class="av">M</i><span>marcuslee<small>21 Oct 2026</small></span><b>S$30</b></div>
+          <div class="r"><i class="av">P</i><span>priya_nair<small>14 Oct 2026</small></span><b>S$100</b></div>
+          <div class="bw"><a class="btn btn-o btn-sm" href="#">Show More</a></div>
+        </div>
+        <div class="who">
+          <div class="hrow"><h4 class="side-h">Who We Are</h4><span class="art"><svg class="dl" viewBox="0 0 190 120" fill="none" stroke="#354FA2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27.0 90.0 c1.0 -17.0 6.0 -25.0 15.0 -25.0 c9.0 0.0 14.0 8.0 15.0 25.0 z" fill="#5FB5F9" stroke="none"/><path d="M25.0 88.0 c0.5 -16.0 5.5 -24.0 15.0 -24.0 s14.0 8.0 15.5 24.5"/><circle cx="42.0" cy="49.0" r="10.0" fill="#FFFFFF" stroke="none"/><path d="M31.0 47.0 c0.5 -7.0 5.0 -11.0 10.0 -10.5 c6.0 0.5 9.5 5.0 9.0 11.0 c-0.5 6.0 -5.0 10.0 -10.5 9.5"/><path d="M39.5 57.5 c-4.0 0.0 -8.0 -4.0 -8.5 -10.5"/><path d="M36.5 50.0 c2.0 2.6 5.5 2.6 7.5 0.0" stroke-width="2"/><path d="M53.0 72.0 c8.0 -4.0 12.0 -12.0 12.0 -20.0"/><path d="M28.0 73.0 c-6.0 3.0 -9.0 8.0 -9.0 14.0"/><path d="M81.0 86.6 c1.1 -19.5 6.9 -28.7 17.2 -28.7 c10.3 0.0 16.1 9.2 17.2 28.7 z" fill="#F7CE54" stroke="none"/><path d="M78.8 84.3 c0.6 -18.4 6.3 -27.6 17.2 -27.6 s16.1 9.2 17.8 28.2"/><circle cx="98.3" cy="39.5" r="11.5" fill="#FFFFFF" stroke="none"/><path d="M85.7 37.1 c0.6 -8.0 5.8 -12.6 11.5 -12.1 c6.9 0.6 10.9 5.8 10.3 12.6 c-0.6 6.9 -5.8 11.5 -12.1 10.9"/><path d="M95.4 49.2 c-4.6 0.0 -9.2 -4.6 -9.8 -12.1"/><path d="M92.0 40.6 c2.3 3.0 6.3 3.0 8.6 0.0" stroke-width="2"/><path d="M82.2 65.9 c-8.0 -5.8 -11.5 -12.6 -12.6 -20.7"/><path d="M111.0 65.9 c8.0 -5.8 11.5 -12.6 12.6 -20.7"/><path d="M139.0 90.0 c1.0 -17.0 6.0 -25.0 15.0 -25.0 c9.0 0.0 14.0 8.0 15.0 25.0 z" fill="#FFFFFF" stroke="none"/><path d="M137.0 88.0 c0.5 -16.0 5.5 -24.0 15.0 -24.0 s14.0 8.0 15.5 24.5"/><circle cx="154.0" cy="49.0" r="10.0" fill="#F7CE54" stroke="none"/><path d="M143.0 47.0 c0.5 -7.0 5.0 -11.0 10.0 -10.5 c6.0 0.5 9.5 5.0 9.0 11.0 c-0.5 6.0 -5.0 10.0 -10.5 9.5"/><path d="M151.5 57.5 c-4.0 0.0 -8.0 -4.0 -8.5 -10.5"/><path d="M148.5 50.0 c2.0 2.6 5.5 2.6 7.5 0.0" stroke-width="2"/><path d="M140.0 72.0 c-7.0 -5.0 -10.0 -11.0 -11.0 -18.0"/><path d="M165.0 72.0 c7.0 -5.0 10.0 -11.0 11.0 -18.0"/><path d="M10 112 c40 -5 80 3 120 -1 s40 -3 54 0" stroke-width="2.2"/><path d="M120.0 16.0 l-4.8 -7.2 M127.2 13.6 l0.8 -8.8 M133.6 17.6 l6.4 -5.6"/></svg></span></div>
+          <a class="oh" href="redesign-organisation.html?id=574"><i>N</i><b>National Churches Fellowship of Nepal</b></a>
+          <p class="wtx">National Churches Fellowship of Nepal (NCFN) is a church based coalition of indigenous churches established on 7th, January 1960 (23rd Paush 2017) as a first pioneer fellowship, having only a handful of believers then, but now it has member churches well scattered all over Nepal. The main objectives of NCFN is to strengthen the local churches, make efforts to maintain spiritual unity among its member churches in particular and with other evangelical church groups and with denominations in general. The activities of NCFN include theological education, leadership seminar, conferences, evangelism and church planting, community development and social concerns. Now there are about 6,000 churches in this fellowship. NCFN churches are situated in different parts of Nepal. NCFN has been oldest, largest, and strongest church alliance of Nepal since 1960. There are 15,00,000 to 20,00,000 believers throughout the country. 
+Objectivies
+●	To maintain the unity among diversity.
+●	To strengthen its members with sound theological teaching.
+●	To build the leaders for the growing churches in Nepal.
+●	To help to develop indigenous churches &amp; community through holistic service. 
+
+Social service Activities: Our organization works to support the development of communities, especially people who are disadvantaged and vulnerable. We help individuals and families improve their livelihoods by providing skills training and livelihood support so they can become more self-reliant. We also support children from low-income families through scholarships and educational assistance.
+When disasters occur, we provide relief materials and support affected families with rehabilitation and reconstruction activities to help them recover and rebuild their lives. Through these efforts, we aim to reduce poverty and vulnerability, create better opportunities for people, and help communities become stronger, more resilient, and sustainable.
+</p>
+          <button class="wmore" onClick="{{openWho}}" aria-haspopup="dialog">Read more</button>
+          <div class="slks">
+            <a class="slk" href="https://www.facebook.com/ncfnepals" target="_blank" rel="noreferrer" title="www.facebook.com"><span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="sl">www.facebook.com</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="ext"><path d="M8 16L16 8M10 8h6v6"/></svg></a>
+          </div>
+        </div>
+      </aside>
+      </div>
+    </div>
+    <section class="blk">
+          <h2 class="h2">One page, <span class="mark">every season<svg class="ul" viewBox="0 0 200 16" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M4 9.5 C 32 3.5, 58 12.5, 96 7.5 S 160 3.5, 196 8.5" stroke="#F7CE54" stroke-width="6" stroke-linecap="round"/><path d="M22 13.5 C 60 10, 110 13.5, 172 11" stroke="#F7CE54" stroke-width="2.4" stroke-linecap="round"/></svg></span></h2>
+          <p class="sub">The link, the story and the supporters stay. Only the season changes, so a project can run for years without starting a new page from zero.</p>
+          <div class="card tl">
+            <a class="tlr" href="#seasontop" onClick="{{ps1}}" style="{{row1}}">
+              <span class="tli"><img src="assets/img/redesign/nepal-relief-bags.jpg" alt=""><i>1</i></span>
+              <span class="tlx"><b>Season 1 · Immediate relief</b><small>August to December 2026. Food, shelter kits, water filters, first aid.</small></span>
+              <span class="tlm"><span class="chip chip-g">Open now</span><small>S$17,417 raised · 65 gifts</small></span>
+            </a>
+            <a class="tlr" href="#seasontop" onClick="{{ps2}}" style="{{row2}}">
+              <span class="tli"><img src="assets/img/redesign/nepal-flood-town.jpg" alt=""><i>2</i></span>
+              <span class="tlx"><b>Season 2 · Recovery and rebuilding</b><small>Shelter repair and transitional shelter for families still displaced.</small></span>
+              <span class="tlm"><span class="chip chip-y">Opens January 2027</span><small>65 supporters carry over</small></span>
+            </a>
+            <a class="tlr" href="#seasontop" onClick="{{ps3}}" style="{{row3}}">
+              <span class="tli"><img src="assets/img/redesign/nepal-woman-relief.jpg" alt=""><i>3</i></span>
+              <span class="tlx"><b>Season 3 · Safe water for every village</b><small>Repairing village water sources so filters are no longer needed.</small></span>
+              <span class="tlm"><span class="chip chip-s">Planned</span><small>Mid 2027</small></span>
+            </a>
+            <a class="tlr" href="#seasontop" onClick="{{ps4}}" style="{{row4}}">
+              <span class="tli"><img src="assets/img/redesign/nepal-survey.jpg" alt=""><i>4</i></span>
+              <span class="tlx"><b>Season 4 · Back to school</b><small>Classrooms and school supplies in the flood valleys.</small></span>
+              <span class="tlm"><span class="chip chip-s">Planned</span><small>Late 2027</small></span>
+            </a>
+            <a class="tlr" href="#seasontop" onClick="{{ps5}}" style="{{row5}}">
+              <span class="tli"><img src="assets/img/redesign/nepal-roadside.jpg" alt=""><i>5</i></span>
+              <span class="tlx"><b>Season 5 · Livelihoods</b><small>Seeds, tools and livestock so families can earn again.</small></span>
+              <span class="tlm"><span class="chip chip-s">Planned</span><small>2028</small></span>
+            </a>
+            <a class="tlr" href="#seasontop" onClick="{{ps6}}" style="{{row6}}">
+              <span class="tli"><img src="assets/img/redesign/nepal-river-crossing.jpg" alt=""><i>6</i></span>
+              <span class="tlx"><b>Season 6 · Ready for the next monsoon</b><small>Early warning and safer river crossings.</small></span>
+              <span class="tlm"><span class="chip chip-s">Planned</span><small>2028</small></span>
+            </a>
+            <button class="tlmore" onClick="{{toggleAll}}" aria-expanded="{{all}}">{{allLabel}}</button>
+          </div>
+    </section>
+    <section class="blk sim">
+      <div class="simh">
+        <h2 class="h2">Similar <span class="mark">Projects<svg class="ul" viewBox="0 0 200 16" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M4 9.5 C 32 3.5, 58 12.5, 96 7.5 S 160 3.5, 196 8.5" stroke="#F7CE54" stroke-width="6" stroke-linecap="round"/><path d="M22 13.5 C 60 10, 110 13.5, 172 11" stroke="#F7CE54" stroke-width="2.4" stroke-linecap="round"/></svg></span></h2>
+        <a class="btn btn-o" href="#">See More <span aria-hidden="true">&#8594;</span></a>
+      </div>
+      <div class="simg">
+        <rd-for list="{{similar}}" as="p">
+          <a class="card lift pcard" href="{{p.href}}">
+            <span class="{{p.phCls}}"><rd-if value="{{p.img}}"><img src="{{p.img}}" alt="" loading="lazy"></rd-if><rd-if value="{{p.hasBadge}}"><span class="pbadge"><rd-if value="{{p.tax}}"><span class="chip chip-tax">Tax-deductible</span></rd-if><rd-if value="{{p.done}}"><span class="chip chip-done">Completed</span></rd-if></span></rd-if></span>
+            <span class="pb">
+              <span class="meta"><rd-if value="{{p.cause}}"><span class="cat"><rd-if value="{{p.causeIcon}}"><img src="{{p.causeIcon}}" alt=""></rd-if>{{p.cause}}</span></rd-if><span class="loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21.500s-7-6.300-7-11.800a7 7 0 0 1 14 0c0 5.500-7 11.800-7 11.800z" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/><circle cx="12" cy="9.700" r="2.400" stroke="currentColor" stroke-width="2.200"/></svg>{{p.country}}</span></span>
+              <b class="pn">{{p.title}}</b>
+              <span class="pby"><rd-if value="{{p.logo}}"><img src="{{p.logo}}" alt=""></rd-if><rd-if value="{{p.noLogo}}"><i>{{p.initials}}</i></rd-if><span>by {{p.by}}</span></span>
+              <rd-if value="{{p.hasTrust}}"><span class="ptrust"><rd-for list="{{p.trust}}" as="t"><span class="{{t.cls}}"><img src="{{t.icon}}" alt="">{{t.label}}</span></rd-for></span></rd-if>
+              <rd-if value="{{p.hasFoot}}"><span class="pfoot"><rd-if value="{{p.showAmt}}"><span class="pcr"><b class="num">{{p.amt}}</b><span>{{p.amtSub}}</span></span></rd-if><rd-if value="{{p.btn}}"><span class="btn btn-o btn-sm pbtn">{{p.btn}}</span></rd-if></span></rd-if>
+            </span>
+          </a>
+        </rd-for>
+      </div>
+    </section>
+  </div>
+  <footer class="ft">
+    <div class="wrap ft-in">
+      <div class="ft-b">
+        <span class="logo"><img src="assets/img/redesign/agathos-logo.png" alt="agathos"></span>
+        <div class="soc">
+          <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5" stroke="#354FA2" stroke-width="1.800"/><circle cx="12" cy="12" r="4" stroke="#354FA2" stroke-width="1.800"/><circle cx="17" cy="7" r="1.200" fill="#354FA2"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 8.500V7c0-0.800 0.400-1.200 1.200-1.200H17V2.500h-2.600C11.800 2.500 10.500 4.100 10.500 6.500v2H8V12h2.500v9.500H14V12h2.600l0.400-3.500z" fill="#354FA2"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5.500" cy="5.500" r="2" fill="#354FA2"/><rect x="3.800" y="9" width="3.400" height="11.500" fill="#354FA2"/><path d="M10 9h3.200v1.600c0.700-1.200 2-1.900 3.600-1.900 2.800 0 4.200 1.700 4.200 4.700v7.100h-3.400v-6.400c0-1.600-0.600-2.400-1.900-2.400-1.400 0-2.300 1-2.300 2.700v6.100H10z" fill="#354FA2"/></svg></a>
+        </div>
+        <span class="mail">hello@agathos.be</span>
+      </div>
+      <div class="ft-c"><b>Get Started</b><a href="#">Host an Event</a><a href="#">Register an Organization</a></div>
+      <div class="ft-c"><b>Connect &amp; Explore</b><a href="redesign-support-a-cause.html">Support a Cause</a><a href="redesign-events.html">Join an Event</a><a href="redesign-organisation.html">View Organizations</a></div>
+      <div class="ft-c"><b>About Us</b><a href="#">Our Story</a><a href="#">Our Team</a><a href="#">Advisory Board</a><a href="#">How It Works</a></div>
+    </div>
+    <div class="wrap ft-x"><span><a href="#">Terms of Service</a><a href="#">Privacy Policy</a></span><span>© 2023 Agathos Investments Pte Ltd</span></div>
+  </footer>
+
+  <rd-if value="{{lbOpen}}">
+    <div class="lb" role="dialog" aria-modal="true" aria-label="Photos of this project" onClick="{{lbBg}}">
+      <div class="lb-top"><span class="lb-n">{{lb.n}} / {{lb.total}}</span><button class="lb-x" onClick="{{lbClose}}" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="lb-stage">
+        <button class="lb-a" onClick="{{lbPrev}}" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <img class="lb-img" src="{{lb.src}}" alt="{{lb.alt}}">
+        <button class="lb-a" onClick="{{lbNext}}" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <rd-if value="{{lb.hasCap}}"><p class="lb-cap">{{lb.cap}}</p></rd-if>
+      <div class="lb-th" role="group" aria-label="All photos">
+        <rd-for list="{{lbThumbs}}" as="t">
+          <button class="{{t.cls}}" onClick="{{t.pick}}" aria-label="{{t.label}}" aria-current="{{t.cur}}"><img src="{{t.src}}" alt=""></button>
+        </rd-for>
+      </div>
+    </div>
+  </rd-if>
+  <rd-if value="{{shareOpen}}">
+    <div class="pm-bg" onClick="{{closeShareBg}}">
+      <div class="pm sh" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+        <div class="pm-h"><h2 id="sh-t">Share</h2><button class="pm-x" onClick="{{closeShare}}" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="sh-p"><img src="assets/img/redesign/nepal-flood-town.jpg" alt=""><div><b>Nepal Flash Flood Relief Program</b><span class="sh-by">by <i>N</i><span>National Churches Fellowship of Nepal</span></span></div></div>
+        <div class="sh-l"><span class="sh-u">https://agathos.be/projects-template/Nepal-Flash-Flood-Relief-Program-102475</span><button class="{{copyCls}}" onClick="{{copy}}"><rd-if value="{{copied}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></rd-if><rd-if value="{{notCopied}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></rd-if>{{copyLabel}}</button></div>
+        <div class="sh-q"><img src="assets/img/redesign/share/qr-nepal.png" alt="QR code for the link above"></div>
+        <div class="sh-s"><a class="btn btn-o" href="assets/img/redesign/share/qr-nepal.png" download="QRCode-Nepal Flash Flood Relief Program .png"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>Save QR Code</a></div>
+        <div class="sh-n">
+          <a class="sn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fagathos.be%2Fprojects-template%2FNepal-Flash-Flood-Relief-Program-102475&amp;quote=Nepal%20Flash%20Flood%20Relief%20Program%20&amp;hashtag=%23agathos" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><img src="assets/img/redesign/social/share-facebook.png" alt=""></a>
+          <a class="sn" href="https://api.whatsapp.com/send?text=https%3A%2F%2Fagathos.be%2Fprojects-template%2FNepal-Flash-Flood-Relief-Program-102475" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><img src="assets/img/redesign/social/share-whatsapp.svg" alt=""></a>
+        </div>
+      </div>
+    </div>
+  </rd-if>
+  <rd-if value="{{whoOpen}}">
+    <div class="pm-bg" onClick="{{closeWhoBg}}">
+      <div class="pm who-m" role="dialog" aria-modal="true" aria-labelledby="who-t">
+        <div class="pm-h"><h2 id="who-t">Who We Are</h2><button class="pm-x" onClick="{{closeWho}}" aria-label="Close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div class="pm-org"><i>N</i><b>National Churches Fellowship of Nepal</b></div>
+        <p class="pm-tx">National Churches Fellowship of Nepal (NCFN) is a church based coalition of indigenous churches established on 7th, January 1960 (23rd Paush 2017) as a first pioneer fellowship, having only a handful of believers then, but now it has member churches well scattered all over Nepal. The main objectives of NCFN is to strengthen the local churches, make efforts to maintain spiritual unity among its member churches in particular and with other evangelical church groups and with denominations in general. The activities of NCFN include theological education, leadership seminar, conferences, evangelism and church planting, community development and social concerns. Now there are about 6,000 churches in this fellowship. NCFN churches are situated in different parts of Nepal. NCFN has been oldest, largest, and strongest church alliance of Nepal since 1960. There are 15,00,000 to 20,00,000 believers throughout the country. 
+Objectivies
+●	To maintain the unity among diversity.
+●	To strengthen its members with sound theological teaching.
+●	To build the leaders for the growing churches in Nepal.
+●	To help to develop indigenous churches &amp; community through holistic service. 
+
+Social service Activities: Our organization works to support the development of communities, especially people who are disadvantaged and vulnerable. We help individuals and families improve their livelihoods by providing skills training and livelihood support so they can become more self-reliant. We also support children from low-income families through scholarships and educational assistance.
+When disasters occur, we provide relief materials and support affected families with rehabilitation and reconstruction activities to help them recover and rebuild their lives. Through these efforts, we aim to reduce poverty and vulnerability, create better opportunities for people, and help communities become stronger, more resilient, and sustainable.
+</p>
+      </div>
+    </div>
+  </rd-if>
+</div>
+</script>
+
+<script src="assets/redesign.js"></script>
+<script src="assets/redesign-sac-data.js"></script>
+<script src="assets/redesign-cards.js"></script>
+<script src="assets/redesign-project.js"></script>
+</body>
+</html>

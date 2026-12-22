@@ -1,0 +1,158 @@
+/* Agathos redesign concept: Project page logic.
+   Markup lives in redesign-project.html (template #rd-page). Runtime: assets/redesign.js.
+   Photo order and captions, the share link, the online and offline totals and the Who We Are text
+   are the live values of agathos.be/projects/Nepal-Flash-Flood-Relief-Program-102475 (21/12/2026). */
+(function () {
+  'use strict';
+
+  const IMG = 'assets/img/redesign/';
+  /* Similar Projects: the same three, drawn from the live list with the shared card. */
+  const SIMILAR = [110603, 69302, 94504];
+  const SHARE_URL = 'https://agathos.be/projects-template/Nepal-Flash-Flood-Relief-Program-102475';
+  /* Live photoIndex 0-9. Only the last photo has a caption on the live page. */
+  const PHOTOS = [
+    { src: 'nepal-flood-town.jpg', label: 'buildings along the river after the flood' },
+    { src: 'nepal-unloading.jpg', label: 'volunteers unloading a truck' },
+    { src: 'nepal-distribution.jpg', label: 'food sacks at a village distribution' },
+    { src: 'nepal-handover-portrait.jpg', label: 'handover day', focus: '50% 40%' },
+    { src: 'nepal-woman-relief.jpg', label: 'a woman carrying relief home', focus: '50% 24%' },
+    { src: 'nepal-box-handover.jpg', label: 'a box of food changes hands' },
+    { src: 'nepal-relief-bags.jpg', label: 'relief bags laid out' },
+    { src: 'nepal-river-crossing.jpg', label: 'crossing the river by cable' },
+    { src: 'nepal-roadside.jpg', label: 'roadside distribution' },
+    { src: 'nepal-survey.jpg', label: 'looking over the flooded area', caption: 'NCF Nepal initially visited to Nuwakot flood area.' }
+  ];
+  /* The season rail: six 288px tabs with 8px gaps (1768px) in a 1074px window. */
+  const RAIL_STEP = 296, RAIL_MAX = 694, RAIL_LAST = 3;
+
+  class ProjectPage extends RD.Page {
+    constructor() {
+      super();
+      document.addEventListener('keydown', (e) => {
+        const s = this.st();
+        if (s.lb) {
+          if (e.key === 'Escape') this.closeLb();
+          else if (e.key === 'ArrowLeft') this.stepLb(-1);
+          else if (e.key === 'ArrowRight') this.stepLb(1);
+          return;
+        }
+        if (e.key !== 'Escape') return;
+        if (s.share) this.setState({ share: false });
+        else if (s.who) this.setState({ who: false });
+      });
+    }
+    componentWillUnmount() { this._dead = true; clearInterval(this._timer); clearTimeout(this._copyT); }
+    st() { return Object.assign({ season: 1, p: 0, notify: false, r: 0, all: false, tab: 0, bd: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
+    photoSet(season) { return season === 1 ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9]; }
+    start() {
+      clearInterval(this._timer);
+      this._timer = setInterval(() => {
+        if (this._dead) return;
+        const s = this.st();
+        if (s.lb) return;
+        this.setState({ p: (s.p + 1) % this.photoSet(s.season).length });
+      }, 7000);
+    }
+    stepLb(d) {
+      const s = this.st();
+      const n = this.photoSet(s.season).length;
+      this.setState({ lbi: (s.lbi + d + n) % n });
+    }
+    closeLb() {
+      this.setState({ lb: false, p: this.st().lbi });
+      this.start();
+    }
+    copyLink() {
+      if (navigator.clipboard) navigator.clipboard.writeText(SHARE_URL);
+      else {
+        const t = document.createElement('textarea');
+        t.value = SHARE_URL;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        t.remove();
+      }
+      clearTimeout(this._copyT);
+      this.setState({ copied: true });
+      this._copyT = setTimeout(() => { if (!this._dead) this.setState({ copied: false }); }, 2000);
+    }
+    renderVals() {
+      const s = this.st();
+      const set = this.photoSet(s.season);
+      const total = set.length;
+      const p = s.p % total;
+      const active = set[p];
+      const pick = (k) => () => { this.setState({ p: set.indexOf(k) }); this.start(); };
+      const step = (d) => () => { this.setState({ p: (p + d + total) % total }); this.start(); };
+      const g = (k) => 'opacity: ' + (k === active ? 1 : 0) + (PHOTOS[k].focus ? '; object-position: ' + PHOTOS[k].focus : '');
+      const t = (k) => {
+        if (set.indexOf(k) < 0) return 'display: none';
+        return k === active ? 'opacity: 1; border-color: #354FA2; transform: translateY(-3px)' : 'opacity: 0.78; border-color: transparent';
+      };
+      const lbi = s.lbi % total;
+      const lbk = set[lbi];
+      const data = this.seasonData();
+      const sel = data[s.season - 1];
+      const pickS = (n) => () => { this.setState({ season: n, p: 0, notify: false, r: Math.max(0, Math.min(RAIL_LAST, n - 2)) }); this.start(); };
+      const bgClose = (cls, key) => (e) => { if (e.target && e.target.classList && e.target.classList.contains(cls)) this.setState({ [key]: false }); };
+      const vals = {
+        stageRef: this._sref || (this._sref = (el) => {
+          if (el && !this._on) { this._on = true; this.start(); }
+          const o = this.st();
+          document.documentElement.style.overflow = o.lb || o.share || o.who ? 'hidden' : '';
+        }),
+        seasons: data.map((d) => ({ n: d.n, name: d.name, line: d.line, on: d.n === s.season, pick: pickS(d.n), cls: 'tab st-' + d.status })),
+        railCls: 'srv' + (s.r > 0 ? ' fl' : '') + (s.r < RAIL_LAST ? ' fr' : ''),
+        railStyle: 'transform: translateX(-' + Math.min(s.r * RAIL_STEP, RAIL_MAX) + 'px)',
+        railPrev: () => this.setState({ r: Math.max(0, s.r - 1) }),
+        railNext: () => this.setState({ r: Math.min(RAIL_LAST, s.r + 1) }),
+        railAtStart: s.r === 0,
+        railAtEnd: s.r === RAIL_LAST,
+        isOpen: sel.status === 'open', notOpen: sel.status !== 'open',
+        sel: { n: sel.n, when: sel.when, lead: sel.status === 'next' ? 'Same page and same link. The 65 supporters of Season 1 carry over, so nobody starts from zero.' : 'This season is planned and its dates are not fixed yet. It will open on this same page, with the supporters of earlier seasons already on board.' },
+        ptabs: ['Project', 'Message Board', 'Updates', 'Contributions'].map((label, k) => ({ label: label, on: s.tab === k, pick: () => this.setState({ tab: k }) })),
+        similar: SIMILAR.map(id => AGXCards.project(window.AGX.projects.find(x => x.id === id))),
+        isT0: s.tab === 0, isT1: s.tab === 1, isT2: s.tab === 2, isT3: s.tab === 3,
+        all: s.all,
+        toggleAll: () => this.setState({ all: !s.all }),
+        allLabel: s.all ? 'Show fewer seasons' : 'Show all ' + data.length + ' seasons',
+        prev: step(-1), next: step(1),
+        cur: { n: p + 1, total: total, caption: PHOTOS[active].caption || '', hasCap: !!PHOTOS[active].caption },
+        openLb: () => { this.setState({ lb: true, lbi: p }); },
+        lbOpen: s.lb,
+        lb: { n: lbi + 1, total: total, src: IMG + PHOTOS[lbk].src, alt: 'Photo ' + (lbi + 1) + ' of ' + total + ': ' + PHOTOS[lbk].label, cap: PHOTOS[lbk].caption || '', hasCap: !!PHOTOS[lbk].caption },
+        lbThumbs: set.map((k, i) => ({ src: IMG + PHOTOS[k].src, label: 'Photo ' + (i + 1) + ': ' + PHOTOS[k].label, cur: i === lbi, cls: i === lbi ? 'lb-t on' : 'lb-t', pick: () => this.setState({ lbi: i }) })),
+        lbPrev: () => this.stepLb(-1),
+        lbNext: () => this.stepLb(1),
+        lbClose: () => this.closeLb(),
+        lbBg: (e) => { const c = e.target && e.target.classList; if (c && (c.contains('lb') || c.contains('lb-stage'))) this.closeLb(); },
+        bdOpen: s.bd,
+        toggleBd: () => this.setState({ bd: !s.bd }),
+        notify: s.notify,
+        toggleNotify: () => this.setState({ notify: !s.notify }),
+        notifyCls: s.notify ? 'btn btn-s' : 'btn btn-y',
+        notifyLabel: s.notify ? 'You will hear first' : 'Tell me when it opens',
+        notifyNote: s.notify ? 'We will email you the day Season ' + sel.n + ' opens. Tap again to undo.' : 'One email on opening day. Nothing else.',
+        shareOpen: s.share,
+        openShare: () => this.setState({ share: true, copied: false }),
+        closeShare: () => this.setState({ share: false }),
+        closeShareBg: bgClose('pm-bg', 'share'),
+        copy: () => this.copyLink(),
+        copied: s.copied, notCopied: !s.copied,
+        copyLabel: s.copied ? 'Copied' : 'Copy',
+        copyCls: s.copied ? 'sh-c on' : 'sh-c',
+        whoOpen: s.who,
+        openWho: () => this.setState({ who: true }),
+        closeWho: () => this.setState({ who: false }),
+        closeWhoBg: bgClose('pm-bg', 'who')
+      };
+      for (let k = 1; k <= data.length; k++) { vals['ps' + k] = pickS(k); vals['row' + k] = (k > 4 && !s.all ? 'display: none' : (k === s.season ? 'background: #F5FAFF' : 'background: transparent')); }
+      for (let k = 0; k < PHOTOS.length; k++) { vals['g' + k] = g(k); vals['t' + k] = t(k); vals['pick' + k] = pick(k); }
+      Object.assign(vals, this.navVals());
+      return vals;
+    }
+  }
+
+  RD.mount(ProjectPage);
+  RD.reveal('.pane > .pb, .trust, .recent, .who, .blk > .h2, .blk > .sub, .tl, .simh, .simg .pcard');
+})();
