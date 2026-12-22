@@ -22,7 +22,7 @@
 - Nút Give mở đúng panel Donate của task 237, đè lên trang.
 - Khung popup theo số đo production (ảnh anh gửi 22/12): rộng 580px, bo góc 8px, lề 32px, nút cao 56px bo 4px, nền tối màu đen 45%.
 - Điện thoại: vẫn là popup giữa màn hình, cách mép 16px, không phải bottom sheet.
-- Thanh review: Current | New concept (mở `redesign-project-private.html`) và Desktop | Phone.
+- Thanh review: Desktop | Phone. Bản New concept để so sánh: `redesign-project-private.html`.
 - File: `task243.html`, `assets/task243.js`, `assets/task243.css`; dùng chung với task 240: `assets/current-project.js`, `assets/current-project.css`. Không sửa file nào của task 237.
 
 ## Còn mở
@@ -36,3 +36,4 @@
   - Bản trước ghi icon production là "khoá đỏ" là sai: đó là khiên đỏ có dấu chấm than. Đã sửa trong plan này và trong `redesign-concept.md`.
   - Kiểm bằng code cả hai trang 240 và 243: 150/150 qua. Hình cửa đã xem bằng ảnh xuất ra; popup trên trang chưa xem bằng mắt.
 - 22/12/2026, anh: *"commit và push lên main luôn đi em"*. Commit chung task 240 và 243.
+- 22/12/2026, anh (ảnh thanh review): *"Tắt cái lựa chọn design New concept với Current đi em. Rồi commit và push liền cho anh"*. Bỏ nút Current | New concept trên thanh review của cả task 240 và 243, còn Desktop | Phone.

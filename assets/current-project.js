@@ -154,11 +154,10 @@ function phones(){
   }).join('')+'</div>';
 }
 
-/* ---------- review bar: the task, Current or New concept, Desktop or Phone ---------- */
+/* ---------- review bar: the task, Desktop or Phone ---------- */
 function review(){
   var v=function(k, label){ return '<a href="#/'+(k==='phone'?'phone':'')+'"'+(S.view===k?' class="on" aria-current="page"':'')+'>'+label+'</a>'; };
   return '<span class="t">'+h(T.task)+'</span><span class="s">'+h(T.sub)+'</span>'+
-    '<nav class="t37-seg" aria-label="Design"><span class="lbl">Design</span><a class="on" aria-current="page" href="'+T.file+'">Current</a><a href="'+T.concept+'">New concept</a></nav>'+
     '<nav class="t37-seg" aria-label="View"><span class="lbl">View</span>'+v('desktop','Desktop')+v('phone','Phone')+'</nav>';
 }
 

@@ -34,7 +34,7 @@ function open(from){
 CP.ACT.pvOpen=open;
 
 CP.start({
-  task:'Task #243', sub:'Private Project pop-up', file:'task243.html', concept:'redesign-project-private.html',
+  task:'Task #243', sub:'Private Project pop-up', file:'task243.html',
   phones:[['#/m','Pop-up on arrival'], ['#/m?seen=1','Project page, pop-up closed']],
   page:function(){ return CP.project({crumb:false, beforeGive:row()}); },
   after:function(){ if(!/(?:^|&)seen=1(?:&|$)/.test(CP.S.query)) open(null); }

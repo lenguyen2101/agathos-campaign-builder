@@ -59,7 +59,7 @@ CP.ACT.seasonRow=function(t){ pick(+t.getAttribute('data-n')); toRail(true); doc
 CP.ACT.notify=function(){ S.notify=!S.notify; document.querySelector('.pp-give').outerHTML=give(); document.querySelector('[data-act="notify"]').focus({preventScroll:true}); };
 
 CP.start({
-  task:'Task #240', sub:'Project seasons · Seasons 2 to 4 are sample text', file:'task240.html', concept:'redesign-project.html',
+  task:'Task #240', sub:'Project seasons · Seasons 2 to 4 are sample text', file:'task240.html',
   phones:[['#/m','Season 1, open now'], ['#/m?season=2','Season 2, not open yet']],
   page:function(){
     var m=/(?:^|&)season=([1-4])(?:&|$)/.exec(CP.S.query);
