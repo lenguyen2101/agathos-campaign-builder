@@ -2,17 +2,21 @@
    Agathos: milestones in Manage Project › Giving Settings (/task245-settings,
    GitLab #245), on the page of /task230. Loaded between task230.js, whose pieces it
    reuses (MP_VARIANT.gs), and financial-report.js, which draws the frame.
-   Every season has its own goal and milestones. The open season changes its goal
-   through a request, as in /task230; a season that has not opened changes it directly.
+   Every season has its own goal and milestones. The seasons are the ones the owner has started
+   on /task240-manage (assets/task240-seasons.js): with none, there is no season on this page.
+   The open season changes its goal through a request, as in /task230; a season that has not
+   opened changes it directly; a closed one does not change.
    ============================================================================ */
 (function(){
 'use strict';
-var P='kalimantan', V=window.MP_VARIANT, gs=V.gs, C=MS.COPY, h=MSV.h, M=GIV.money, $=function(s){ return document.querySelector(s); };
-var m=MS.load(), season=1, D=null;
+var P=RDS.PROJECT, V=window.MP_VARIANT, gs=V.gs, C=MS.COPY, h=MSV.h, M=GIV.money, $=function(s){ return document.querySelector(s); };
+var m, sea, season, D=null;
+function read(){ var r=RDS.read(); m=r.ms; sea=r.sea; season=RDS.now(sea); sync(); }
+read();
 
 var shows=AR.start({task:'Task #245', sub:'Giving milestones', file:'task245-settings.html', links:[['Project page','task245.html',false],['Giving Settings','task245-settings.html',true]],
-  states:MS.OWNER_STATES, state:m.state, phones:[['','Giving Settings']],
-  onState:function(k){ m=MS.save(MS.preset(k)); season=1; sync(); gs.close(); V.render(); AR.state(k); }});
+  states:MS.OWNER_STATES, state:RDS.sampleOf(m, sea), phones:[['','Giving Settings']],
+  onState:function(k){ RDS.sample(k); read(); gs.close(); V.render(); AR.state(k); }});
 if(shows && !/^#\/manage\//.test(location.hash)) history.replaceState(null, '', '#/manage/erbil/giving');
 
 /* the frame of /task230, for the project of /task245 */
@@ -20,39 +24,42 @@ FIN.PROJECTS.erbil.name=GIV.projectName(P);
 V.review=function(){ return ''; };
 V.menu.project=V.menu.project.map(function(x){ return x[0]==='receipt' ? ['receipt','Transactions'] : x; });
 function cur(){ return m.seasons[season]; }
-function raised(n){ return n===1 ? MS.totals(m, P).raised : 0; }
+function info(){ return RDS.list(sea)[season-1]; }
+function raised(){ return info().raised; }
 function keep(){ m.state=''; MS.save(m); AR.state(''); }
-/* the request lives in task230.js while the page is open */
+/* the request on the open season lives in task230.js while the page is open */
 function sync(){
-  gs.set({goal:{live:m.seasons[1].goal, req:MS.request(m.seasons[1]), rej:null},
-    end:{live:'01/08/2027', req:null, rej:null}}, '28/08/2026');
+  var n=RDS.now(sea), d=RDS.list(sea)[n-1];
+  gs.set({goal:{live:m.seasons[n].goal, req:MS.request(m.seasons[n]), rej:null}, end:{live:SEA.dmy(d.end), req:null, rej:null}}, SEA.dmy(d.start));
 }
-sync();
+
+/* a season, a gift or a milestone saved on another page */
+window.addEventListener('storage', function(ev){ if(shows && RDS.isMine(ev.key) && $('.gs-ov').hidden){ read(); V.render(); AR.state(RDS.sampleOf(m, sea)); } });
 
 /* ---------- the page ---------- */
 function seasons(){
-  return '<div class="ms-seasons" role="group" aria-label="'+C.seasons+'">'+[1,2,3,4].map(function(n){
-    return '<button type="button" data-act="msSeason" data-n="'+n+'" aria-pressed="'+(n===season)+'"><b>'+C.season(n)+'</b><small>'+(m.seasons[n].open?C.open:C.closed)+'</small></button>'; }).join('')+'</div>';
+  var l=RDS.list(sea);
+  if(l.length<2) return '';
+  return '<div class="ms-seasons" role="group" aria-label="'+C.seasons+'">'+l.map(function(d){
+    return '<button type="button" data-act="msSeason" data-n="'+d.n+'" aria-pressed="'+(d.n===season)+'"><b>'+h(d.title)+'</b><small>'+d.chip+'</small></button>'; }).join('')+'</div>';
 }
 function box(text, btn, act, cls){
   return '<div class="gs-box'+(cls?' '+cls:'')+'"><span class="gs-ic">'+gs.info+'</span><span class="gs-t">'+text+'</span>'+(btn?'<button type="button" class="gs-lk" data-act="'+act+'">'+btn+'</button>':'')+'</div>';
 }
 function milestones(){
-  var s=cur(), r=raised(season), p=MS.progress(s, r), head='<hr class="gs-hr"><div class="ms-h"><h2 class="gs-h">'+C.title+'</h2>'+(p.n?'<button type="button" class="gm-btn" data-act="msEdit">'+C.edit+'</button>':'')+'</div>'+
+  var s=cur(), r=raised(), p=MS.progress(s, r), st=info().status, shut=st==='done', head='<hr class="gs-hr"><div class="ms-h"><h2 class="gs-h">'+C.title+'</h2>'+(p.n && !shut?'<button type="button" class="gm-btn" data-act="msEdit">'+C.edit+'</button>':'')+'</div>'+
     '<p class="ms-intro">'+C.intro+'</p>';
-  if(!s.goal) return head+'<div class="ms-empty">'+C.noGoal(season)+'</div>';
-  if(!p.n) return head+'<div class="ms-empty">'+C.none+'<button type="button" class="gm-btn" data-act="msEdit">'+C.add+'</button></div>';
+  if(!p.n) return head+'<div class="ms-empty">'+C.none+(shut ? '' : '<button type="button" class="gm-btn" data-act="msEdit">'+C.add+'</button>')+'</div>';
   var note='';
-  if(season===1 && gs.get().goal.req) note='<div class="gs-box ms-warn">'+C.pending+'</div>';
-  else if(!s.ms[s.ms.length-1].text) note='<div class="gs-box ms-warn"><span class="gs-t">'+C.newLast(M(s.goal))+'</span><button type="button" class="gs-lk" data-act="msEdit">'+C.edit+'</button></div>';
-  return head+note+'<div class="ms ms-own">'+MSV.bar(p, r, s.goal)+MSV.list(p, r)+'</div>';
+  if(st==='open' && gs.get().goal.req) note='<div class="gs-box ms-warn">'+C.pending+'</div>';
+  else if(!shut && !s.ms[s.ms.length-1].text) note='<div class="gs-box ms-warn"><span class="gs-t">'+C.newLast(M(s.goal))+'</span><button type="button" class="gs-lk" data-act="msEdit">'+C.edit+'</button></div>';
+  return head+note+'<div class="ms ms-own">'+MSV.bar(p, r, s.goal)+MSV.list(p, r, shut)+'</div>';
 }
 V.pages.giving=function(){
-  var s=cur(), one=season===1;
+  var s=cur(), d=info(), live=d.status==='open', dates='<div class="gs-drow">'+gs.dateField('Fundraising Start Date', SEA.dmy(d.start))+gs.dateField('Fundraising End Date', SEA.dmy(d.end))+'</div>';
   return '<div class="gs-head"><h2 class="gs-h">Giving Settings</h2><button type="button" class="gs-save" disabled>Save</button></div>'+seasons()+
-    gs.moneyRow('Fundraising Goal', s.goal ? gs.num(s.goal) : C.notSet)+
-    (one ? gs.slotBox('goal')+'<div class="gs-drow">'+gs.dateField('Fundraising Start Date','28/08/2026')+gs.dateField('Fundraising End Date', gs.get().end.live)+'</div>'+gs.slotBox('end')
-      : box(C.early, s.goal?C.changeGoal:C.setGoal, 'msGoal'))+
+    gs.moneyRow('Fundraising Goal', gs.num(s.goal))+
+    (live ? gs.slotBox('goal')+dates+gs.slotBox('end') : d.status==='done' ? box(SEA.COPY.shut)+dates : box(C.early, C.changeGoal, 'msGoal'))+
     milestones()+
     '<hr class="gs-hr"><h2 class="gs-h gs-h2">Tax-Deductible Donations</h2>'+box('Set the smallest donation that qualifies for a tax deduction, based on your organisation\'s internal policy.', '', '', 'gs-tax')+
     gs.moneyRow('Minimum Tax-deductible Amount', '50', true);
@@ -81,7 +88,7 @@ function editor(){
 function paint(focus){ $('#ms-ed').innerHTML=editor(); var e=focus && $(focus); if(e) e.focus(); }
 function goalDlg(){
   var s=cur();
-  return gs.dlg(C.goalT(season), '<div class="ms-goal"><label class="gs-ml" for="ms-g">'+C.goalL+'</label><div class="ms-in"><span aria-hidden="true">S$</span><input id="ms-g" inputmode="decimal" autocomplete="off" value="'+(s.goal?gs.num(s.goal):'')+'" aria-describedby="ms-ge ms-gn"></div><p class="ms-err" id="ms-ge"></p><p class="ms-note" id="ms-gn" aria-live="polite"></p></div>'+
+  return gs.dlg(C.goalT(season), '<div class="ms-goal"><label class="gs-ml" for="ms-g">'+C.goalL+'</label><div class="ms-in"><span aria-hidden="true">S$</span><input id="ms-g" inputmode="decimal" autocomplete="off" value="'+gs.num(s.goal)+'" aria-describedby="ms-ge ms-gn"></div><p class="ms-err" id="ms-ge"></p><p class="ms-note" id="ms-gn" aria-live="polite"></p></div>'+
     '<div class="gs-df"><button type="button" class="gs-btn gs-ghost" data-act="gsClose">'+C.cancel+'</button><button type="button" class="gs-btn" data-act="msGoalSave">'+C.goalSave+'</button></div>');
 }
 
@@ -91,13 +98,13 @@ A.gsAsk=function(t){
   /* the request dialog of /task230, with one line on what happens to the milestones */
   gs.open(gs.askGoal().replace('<label class="gs-ml gs-lt gs-rl"', '<p class="ms-note" id="ms-gn" aria-live="polite"></p><label class="gs-ml gs-lt gs-rl"'), 'goal');
 };
-function stored(){ var r=gs.get().goal.req; m.seasons[1].req=r ? {value:r.value, reason:r.reason, at:r.at.toISOString()} : null; keep(); }
+function stored(){ var r=gs.get().goal.req; m.seasons[RDS.now(sea)].req=r ? {value:r.value, reason:r.reason, at:r.at.toISOString()} : null; keep(); }
 A.gsSubmit=function(){ submit(); stored(); };
 A.gsWithdrawGo=function(t){ withdraw(t); stored(); };
 A.msSeason=function(t){ season=+t.getAttribute('data-n'); draw('.ms-seasons [data-n="'+season+'"]'); };
 A.msEdit=function(){
-  D={rows:MS.draft(cur(), raised(season)), err:[]};
-  gs.open(gs.dlg(C.dlg(season), '<div id="ms-ed">'+editor()+'</div>', 'ms-dlg'), null);
+  D={rows:MS.draft(cur(), raised()), err:[]};
+  gs.open(gs.dlg(RDS.list(sea).length>1 ? C.dlg(season) : C.title, '<div id="ms-ed">'+editor()+'</div>', 'ms-dlg'), null);
   $('#ms-0t').focus();
 };
 /* a new row goes in front of the last one, which is always the goal */
@@ -105,7 +112,7 @@ A.msAdd=function(){ var at=D.rows.length-1; D.rows.splice(at, 0, {text:'', amoun
 A.msDel=function(t){ var i=+t.getAttribute('data-i'); D.rows.splice(i, 1); D.err=[]; paint('#ms-'+Math.min(i, D.rows.length-1)+'t'); };
 A.msClear=function(){ cur().ms=[]; keep(); gs.close(); draw('[data-act="msEdit"]'); V.toast(C.saved); };
 A.msSave=function(){
-  D.err=MS.check(D.rows, cur(), raised(season));
+  D.err=MS.check(D.rows, cur(), raised());
   if(MS.bad(D.err)){ paint(); $('#ms-ed [aria-invalid]').focus(); return; }
   cur().ms=MS.commit(D.rows); keep(); gs.close(); draw('[data-act="msEdit"]'); V.toast(C.saved);
 };
@@ -113,16 +120,16 @@ A.msGoal=function(){ gs.open(goalDlg(), null); $('#ms-g').focus(); };
 A.msGoalSave=function(){
   var v=GIV.parseAmount($('#ms-g').value), s=cur();
   if(!v){ $('#ms-ge').textContent=C.err.goal; $('#ms-g').setAttribute('aria-invalid','true'); $('#ms-g').focus(); return; }
-  s.ms=MS.changeGoal(s, v, 0).ms; s.goal=v; keep(); gs.close(); draw('[data-act="msGoal"]'); V.toast(C.goalSaved);
+  s.ms=MS.changeGoal(s, v, 0).ms; s.goal=v; sea.draft=Object.assign(SEA.season2(sea), {goal:v}); SEA.save(sea); keep(); gs.close(); draw('[data-act="msGoal"]'); V.toast(C.goalSaved);
 };
 document.addEventListener('input', function(ev){
   var t=ev.target, k=t.getAttribute('data-k');
   if(k && D && t.closest('#ms-ed')){
     var i=+t.getAttribute('data-i'); D.rows[i][k]=t.value;
     if(k==='text') $('#ms-'+i+'c').textContent=t.value.length+' / '+MS.TEXT_MAX;
-    if(t.getAttribute('aria-invalid') && !(MS.check(D.rows, cur(), raised(season))[i]||{})[k]){ t.removeAttribute('aria-invalid'); $('#'+t.id+'e').textContent=''; }
+    if(t.getAttribute('aria-invalid') && !(MS.check(D.rows, cur(), raised())[i]||{})[k]){ t.removeAttribute('aria-invalid'); $('#'+t.id+'e').textContent=''; }
   }
-  if(t.id==='gs-new' || t.id==='ms-g'){ var n=$('#ms-gn'); if(n) n.textContent=MS.goalNote(cur(), GIV.parseAmount(t.value), raised(season)); }
+  if(t.id==='gs-new' || t.id==='ms-g'){ var n=$('#ms-gn'); if(n) n.textContent=MS.goalNote(cur(), GIV.parseAmount(t.value), raised()); }
   if(t.id==='ms-g'){ $('#ms-ge').textContent=''; t.removeAttribute('aria-invalid'); }
 });
 document.addEventListener('keydown', function(ev){ if(ev.key==='Enter' && ev.target.id==='ms-g'){ ev.preventDefault(); A.msGoalSave(); } });

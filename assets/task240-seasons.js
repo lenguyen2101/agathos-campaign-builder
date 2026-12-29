@@ -1,8 +1,9 @@
-/* Agathos redesign concept: the seasons of the sample project (GitLab #240), for redesign-project.html,
-   redesign-manage-seasons.html and redesign-manage-giving.html. Rules and copy are in assets/task240-data.js,
-   shared with /task240. Season 1 is the page as it is now: its figures are the ones of the giving box
-   (assets/task246-data.js), its goal and milestones those of assets/task245-data.js. Season 2 is there
-   once the owner starts one; its goal is part of the season, its milestones are kept with the others.
+/* Agathos: the seasons of a project (GitLab #240) together with the goal and milestones of each one (#245).
+   For /task245 and /task245-settings (data-project="kalimantan", the seasons of /task240) and for the redesign
+   pages redesign-project, redesign-manage-seasons and redesign-manage-giving (data-project="nepal").
+   Rules and copy are in assets/task240-data.js. Season 1 is the page as it is now: its figures are the ones of
+   the giving box (assets/task246-data.js), its goal and milestones those of assets/task245-data.js. Season 2 is
+   there once the owner starts one; its goal is part of the season, its milestones are kept with the others.
 
      RDS.read()        {sea, ms}: the saved season and the goal and milestones that go with it
      RDS.save(sea)     saves the season; a season that is withdrawn takes its milestones with it
@@ -12,7 +13,7 @@
 (function (global) {
   'use strict';
 
-  const PROJECT = 'nepal', START = '2026-08-28', C = SEA.COPY;
+  const PROJECT = document.currentScript.dataset.project, START = '2026-08-28', C = SEA.COPY;
 
   function figures(ms) {
     const t = MS.totals(ms, PROJECT);
@@ -61,6 +62,9 @@
     known: (k) => SEA.STATES.some((s) => s[0] === k),
     /* one of SEA.STATES, keeping what the owner typed: there is no approve button on these pages */
     state: (k) => save(SEA.preset(k, SEA.load())),
+    /* one of MS.STATES or MS.OWNER_STATES, with the season it is about; sampleOf says which one is on screen */
+    sample: (k) => { save(SEA.preset(k === 'two' ? 'open' : 'one')); MS.save(MS.preset(k)); },
+    sampleOf: (ms, sea) => ((sea.state === 'open' ? ms.state === 'two' : sea.state === 'one' && ms.state !== 'two') ? ms.state : ''),
     isMine: (key) => key === SEA.KEY || key === MS.KEY || key === GIV.KEY
   };
 })(window);

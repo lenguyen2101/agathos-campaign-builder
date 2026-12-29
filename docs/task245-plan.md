@@ -62,3 +62,14 @@
 - **Đã kiểm:** luật 51/51, trang Current 52/52, trang redesign 47/47, trang Project redesign 25/25, luồng nối các màn 9/9, 13 màn ở 8 bề rộng 112/112, 9 màn cũ ra HTML y như trước.
 
 **29/12/2026, theo bản redesign của #240.** Ở bản redesign, season không còn cố định 4 cái mà lấy từ trang Seasons của PO. Chưa có season mới thì Giving Settings không có hàng chọn season. Bản Current chưa đổi. Chi tiết trong `task240-plan.md`.
+
+**29/12/2026, hai trang bản Current theo season của #240.** Anh giao: *"sửa luôn 2 trang #245 bản Current đi em"*.
+- **Season lấy từ `/task240-manage`,** không còn 4 season cố định. Chưa có season mới thì hai trang không có chữ "season" nào.
+- **Trang project:** khi Season 2 mở, khung Give hiện tên, goal, mốc và số tiền của Season 2, kèm dòng "Season 1 raised S$17,417 from 65 donors." Season đã đóng thì hiện lời cảm ơn và nút "Give to Season 2", không hiện mốc.
+- **Giving Settings:** có từ hai season mới có hàng chọn. Season đang mở: đổi goal phải gửi yêu cầu. Season chưa mở: PO đổi goal ngay, trang Seasons đổi theo. Season đã đóng: khoá goal và mốc.
+- **Thanh review:** thêm State "Season 2 open" với mốc mẫu. Bấm State khác thì về lại chưa có season, season tự tạo cũng mất.
+- **Chữ mẫu:** mốc cuối đổi từ "The whole season funded" thành "The whole project funded", vì trang mặc định chưa có season.
+- **File:** `assets/redesign-seasons.js` đổi tên thành `assets/task240-seasons.js`, hai bản dùng chung; thẻ script ghi `data-project` là `kalimantan` hoặc `nepal`. `assets/current-give.js` thêm một dòng chữ tuỳ chọn dưới nút Give, `/task246-project` không đổi.
+- **Lệch số mẫu:** Season 1 của Sayang Kalimantan là S$73,612 từ 243 donor ở `/task240`, còn S$17,417 từ 65 donor ở `/task245`. Hai trang dùng hai bộ số mẫu từ trước (trang #245 cần số thấp để thấy mốc đang đầy dở), em giữ nguyên.
+- **Lỗi tìm thấy và đã sửa:** thêm một nút State làm thanh review của Giving Settings tràn ngang ở 768 và 820px, giờ xuống dòng. Trên điện thoại, trang mở ra ngay hàng chọn season như `/task240`.
+- **Đã kiểm trên Chrome:** season trên hai trang này 73/73 (luồng tạo, duyệt, mở season và 8 bề rộng 360 đến 1920px), trang Current 53/53, luật 51/51, trang redesign 47/47, #240 Current 90/90, #240 redesign 157/157, #246 70/70, 13 màn ở 8 bề rộng 112/112, luồng nối các màn 9/9. 22 trang khác có HTML giống bản trên main. Chưa kiểm Safari và điện thoại thật.

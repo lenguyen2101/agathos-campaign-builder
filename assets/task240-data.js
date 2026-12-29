@@ -20,9 +20,10 @@ var SAMPLE={name:'Ready for dry season', goal:60000, end:'2027-04-30', opens:'',
 /* two weeks after season 2 opened. visited and again are out of the 231 donors emailed */
 var LIVE={raised:8450, donors:31, visited:96, again:24, recent:[['S$100','25/11/2026'],['S$50','24/11/2026'],['S$215','22/11/2026']]};
 
-/* the sample project of the redesign pages. Season 1 has the live figures of the page, which come from
-   assets/task245-data.js. off: donors who chose not to get emails. first: the state before anything is saved */
-var PROFILES={nepal:{
+/* The sample projects of the pages that also show milestones. There, season 1 has the figures of
+   assets/task245-data.js. off: donors who chose not to get emails. first: the state before anything is saved.
+   kalimantan: the season of /task240, on /task245 and /task245-settings. nepal: the redesign pages */
+var PROFILES={kalimantan:{key:KEY, first:'one', project:PROJECT, owner:OWNER, off:12, end:'2027-08-01'}, nepal:{
   key:'agathos.task240.nepal.v1', first:'one', project:'Nepal Flash Flood Relief Program', owner:'National Churches Fellowship of Nepal', off:5, end:'2027-08-01',
   namePh:'e.g. Rebuilding homes before the monsoon',
   sample:{name:'Recovery and rebuilding', goal:60000, end:'2027-04-30', opens:'', tell:true, note:''},
@@ -120,9 +121,9 @@ function check(f){
 /* s1: {raised, goal, donors} of season 1 as the page has them now */
 function use(id, s1){
   var p=PROFILES[id];
-  api.KEY=KEY=p.key; api.PROJECT=PROJECT=p.project; OWNER=p.owner; SAMPLE=p.sample; FIRST=p.first;
+  api.KEY=KEY=p.key; api.PROJECT=PROJECT=p.project; OWNER=p.owner; SAMPLE=p.sample||SAMPLE; FIRST=p.first;
   Object.assign(S1, s1, {mail:Math.max(0, s1.donors-p.off), end:p.end}); Object.assign(LIVE, p.live);
-  COPY.fromV='Agathos, for '+OWNER; COPY.subjectV=PROJECT+' has a new season'; COPY.namePh=p.namePh;
+  COPY.fromV='Agathos, for '+OWNER; COPY.subjectV=PROJECT+' has a new season'; COPY.namePh=p.namePh||COPY.namePh;
 }
 
 var api={KEY:KEY, NAME_MAX:NAME_MAX, NOTE_MAX:NOTE_MAX, TODAY:TODAY, OPENED:OPENED, NOW:NOW, PROJECT:PROJECT, S1:S1, LIVE:LIVE, STATES:STATES, COPY:COPY,

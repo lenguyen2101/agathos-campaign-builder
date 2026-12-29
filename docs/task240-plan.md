@@ -48,7 +48,7 @@ Việc Agathos duyệt được giả lập bằng nút State.
 Tự đặt: 231/243 donor nhận được email, 96 đã vào trang, 24 đã cho lại, Season 2 "Ready for dry season" S$8,450/S$60,000. Số của Season 1 là số của trang đang chạy. Muốn có số "đã vào trang" thật thì backend phải ghi nhận lượt bấm từ email.
 
 ### Chưa làm
-- Hai trang #245 bản Current (`task245`, `task245-settings`) vẫn liệt kê 4 season. Chờ Josias đồng ý hướng này rồi sửa.
+- Hai trang #245 bản Current (`task245`, `task245-settings`) đã theo hướng này từ 29/12/2026, theo lệnh của anh. Chi tiết trong `task245-plan.md`.
 - Màn admin duyệt season.
 
 ### Bản redesign (29/12/2026)

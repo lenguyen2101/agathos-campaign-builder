@@ -16,24 +16,23 @@ var LIST=[
   {text:'First supplies on the way', amount:10000},
   {text:'Safe shelter for 100 families', amount:30000},
   {text:'First-aid kits for every shelter', amount:50000},
-  {text:'The whole season funded'}
+  {text:'The whole project funded'}
 ];
 function clone(x){ return JSON.parse(JSON.stringify(x)); }
 /* raised: null = what the gifts add up to; a number = a sample state for the review */
 function seed(){
   return {state:'part', raised:null, seasons:{
-    1:{open:true,  goal:74000, ms:clone(LIST), req:null},
-    2:{open:false, goal:60000, ms:[], req:null},
-    3:{open:false, goal:0, ms:[], req:null},
-    4:{open:false, goal:0, ms:[], req:null}
+    1:{goal:74000, ms:clone(LIST), req:null},
+    2:{goal:60000, ms:[], req:null}
   }};
 }
 function load(){ var raw=localStorage.getItem(KEY); return raw ? JSON.parse(raw) : seed(); }
 function save(m){ localStorage.setItem(KEY, JSON.stringify(m)); return m; }
 
 /* the cases to look at; donor and owner pages show the same one */
-var STATES=[['part','Partly filled'],['none','No milestones'],['zero','Nothing raised'],['all','All reached'],['over','Over goal'],['long','Long text']];
-var OWNER_STATES=[['part','Partly filled'],['none','No milestones'],['all','All reached'],['pending','Goal pending'],['up','Goal raised'],['down','Goal lowered']];
+var STATES=[['part','Partly filled'],['none','No milestones'],['zero','Nothing raised'],['all','All reached'],['over','Over goal'],['long','Long text'],['two','Season 2 open']];
+var OWNER_STATES=[['part','Partly filled'],['none','No milestones'],['all','All reached'],['pending','Goal pending'],['up','Goal raised'],['down','Goal lowered'],['two','Season 2 open']];
+/* two: a season of assets/task240-data.js is open, with milestones of its own */
 function preset(k){
   var m=seed(), s=m.seasons[1];
   m.state=k;
@@ -42,6 +41,7 @@ function preset(k){
   if(k==='all') m.raised=74000;
   if(k==='over') m.raised=83102;
   if(k==='long') s.ms[1].text='Safe shelter for 100 families until they can go back home';
+  if(k==='two') m.seasons[2].ms=[{text:'Clean water for 10 villages', amount:15000}, {text:'Repairs to 50 homes', amount:35000}, {text:'The whole season funded'}];
   if(k==='pending') s.req={value:100000};
   if(k==='up'){ m.raised=74000; s.ms=changeGoal(s, 100000, 74000).ms; s.goal=100000; }
   if(k==='down'){ s.ms=changeGoal(s, 40000, 17417).ms; s.goal=40000; }
@@ -60,11 +60,10 @@ var COPY={
   intro:'Split your goal into smaller steps so donors can see progress sooner. Each step fills as gifts come in.',
   none:'No milestones yet. Donors see one bar for the whole goal.',
   add:'Add milestones', edit:'Edit milestones',
-  noGoal:function(n){ return 'Season '+n+' has no goal yet. You can add milestones once its goal is set.'; },
-  setGoal:'Set a goal', changeGoal:'Change goal', notSet:'Not set',
+  changeGoal:'Change goal',
   early:'This season has not opened, so you can change its goal at any time.',
   goalT:function(n){ return 'Goal for Season '+n; }, goalL:'Fundraising goal (S$)', goalSave:'Save goal',
-  season:function(n){ return 'Season '+n; }, seasons:'Season', open:'Open now', closed:'Not open yet',
+  seasons:'Season',
   dlg:function(n){ return 'Milestones for Season '+n; },
   colText:'What it pays for', colAmt:'Reached when total is',
   last:'Same as your goal', locked:'Reached. The amount is locked, but you can still change the text.',

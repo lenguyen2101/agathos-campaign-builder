@@ -17,14 +17,14 @@ CP.ACT.brk=function(b){
   open=!open; b.setAttribute('aria-expanded', open);
   document.getElementById('gv-brk').hidden=!open;
 };
-/* o.chip  goes on top. o.track  replaces the bar (milestones). */
+/* o.chip  goes on top. o.track  replaces the bar (milestones). o.note  goes under the Give button. */
 function give(t, o){
   o=o||{};
   return '<div class="pp-give">'+(o.chip||'')+
     '<div class="days">'+IC.clock+'<span><b>'+t.days+' days</b> to go</span><span class="t37-tax">'+IC.tick+'Tax-deductible</span></div>'+
     '<div class="row"><div class="raised"><b>'+M(t.raised)+'</b><span>Raised</span></div><div class="donors">'+IC.person+'<b>'+t.count+'</b></div></div>'+
     '<div class="pct">'+pct(t.raised, t.goal)+' of '+M(t.goal)+'</div>'+(o.track||'<div class="track"><i style="width:'+Math.min(100, t.raised/t.goal*100)+'%"></i></div>')+
-    '<a class="give" href="task237.html#/donate" data-act="give">Give</a>'+brk(t)+'</div>';
+    '<a class="give" href="task237.html#/donate" data-act="give">Give</a>'+(o.note||'')+brk(t)+'</div>';
 }
 function avatar(c){ return c.anon ? IC.guest : '<i class="gv-av" aria-hidden="true">'+h(c.name.charAt(0).toUpperCase())+'</i>'; }
 function tag(c){ return c.agathos ? '<span class="gv-tag">'+C.tag+'</span>' : ''; }

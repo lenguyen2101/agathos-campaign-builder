@@ -15,10 +15,11 @@ function bar(p, raised, goal){
   return '<div class="ms-bar" role="img" aria-label="'+C.bar(p.done, p.n, M(raised), M(goal))+'">'+p.list.map(function(x){
     return '<span style="flex-grow:'+x.width.toFixed(3)+'"><i style="width:'+x.fill.toFixed(2)+'%"></i></span>'; }).join('')+'</div>';
 }
-function list(p, raised){
+/* closed: the season is over, so nothing is left to go */
+function list(p, raised, closed){
   return '<ol class="ms-list">'+p.list.map(function(x){
     return '<li class="'+(x.done?'done':x.next?'now':'')+'">'+(x.done ? TICK : x.next ? NOW : TODO)+'<span>'+h(x.text)+(x.done?'<em class="ms-sr"> '+C.reached+'</em>':'')+
-      (x.next?'<small>'+MS.toGo(p, raised)+'</small>':'')+'</span><b>'+M(x.amount)+'</b></li>'; }).join('')+'</ol>';
+      (x.next && !closed?'<small>'+MS.toGo(p, raised)+'</small>':'')+'</span><b>'+M(x.amount)+'</b></li>'; }).join('')+'</ol>';
 }
 /* donors: the bar and one row, which opens the list in its own place */
 function donor(p, raised, goal, open){

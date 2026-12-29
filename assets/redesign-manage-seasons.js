@@ -1,6 +1,6 @@
 /* Agathos redesign concept: Manage Project › Seasons (GitLab #240). The owner starts a new season in
    two short steps and tells the donors of the last one. Same rules and copy as /task240-manage
-   (assets/task240-data.js); the season model is in assets/redesign-seasons.js. What is saved here
+   (assets/task240-data.js); the season model is in assets/task240-seasons.js. What is saved here
    shows on redesign-project.html and redesign-manage-giving.html.
      ?state=<key>   a sample state: one, review, open, later. What the owner typed is kept, so
                     open and later also stand for "Agathos has approved it" */

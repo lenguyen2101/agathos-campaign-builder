@@ -35,13 +35,14 @@
 .ms-see:focus-visible{outline:3px solid rgba(55,185,255,.6);outline-offset:2px;border-radius:4px;}
 .t37-review .t37-seg.ms-rv button{padding:7px 10px;}
 @media (max-width:760px){.t37-review .t37-seg.ms-rv{flex-wrap:wrap;max-width:100%;}}
+@media (max-width:899px){.rv .rv-seg{flex-wrap:wrap;max-width:100%;}}
 
 /* ---------- 3. Giving Settings ---------- */
 .fr-review:empty{display:none;}
-.ms-seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px;}
+.ms-seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:28px;}
 .ms-seasons button{padding:10px 14px;border:1px solid #D9D9D9;border-radius:8px;background:#fff;font:inherit;text-align:left;color:#1F1F1F;cursor:pointer;}
 .ms-seasons button:hover{background:#F8FBFF;}
-.ms-seasons b{display:block;font-size:14px;font-weight:600;}
+.ms-seasons b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere;}
 .ms-seasons small{display:block;margin-top:2px;font-size:13px;color:var(--mp-sub);}
 .ms-seasons [aria-pressed="true"]{background:#EAF2FF;border-color:#2254AC;box-shadow:inset 0 0 0 .5px #2254AC;}
 .ms-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;}
@@ -89,7 +90,6 @@ button.ms-x:disabled{color:#D3D3D3;cursor:default;}
 .ms-seasons button:focus-visible,.gm-btn:focus-visible,.ms-x:focus-visible,.mp-giving .gs-lk:focus-visible,.gs-dlg .gs-lk:focus-visible{outline:2px solid #2254AC;outline-offset:2px;}
 
 @media (max-width:899px){
-  .ms-seasons{grid-template-columns:repeat(2,minmax(0,1fr));}
   .ms-h{flex-wrap:wrap;}
   .ms-cols{display:none;}
   .ms-lb{display:block;margin-bottom:5px;font-size:13px;font-weight:600;line-height:18px;}

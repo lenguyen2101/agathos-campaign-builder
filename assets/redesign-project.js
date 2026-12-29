@@ -4,7 +4,7 @@
    are the live values of agathos.be/projects/Nepal-Flash-Flood-Relief-Program-102475 (21/12/2026).
    The gifts brought in by Agathos (GitLab #246, assets/task246-data.js) and the milestones (#245,
    assets/task245-data.js) are sample data: they split the same S$17,417 and S$74,000.
-   Seasons (#240, assets/redesign-seasons.js) are on the page only when the project owner has started
+   Seasons (#240, assets/task240-seasons.js) are on the page only when the project owner has started
    one and Agathos has approved it. Without one the page has no season on it.
      ?tab=contributions   opens that tab
      ?season=<key>        a sample state of the seasons: one, review, open, later
