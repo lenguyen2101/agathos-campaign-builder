@@ -63,10 +63,12 @@ Each task comes in the current look and in the 2027 redesign. Both read the same
 | `task245.html` | Project page: milestones in the giving box | `redesign-project.html` |
 | `task245-settings.html` | Manage Project › Giving Settings: goal and milestones per season | `redesign-manage-giving.html` |
 
-Project seasons (GitLab #240) is in the current look only: `task240.html` is the project
-page and `task240-manage.html` is Manage Project › Seasons. Both read
-`assets/task240-data.js` and keep `agathos.task240.v2`. Decisions are in
-`docs/task240-plan.md`.
+Project seasons (GitLab #240): `task240.html` is the project page and `task240-manage.html`
+is Manage Project › Seasons. In the redesign they are `redesign-project.html` and
+`redesign-manage-seasons.html`, and `redesign-manage-giving.html` follows the same seasons.
+Rules and copy are in `assets/task240-data.js` for both looks; the redesign shows the Nepal
+project (`assets/redesign-seasons.js`). Keys: `agathos.task240.v2` and
+`agathos.task240.nepal.v1`. Decisions are in `docs/task240-plan.md`.
 
 The three tasks above keep their own keys: `agathos.task244.v1`, `agathos.givers.v1` and
 `agathos.milestones.v1`. Decisions are in `docs/task244-plan.md`,

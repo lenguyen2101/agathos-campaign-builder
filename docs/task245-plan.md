@@ -60,3 +60,5 @@
 - Danh sách ở trang PO dùng cùng ký hiệu, để PO thấy đúng cái donor thấy.
 - **Bỏ chữ:** "Next milestone", "See all 4 milestones", "Hide milestones".
 - **Đã kiểm:** luật 51/51, trang Current 52/52, trang redesign 47/47, trang Project redesign 25/25, luồng nối các màn 9/9, 13 màn ở 8 bề rộng 112/112, 9 màn cũ ra HTML y như trước.
+
+**29/12/2026, theo bản redesign của #240.** Ở bản redesign, season không còn cố định 4 cái mà lấy từ trang Seasons của PO. Chưa có season mới thì Giving Settings không có hàng chọn season. Bản Current chưa đổi. Chi tiết trong `task240-plan.md`.

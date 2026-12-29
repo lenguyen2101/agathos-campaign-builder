@@ -125,7 +125,7 @@ Ba công tắc ở đầu trang Donate (bộ mức, khách hay đã đăng nhậ
 - Hình vẽ tay là của platform, chỉ dùng ba màu thương hiệu, chỉ đặt trên phần chữ cố định do platform viết.
 - Không gạch chân vàng và không đặt hình vẽ cạnh nội dung do PO nhập (tên project, tên tổ chức, đoạn mô tả), vì độ dài không kiểm soát được.
 - Tag nằm dưới ảnh, không đè lên ảnh.
-- Đầu trang Project chỉ hiện season đang chọn ("Season 1 of 4"), bấm để mở danh sách. Danh sách cuối trang hiện tối đa 4 season, từ 5 season có nút xem hết.
+- Trang Project chỉ có chữ "season" khi PO đã mở season mới và Agathos đã duyệt (từ 29/12/2026, xem `task240-plan.md`). Khi đó đầu trang hiện season đang chọn, bấm để mở danh sách.
 
 ## Dữ liệu mẫu
 
@@ -135,7 +135,7 @@ Join an Event cũng dùng dữ liệu thật chép ngày 21/12/2026 (`assets/red
 
 Những phần sau là mẫu, chưa phải nội dung thật:
 
-- Season 3 và 4 của project Nepal.
+- Season 2 của project Nepal, và số donor đã nhận email, đã vào trang, đã cho lại.
 - Mốc gây quỹ và khoản "Brought in by Agathos" S$5,000 của project Nepal. Tổng S$17,417 và 65 lượt góp vẫn là số thật.
 - Nội dung tab Message Board và Updates.
 - Dòng địa điểm Singapore ở trang Organisation (trang thật để trống).
@@ -369,3 +369,4 @@ Những phần sau là mẫu, chưa phải nội dung thật:
   - Trang đang mở và lựa chọn đang chọn dùng nền xanh nhạt; xanh đậm đặc chỉ dành cho nút hành động. Nút xoá là viền và chữ đỏ.
   - Trang Project: khung Give có thanh chia theo mốc, mốc kế tiếp và danh sách mốc; Recent Donations, Contributions, Breakdown lấy số từ dữ liệu mẫu của #246.
   - Kiểm tra: Chrome thật, 13 màn ở 8 bề rộng từ 360 đến 1920px, không tràn ngang.
+- **29/12/2026, seasons theo góp ý của Josias (#240).** Bỏ 4 season mẫu. Thêm trang `redesign-manage-seasons.html` cho PO. Chi tiết trong `task240-plan.md`.

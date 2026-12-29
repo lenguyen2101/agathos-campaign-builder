@@ -1,7 +1,8 @@
 /* ============================================================================
    Agathos: Project seasons, GitLab #240, version 2 after Josias's review of 29/12/2026.
-   The rules, the sample figures and every line of copy for the project page (/task240)
-   and the owner's page (/task240-manage). No markup here.
+   The rules, the sample figures and every line of copy for the project page (/task240,
+   redesign-project.html) and the owner's page (/task240-manage, redesign-manage-seasons.html).
+   No markup here. The redesign pages show another sample project: SEA.use('nepal').
    A season is only there once the owner starts one: nobody has to plan ahead. One season
    is open at a time, and starting it tells the donors of the season before it.
    Sample data, kept in this browser under KEY.
@@ -19,11 +20,21 @@ var SAMPLE={name:'Ready for dry season', goal:60000, end:'2027-04-30', opens:'',
 /* two weeks after season 2 opened. visited and again are out of the 231 donors emailed */
 var LIVE={raised:8450, donors:31, visited:96, again:24, recent:[['S$100','25/11/2026'],['S$50','24/11/2026'],['S$215','22/11/2026']]};
 
+/* the sample project of the redesign pages. Season 1 has the live figures of the page, which come from
+   assets/task245-data.js. off: donors who chose not to get emails. first: the state before anything is saved */
+var PROFILES={nepal:{
+  key:'agathos.task240.nepal.v1', first:'one', project:'Nepal Flash Flood Relief Program', owner:'National Churches Fellowship of Nepal', off:5, end:'2027-08-01',
+  namePh:'e.g. Rebuilding homes before the monsoon',
+  sample:{name:'Recovery and rebuilding', goal:60000, end:'2027-04-30', opens:'', tell:true, note:''},
+  live:{raised:8450, donors:31, visited:27, again:9, recent:[['S$100','2026-11-25','esther.goh'],['S$50','2026-11-24','guest'],['S$215','2026-11-22','priya_nair']]}
+}};
+var FIRST='open';
+
 var STATES=[['one','No new season'],['review','In review'],['open','Season 2 open'],['later','Opens later']];
 
 /* {state, draft: what the owner typed, or null for the sample, told: emailed after opening, reminded} */
 function preset(k, m){ return {state:k, draft:k==='one' || !m ? null : m.draft, told:false, reminded:false}; }
-function load(){ var raw=localStorage.getItem(KEY); return raw ? JSON.parse(raw) : preset('open'); }
+function load(){ var raw=localStorage.getItem(KEY); return raw ? JSON.parse(raw) : preset(FIRST); }
 function save(m){ localStorage.setItem(KEY, JSON.stringify(m)); return m; }
 
 function season2(m){
@@ -86,9 +97,13 @@ var COPY={
   dontT:'Your donors do not know about Season 2 yet', dont:function(n, all){ return n+' of your '+all+' Season 1 donors can get an email.'; },
   tellNow:function(n){ return 'Email '+n+' donors'; }, sendNow:'Send email', told:function(n){ return 'Email sent to '+n+' donors.'; },
   err:{name:'Say what this season is for.', goal:'Enter an amount above 0.', end:'Enter a date as DD/MM/YYYY.', past:'This date must be in the future.', order:'The end date must be after the opening date.', note:'Write a short message.'},
+  shut:'This season has closed, so its goal and milestones can’t change.',
   /* donors */
   rail:'Project seasons', toGo:' to go', past:function(r, n){ return 'Season 1 raised '+r+' from '+n+' donors.'; },
-  thanks:'This season has closed. Thank you to everyone who gave.', giveNow:'Give to Season 2',
+  thanks:'This season has closed. Thank you to everyone who gave.', giveNow:'Give to Season 2', giveOne:'Give to Season 1 now',
+  wait:'Not open yet', carry:function(n){ return n+' supporters carry over'; },
+  lead:function(n){ return 'Same page and same link. The '+n+' supporters of Season 1 carry over, so nobody starts from zero.'; },
+  notify:'Tell me when it opens', notifyOn:'You will hear first', notifyNote:'One email on opening day. Nothing else.', notifyOnNote:'We will email you the day Season 2 opens. Tap again to undo.',
   listT:'One page, every season', listB:'The link, the story and the supporters stay. Only the season changes, so a project can run for years without starting a new page from zero.'
 };
 
@@ -102,6 +117,15 @@ function check(f){
   return e;
 }
 
-return {KEY:KEY, NAME_MAX:NAME_MAX, NOTE_MAX:NOTE_MAX, TODAY:TODAY, OPENED:OPENED, NOW:NOW, PROJECT:PROJECT, S1:S1, LIVE:LIVE, STATES:STATES, COPY:COPY,
-  preset:preset, load:load, save:save, season2:season2, money:money, dmy:dmy, long:long, days:days, pct:pct, iso:iso, amount:amount, check:check};
+/* s1: {raised, goal, donors} of season 1 as the page has them now */
+function use(id, s1){
+  var p=PROFILES[id];
+  api.KEY=KEY=p.key; api.PROJECT=PROJECT=p.project; OWNER=p.owner; SAMPLE=p.sample; FIRST=p.first;
+  Object.assign(S1, s1, {mail:Math.max(0, s1.donors-p.off), end:p.end}); Object.assign(LIVE, p.live);
+  COPY.fromV='Agathos, for '+OWNER; COPY.subjectV=PROJECT+' has a new season'; COPY.namePh=p.namePh;
+}
+
+var api={KEY:KEY, NAME_MAX:NAME_MAX, NOTE_MAX:NOTE_MAX, TODAY:TODAY, OPENED:OPENED, NOW:NOW, PROJECT:PROJECT, S1:S1, LIVE:LIVE, STATES:STATES, COPY:COPY,
+  preset:preset, load:load, save:save, season2:season2, money:money, dmy:dmy, long:long, days:days, pct:pct, iso:iso, amount:amount, check:check, use:use};
+return api;
 })();

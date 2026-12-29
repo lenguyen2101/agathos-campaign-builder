@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agathos redesign concept · Manage Project · Seasons</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<link rel="stylesheet" href="assets/redesign-console.css">
+<link rel="stylesheet" href="assets/redesign-manage-seasons.css">
+</head>
+<body class="rd">
+<div id="rd-app"></div>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;padding:24px">This concept page needs JavaScript to render.</p></noscript>
+
+<!-- The main column. The frame around it comes from assets/redesign-console.js, the rules and words from assets/task240-data.js. -->
+<script type="text/html" id="rd-page">
+<div class="cs-h"><h1>{{c.title}}</h1></div>
+<p class="cs-lead">{{c.intro}}</p>
+<rd-if value="{{canStart}}"><div class="se-go"><button class="btn btn-p" type="button" data-start onClick="{{start}}">{{c.start}}</button><span>{{c.noPlan}}</span></div></rd-if>
+
+<section class="card cs-c se-c">
+  <ul class="se-l"><rd-for list="{{rows}}" as="r"><li>
+    <rd-if value="{{r.img}}"><img src="{{r.img}}" alt=""></rd-if><rd-if value="{{r.n}}"><i class="{{r.cls}}" aria-hidden="true">{{r.n}}</i></rd-if>
+    <div><b>{{r.title}}</b><small>{{r.line}}</small></div><span class="{{r.chipCls}}">{{r.chip}}</span>
+  </li></rd-for></ul>
+  <rd-if value="{{pend}}">
+    <div class="nt y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>{{c.pendT}}</b> <span class="se-sent">{{pend.sent}}</span><p>{{pend.text}}</p></div><span class="se-lks"><button class="cs-lk" type="button" data-edit onClick="{{edit}}">{{c.edit}}</button><button class="cs-lk red" type="button" onClick="{{drop}}">{{c.withdraw}}</button></span></div>
+  </rd-if>
+</section>
+
+<rd-if value="{{dn}}">
+<section class="card cs-c">
+  <div class="se-dh"><span class="se-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.8 7L12 13l8.200-6"/></svg></span><div><h2>{{dn.title}}</h2><p class="cs-hint">{{dn.text}}</p></div></div>
+  <rd-if value="{{dn.stats}}"><dl class="se-st"><rd-for list="{{dn.stats}}" as="x"><div><dt>{{x.t}}</dt><dd class="num">{{x.v}}</dd></div></rd-for></dl></rd-if>
+  <div class="se-df">
+    <rd-if value="{{dn.edit}}"><button class="btn btn-o btn-sm" type="button" data-edit onClick="{{edit}}">{{c.edit}}</button></rd-if>
+    <rd-if value="{{dn.tell}}"><button class="btn btn-o btn-sm" type="button" onClick="{{tell}}">{{dn.tell}}</button></rd-if>
+    <rd-if value="{{dn.remind}}"><button class="btn btn-o btn-sm" type="button" onClick="{{remind}}">{{c.remind}}</button><span>{{dn.remind}}</span></rd-if>
+    <rd-if value="{{dn.reminded}}"><span class="se-ok" tabindex="-1">{{dn.reminded}}</span></rd-if>
+    <rd-if value="{{dn.mail}}"><button class="cs-lk" type="button" data-mail onClick="{{see}}">{{c.seeMail}}</button></rd-if>
+  </div>
+</section>
+</rd-if>
+<rd-if value="{{more}}"><p class="se-more">{{c.again}}</p></rd-if>
+
+<rd-if value="{{s1}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm se-1" role="dialog" aria-modal="true" aria-labelledby="se-t">
+    <div class="pm-h"><h2 id="se-t">{{c.formT}}</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="se-step">{{s1.step}}</p>
+    <p class="pm-t">{{c.formI}}</p>
+    <div class="se-g"><rd-for list="{{s1.fields}}" as="f"><div class="{{f.wrap}}"><label for="{{f.id}}">{{f.label}}</label><div class="{{f.cls}}"><rd-if value="{{f.pre}}"><span class="fd-p" aria-hidden="true">{{f.pre}}</span></rd-if><input id="{{f.id}}" type="text" inputmode="{{f.mode}}" maxlength="{{f.max}}" autocomplete="off" data-first="{{f.first}}" data-enter placeholder="{{f.ph}}" value="{{f.value}}" onChange="{{f.put}}" aria-invalid="{{f.bad}}" aria-describedby="{{f.by}}"></div><span class="fd-e" id="{{f.eid}}">{{f.err}}</span><rd-if value="{{f.hint}}"><span class="fd-h" id="{{f.hid}}">{{f.hint}}</span></rd-if></div></rd-for></div>
+    <div class="nt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.500v4.500M12 8h.01"/></svg><span>{{c.closes}}</span></div>
+    <div class="pm-f"><button class="btn btn-o" type="button" onClick="{{close}}">{{c.cancel}}</button><button class="btn btn-p" type="button" onClick="{{s1.next}}">{{c.next}}</button></div>
+  </div></div>
+</rd-if>
+
+<rd-if value="{{s2}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm se-2" role="dialog" aria-modal="true" aria-labelledby="se-t">
+    <div class="pm-h"><h2 id="se-t">{{c.tellT}}</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <rd-if value="{{s2.step}}"><p class="se-step">{{s2.step}}</p></rd-if>
+    <p class="pm-t">{{s2.intro}}</p>
+    <rd-if value="{{s2.step}}"><div class="se-sw"><button class="swt" type="button" role="switch" id="se-tell" aria-checked="{{s2.on}}" aria-labelledby="se-tl" onClick="{{s2.flip}}"><i></i></button><span id="se-tl" onClick="{{s2.flip}}">{{c.tellBox}}</span></div></rd-if>
+    <rd-if value="{{s2.on}}"><div class="se-w">
+      <div class="fd"><label for="se-note">{{c.noteL}}</label><div class="{{s2.cls}}"><textarea id="se-note" maxlength="{{s2.max}}" onChange="{{s2.put}}" ref="{{s2.ref}}" aria-invalid="{{s2.bad}}" aria-describedby="se-notee"></textarea></div><span class="fd-h tn">{{s2.count}}</span><span class="fd-e" id="se-notee">{{s2.err}}</span></div>
+      <div class="fd"><span class="fd-l">{{c.mailL}}</span><rd-for list="{{mails}}" as="m"><div class="se-m" role="group" aria-label="{{c.mailL}}"><p class="se-mh"><span>{{c.from}}</span>{{c.fromV}}</p><p class="se-mh"><span>{{c.subject}}</span><b>{{c.subjectV}}</b></p><img src="assets/img/redesign/nepal-distribution.jpg" alt=""><div class="se-mb"><p>{{c.hi}}</p><p class="se-mn">{{m.note}}</p><div class="se-ms"><b>{{m.title}}</b><small>{{m.line}}</small></div><span class="se-mgo">{{c.see}}</span></div></div></rd-for></div>
+    </div></rd-if>
+    <div class="pm-f"><button class="btn btn-o" type="button" onClick="{{s2.back}}">{{s2.backL}}</button><button class="btn btn-p" type="button" onClick="{{s2.go}}">{{s2.goL}}</button></div>
+  </div></div>
+</rd-if>
+
+<rd-if value="{{seen}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm se-3" role="dialog" aria-modal="true" aria-labelledby="se-t">
+    <div class="pm-h"><h2 id="se-t">{{c.mailL}}</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <rd-for list="{{mails}}" as="m"><div class="se-m"><p class="se-mh"><span>{{c.from}}</span>{{c.fromV}}</p><p class="se-mh"><span>{{c.subject}}</span><b>{{c.subjectV}}</b></p><img src="assets/img/redesign/nepal-distribution.jpg" alt=""><div class="se-mb"><p>{{c.hi}}</p><p class="se-mn">{{m.note}}</p><div class="se-ms"><b>{{m.title}}</b><small>{{m.line}}</small></div><span class="se-mgo">{{c.see}}</span></div></div></rd-for>
+  </div></div>
+</rd-if>
+
+<rd-if value="{{wd}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm se-3" role="dialog" aria-modal="true" aria-labelledby="se-t">
+    <div class="pm-h"><h2 id="se-t">{{c.wdT}}</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="pm-t">{{c.wdB}}</p>
+    <div class="pm-f"><button class="btn btn-o" type="button" data-first onClick="{{close}}">{{c.keep}}</button><button class="btn btn-d" type="button" onClick="{{withdraw}}">{{c.withdraw}}</button></div>
+  </div></div>
+</rd-if>
+</script>
+
+<script src="assets/task246-data.js"></script>
+<script src="assets/task245-data.js"></script>
+<script src="assets/task240-data.js"></script>
+<script src="assets/redesign-seasons.js"></script>
+<script src="assets/redesign.js"></script>
+<script src="assets/redesign-console.js"></script>
+<script src="assets/redesign-manage-seasons.js"></script>
+</body>
+</html>

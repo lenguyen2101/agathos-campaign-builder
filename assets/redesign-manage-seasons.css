@@ -1,0 +1,78 @@
+/* Agathos redesign concept: Manage Project › Seasons (GitLab #240). Shared parts are in redesign-console.css. */
+.agx .se-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px;font-size:15px;color:#5A647A}
+.agx .se-go .btn{flex:none}
+
+/* the seasons, the newest first */
+.agx .cs-c.se-c{padding:10px 28px}
+.agx .se-l{margin:0;padding:0;list-style:none}
+.agx .se-l li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 0}
+.agx .se-l li + li{border-top:1px solid #E4EAF3}
+.agx .se-l img{width:84px;height:60px;border-radius:14px;object-fit:cover}
+.agx .se-n{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#EEF1F6;color:#5A647A;font-size:16px;font-weight:700;font-style:normal;font-variant-numeric:lining-nums}
+.agx .se-n.open{background:linear-gradient(180deg,#4A68C6,#2E4794);color:#FFFFFF}
+.agx .se-n.next{background:linear-gradient(180deg,#FFE08A,#F7CE54);color:#18214A}
+.agx .se-l b{display:block;font-size:17.5px;line-height:1.35;font-weight:600;letter-spacing:-0.01em;color:#1F2433;overflow-wrap:anywhere}
+.agx .se-l small{display:block;margin-top:3px;font-size:14.5px;line-height:21px;color:#5A647A;font-variant-numeric:lining-nums tabular-nums}
+.agx .se-c .nt{margin:4px 0 18px}
+.agx .nt b{font-weight:600}
+.agx .se-sent{margin-left:8px;color:#5A647A}
+.agx .nt p{margin-top:2px}
+.agx .se-lks{display:flex;flex:none !important;gap:18px}
+
+/* do my donors know? */
+.agx .se-dh{display:flex;align-items:flex-start;gap:18px}
+.agx .se-dh > div{flex:1;min-width:0}
+.agx .se-ic{display:flex;align-items:center;justify-content:center;width:48px;height:48px;flex:none;border-radius:50%;background:#EAF5FE;color:#354FA2}
+.agx .se-st{display:flex;gap:12px;margin:22px 0 0}
+.agx .se-st div{display:flex;flex:1;min-width:0;flex-direction:column-reverse;justify-content:flex-end;padding:16px 20px;border-radius:20px;background:#F5FAFF}
+.agx .se-st dt{font-size:14.5px;line-height:20px;color:#5A647A}
+.agx .se-st dd{margin:0;font-size:32px;line-height:38px}
+.agx .se-df{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px;font-size:14.5px;line-height:21px;color:#5A647A}
+.agx .se-df > span{flex:1 1 240px;min-width:0}
+.agx .se-ok{font-weight:600;color:#354FA2;outline:0}
+.agx .se-more{margin-top:22px;font-size:15px;color:#5A647A}
+
+/* the two steps */
+.agx .se-1{width:640px}
+.agx .se-2{width:880px}
+.agx .se-3{width:520px}
+.agx .se-step{margin-top:12px;font-size:14.5px;line-height:20px;font-weight:600;color:#354FA2}
+.agx .se-step + .pm-t{margin-top:4px}
+.agx .se-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.agx .se-all{grid-column:1 / -1}
+.agx .se-1 .nt{margin-top:24px}
+.agx .pm .fd-e:empty{display:none}
+.agx .se-sw{display:flex;align-items:center;gap:12px;width:fit-content;margin-top:20px;font-size:16px;line-height:24px;font-weight:600;color:#1F2433}
+.agx .se-sw span{cursor:pointer}
+.agx .se-w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.agx .se-w textarea{min-height:236px}
+
+/* the email, as the donor gets it */
+.agx .se-m{margin-top:8px;border:1px solid #D5DEEC;border-radius:20px;background:#FFFFFF;overflow:hidden;font-size:14.5px;line-height:1.5;color:#1F2433}
+.agx .se-3 .se-m{margin-top:20px}
+.agx .se-mh{display:flex;gap:10px;padding:9px 18px;border-bottom:1px solid #E4EAF3;font-size:13.5px;line-height:20px}
+.agx .se-mh span{width:54px;flex:none;color:#646E85}
+.agx .se-mh b{font-weight:600}
+.agx .se-m img{display:block;width:100%;height:130px;object-fit:cover}
+.agx .se-mb{padding:16px 18px 18px}
+.agx .se-mb p{margin-bottom:10px;white-space:pre-line;overflow-wrap:anywhere}
+.agx .se-ms{padding:12px 14px;border-radius:14px;background:#F5FAFF}
+.agx .se-ms b{display:block;font-weight:600;overflow-wrap:anywhere}
+.agx .se-ms small{display:block;font-size:13.5px;color:#646E85}
+.agx .se-mgo{display:flex;align-items:center;justify-content:center;height:44px;margin-top:12px;border-radius:999px;background:#354FA2;font-weight:600;color:#FFFFFF}
+
+.agx.m .se-go .btn{width:100%}
+.agx.m .cs-c.se-c{padding:4px 16px}
+.agx.m .se-l li{grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:start;padding:16px 0}
+.agx.m .se-l img{width:64px;height:52px}
+.agx.m .se-l .chip{grid-column:2;justify-self:start}
+.agx.m .se-lks{width:100%;padding-left:32px}
+.agx.m .se-dh{flex-direction:column;gap:12px}
+.agx.m .se-st{gap:8px}
+.agx.m .se-st div{padding:12px}
+.agx.m .se-st dt{font-size:13px;line-height:17px}
+.agx.m .se-st dd{font-size:26px;line-height:32px}
+.agx.m .se-df .btn{width:100%}
+.agx.m .se-df > span{flex-basis:100%}
+.agx.m .se-g,.agx.m .se-w{grid-template-columns:minmax(0,1fr)}
+.agx.m .se-w textarea{min-height:150px}

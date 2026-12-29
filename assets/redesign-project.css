@@ -155,7 +155,7 @@ body{margin:0}
 .agx.m .cols{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:20px}
 .agx.m .lcol,.agx.m .rcol{display:contents}
 
-/* Season picker: only the chosen season shows; the button opens the list (menu on desktop, bottom sheet on phones).
+/* Season picker: on the page once there is a second season. Only the chosen one shows; the button opens the list (menu on desktop, bottom sheet on phones).
    Season names are typed by the project owner, so a very long one wraps instead of being cut. */
 .agx .sk{position:relative;display:flex;align-items:center;gap:24px;margin-top:26px}
 .agx .skb{display:flex;align-items:center;gap:16px;min-width:0;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left}
@@ -170,7 +170,7 @@ body{margin:0}
 .agx .skd{display:block;width:7px;height:7px;flex:none;border-radius:50%;background:#B8C2D6}
 .agx .st-open .skd{background:#5FB5F9;box-shadow:0 0 0 3px rgba(95,181,249,0.28)}
 .agx .st-next .skd{background:#F7CE54}
-.agx .sk .fmenu{width:400px;max-height:none}
+.agx .sk .fmenu{width:400px;min-width:0;max-height:none}
 .agx .sko{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;margin:0;padding:6px 14px 6px 10px;border:0;border-radius:16px;background:transparent;color:inherit;font:inherit;text-align:left;transition:background .15s}
 .agx .sko + .sko{margin-top:2px}
 .agx .sko:hover,.agx .sko:focus-visible{background:#F3F7FC;outline:0}
@@ -183,7 +183,14 @@ body{margin:0}
 .agx .skn{display:block;width:36px;height:36px;flex:none;border-radius:50%;background:#FFFFFF;color:#646E85;text-align:center;font-size:14px;line-height:36px;font-weight:700;font-style:normal;font-variant-numeric:lining-nums}
 .agx .st-open .skn{background:linear-gradient(180deg,#4A68C6,#2E4794);color:#FFFFFF}
 .agx .st-next .skn{background:linear-gradient(180deg,#FFE08A,#F7CE54);color:#18214A}
-.agx .st-plan .skn{border:1.5px dashed #A9B5CB;line-height:33px}
+.agx .st-done .skn{background:#EEF1F6}
+/* the seasons at the end of the page */
+.agx .tlr .skn{width:44px;height:44px;font-size:16px;line-height:44px}
+.agx .tlr[aria-current="true"]{background:#F5FAFF}
+.agx .tlx b{overflow-wrap:anywhere}
+.agx.m .tlm{padding-left:56px}
+.agx.m .tlm small{width:100%}
+.agx.m .tlr{align-items:flex-start}
 .agx.m .sk{display:block;margin-top:20px;padding:12px 0;border-top:1px solid #E4EAF3;border-bottom:1px solid #E4EAF3}
 .agx.m .skb{width:100%;justify-content:space-between}
 /* 20px keeps the longest name ("Safe water for every village", 253px) on one line in the 268px of a 360px phone */
@@ -335,3 +342,12 @@ body{margin:0}
 .agx .bdp.rows small{font-size:14px}
 .agx .bdp.rows b{margin-top:0;font-size:16px}
 @media (prefers-reduced-motion:reduce){.agx .msb i,.agx .msa .chev{transition:none}}
+
+/* Seasons (GitLab #240): one set of photos, whatever the season, so ten small photos share the row */
+.agx .strip.fit .th{flex:1 1 0;width:auto;min-width:0;height:60px;border-radius:14px}
+.agx.m .strip.fit .th{flex:none;width:76px}
+.agx .give .amount:first-child{margin-top:0}
+.agx .cgr{margin-top:26px;font-size:18px;line-height:1.35;font-weight:600;color:#1F2433;overflow-wrap:anywhere}
+.agx .pane h3 + .cgr{margin-top:16px}
+.agx .pane .pb .cgr + p{margin-top:2px}
+.agx .pane .cgr + p + .lst{margin-top:10px}

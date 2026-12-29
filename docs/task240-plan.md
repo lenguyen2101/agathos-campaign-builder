@@ -1,6 +1,6 @@
 # /task240: một trang project, nhiều season, trên giao diện hiện tại (GitLab #240)
 
-**Trạng thái (29/12/2026):** bản 2 đã dựng theo góp ý của Josias, bản Current, anh ra lệnh commit và push lên main. Chờ Josias xem. Bản 1 đã lên main ngày 22/12/2026.
+**Trạng thái (29/12/2026):** bản 2 theo góp ý của Josias. Bản Current đã lên main (`3d524e4`). Bản redesign đã dựng, anh ra lệnh commit và push lên main. Chờ Josias xem. Bản 1 đã lên main ngày 22/12/2026.
 
 ## Nguồn
 - **Task #240** "POs with an existing project page do not want to move to a new project page".
@@ -48,9 +48,22 @@ Việc Agathos duyệt được giả lập bằng nút State.
 Tự đặt: 231/243 donor nhận được email, 96 đã vào trang, 24 đã cho lại, Season 2 "Ready for dry season" S$8,450/S$60,000. Số của Season 1 là số của trang đang chạy. Muốn có số "đã vào trang" thật thì backend phải ghi nhận lượt bấm từ email.
 
 ### Chưa làm
-- Bản redesign: `redesign-project.html` vẫn là ý tưởng cũ với 4 season, và chưa có trang Seasons của PO.
-- Các trang #245 (`task245`, `task245-settings`, `redesign-manage-giving`) vẫn liệt kê 4 season. Chờ Josias đồng ý hướng này rồi sửa cùng lúc.
+- Hai trang #245 bản Current (`task245`, `task245-settings`) vẫn liệt kê 4 season. Chờ Josias đồng ý hướng này rồi sửa.
 - Màn admin duyệt season.
+
+### Bản redesign (29/12/2026)
+Anh giao: *"làm luôn bản redesign cho #240 đi em"*. Cùng luật, cùng chữ với bản Current; project mẫu là Nepal.
+- **Trang project:** `redesign-project.html`. Xem từng trạng thái bằng `?season=one`, `review`, `open`, `later`.
+  - Mặc định là `one`, trang không có chữ "season" nào, nên link của #245 và #246 vẫn mở đúng nội dung cũ.
+  - Có season mới thì hiện nút chọn season (hướng B anh chọn ngày 22/12) và danh sách "One page, every season".
+  - Đổi season chỉ đổi khung Give. Ảnh là của cả trang, nên luôn đủ 10 ảnh; bản cũ chia ảnh theo season.
+  - Tab Contributions chia nhóm theo season. Khung Give của season đã đóng không hiện mốc.
+- **Trang PO:** `redesign-manage-seasons.html`, mục Seasons trong menu Manage Project. Xem bằng `?state=one`, `review`, `open`, `later`. Trang này không có nút duyệt, nên đổi `?state=` thì giữ nguyên những gì PO vừa nhập.
+- **Giving Settings (`redesign-manage-giving.html`):** season lấy từ trang Seasons, không còn 4 season cố định. Goal của Season 2 ở hai trang là một. Season đã đóng thì khoá goal và mốc. Rút lại season thì mốc của season đó bị xoá theo.
+- **File mới:** `redesign-manage-seasons.html`, `assets/redesign-manage-seasons.js`, `assets/redesign-manage-seasons.css`, `assets/redesign-seasons.js`. Dữ liệu lưu ở khoá `agathos.task240.nepal.v1`.
+- **Sửa file dùng chung:** `task240-data.js` thêm project Nepal; vài câu chữ trong `task240.js` chuyển sang file dữ liệu; `redesign.js` bỏ danh sách 4 season mẫu; `redesign.css` thêm nhãn xám cho "Closed"; `redesign-console.js` thêm mục Seasons.
+- **Số mẫu:** 60/65 donor nhận được email, 27 đã vào trang, 9 đã cho lại. Season 1 dùng số của khung Give. Trang ghi 65 contributions; em coi như 65 donor.
+- **Kiểm tra trên Chrome:** bài mới 157/157, gồm bàn phím và 8 bề rộng từ 360 đến 1920px. Bài cũ: #240 Current 90/90, #245 luật 51/51, Current 52/52, redesign 47/47, #246 redesign 33/33, trang project 25/25. 24 trang không được đổi có HTML giống hệt bản trên main. Chưa kiểm Safari và điện thoại thật.
 
 ### Kiểm tra (29/12/2026)
 Chrome: #240 90/90, thanh season trên điện thoại 3/3, #245 dùng chung CSS 52/52. Đã xem ảnh chụp cả 4 trạng thái. Chưa kiểm Safari và điện thoại thật.
@@ -77,3 +90,4 @@ Tên, ngày mở và mô tả của Season 2, 3, 4 là chữ mẫu em viết, c�
 - 22/12/2026, anh: *"commit và push lên main luôn đi em"*. Commit chung task 240 và 243.
 - 22/12/2026, anh (ảnh thanh review): *"Tắt cái lựa chọn design New concept với Current đi em. Rồi commit và push liền cho anh"*. Bỏ nút Current | New concept trên thanh review của cả task 240 và 243, còn Desktop | Phone.
 - 29/12/2026: làm bản 2 theo góp ý của Josias. Anh: *"commit và push đi em"*. Commit chung với phần sửa task 243.
+- 29/12/2026, anh: *"làm luôn bản redesign cho #240 đi em"*. Dựng xong, anh: *"commit và push đi em"*.

@@ -21,12 +21,11 @@
 .agx .msl li:first-child{border-top:0}
 
 /* season: the chosen one is pale blue with a deep blue edge */
-.agx .mg-ss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.agx .mg-ss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .agx .mg-ss button{display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px 13px;border:1.5px solid #DCE5F1;border-radius:20px;background:#FFFFFF;color:#1F2433;text-align:left;transition:background .15s,border-color .15s}
 .agx .mg-ss button:hover{border-color:#A9C6EC}
 .agx .mg-ss [aria-pressed="true"]{border-color:#354FA2;background:#E3F1FE}
-.agx .mg-ss small{font-size:13px;line-height:18px;font-weight:600;color:#354FA2}
-.agx .mg-ss b{flex:1;margin-top:2px;font-size:15.5px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.agx .mg-ss b{flex:1;font-size:15.5px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
 .agx .mg-st{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;line-height:18px;color:#5A647A}
 .agx .mg-st i{width:7px;height:7px;border-radius:50%;background:#B8C2D6}
 .agx .mg-st.on i{background:#5FB5F9;box-shadow:0 0 0 3px rgba(95,181,249,0.28)}
@@ -37,7 +36,6 @@
 .agx .mg-l{display:block;font-size:14.5px;line-height:20px;font-weight:600;color:#1F2433}
 .agx:not(.m) .mg-l.only-m{display:none}
 .agx .mg-v{display:block;margin-top:4px;font-size:36px;line-height:1.15}
-.agx .mg-v.un{font-size:22px;font-weight:500;color:#646E85}
 .agx .mg-dt{margin-top:24px;padding-top:24px;border-top:1px solid #E4EAF3}
 .agx .mg-2{display:flex;flex-wrap:wrap;gap:16px 56px}
 .agx .mg-2 b,.agx .mg-tx b,.agx .mg-now{display:block;margin-top:4px;font-size:19px;line-height:1.4;font-weight:600;color:#1F2433}
@@ -70,7 +68,7 @@
 .agx .pm p.mg-nt:empty{display:none}
 .agx .mg-why{margin-top:6px;font-size:15.5px;line-height:1.55;color:#1F2433;overflow-wrap:anywhere}
 
-.agx.m .mg-ss{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.agx.m .mg-ss{gap:10px}
 .agx.m .mg-ss button{padding:12px 13px 11px;border-radius:18px}
 .agx.m .mg-ss b{font-size:14.5px}
 .agx.m .mg-row{flex-wrap:wrap;gap:12px 16px}

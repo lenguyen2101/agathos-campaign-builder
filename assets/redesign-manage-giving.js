@@ -1,12 +1,12 @@
 /* Agathos redesign concept: Manage Project › Giving Settings, with a goal and milestones for every
    season (GitLab #245). Milestone rules and copy are in assets/task245-data.js, shared with
-   /task245-settings; the change request follows /task230. What the owner saves here shows on
-   redesign-project.html.
-     ?state=<key>   a sample state: part, none, all, pending, up, down */
+   /task245-settings; the change request follows /task230. The seasons are the ones the owner has
+   started on redesign-manage-seasons.html (#240): with none, there is no season on this page.
+   What the owner saves here shows on redesign-project.html.
+     ?state=<key>   a sample state, with no new season: part, none, all, pending, up, down */
 (function () {
   'use strict';
-  const C = MS.COPY, M = GIV.money, PROJECT = 'nepal';
-  const START = '28/08/2026', END = '01/08/2027';
+  const C = MS.COPY, M = GIV.money;
   const LIVE = 'This project is live, so changes here need to be reviewed by Agathos.';
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const two = (n) => (n < 10 ? '0' : '') + n;
@@ -26,16 +26,25 @@
     constructor() {
       super();
       const k = RD.query('state');
-      this.m = k ? MS.save(MS.preset(k)) : MS.load();
-      this.state = { season: 1, endReq: null };
-      window.addEventListener('storage', (e) => { if (e.key === MS.KEY && !this.state.dlg) { this.m = MS.load(); this.setState({}); } });
+      if (k) { RDS.state('one'); MS.save(MS.preset(k)); }
+      this.read();
+      this.state = { season: 0, endReq: null };
+      window.addEventListener('storage', (e) => {
+        if (!RDS.isMine(e.key) || this.state.dlg) return;
+        this.read();
+        this.setState(e.key === SEA.KEY ? { season: 0, endReq: null } : {});
+      });
     }
+    read() { const r = RDS.read(); this.m = r.ms; this.sea = r.sea; }
     onKey(e) {
       if (e.key === 'Enter' && e.target.hasAttribute && e.target.hasAttribute('data-enter')) { e.preventDefault(); this.saveGoal(); return; }
       super.onKey(e);
     }
-    cur() { return this.m.seasons[this.state.season]; }
-    raised() { return this.state.season === 1 ? MS.totals(this.m, PROJECT).raised : 0; }
+    /* the picked season: at first the open one */
+    n() { return this.state.season || RDS.now(this.sea); }
+    cur() { return this.m.seasons[this.n()]; }
+    info() { return RDS.list(this.sea)[this.n() - 1]; }
+    raised() { return this.info().raised; }
     keep() { this.m.state = ''; MS.save(this.m); }
 
     /* ---------- milestones ---------- */
@@ -61,7 +70,7 @@
     editor() {
       const s = this.state, rows = s.rows, n = rows.length;
       return {
-        title: C.dlg(s.season), full: n >= MS.MAX, canClear: MS.full(this.cur()).length > 0 && !rows.some((r) => r.locked),
+        title: RDS.list(this.sea).length > 1 ? C.dlg(this.n()) : C.title, full: n >= MS.MAX, canClear: MS.full(this.cur()).length > 0 && !rows.some((r) => r.locked),
         /* a new row goes in front of the last one, which is always the goal */
         add: () => this.editRows((l) => { l.splice(l.length - 1, 0, { text: '', amount: '', locked: false }); return l.length - 2; }),
         clear: () => { this.cur().ms = []; this.done('[data-ms]', C.saved); },
@@ -86,48 +95,48 @@
       if (!v) { this.setState({ valErr: C.err.goal }); this.focus('#mg-g'); return; }
       s.ms = MS.changeGoal(s, v, 0).ms;
       s.goal = v;
+      this.sea.draft = Object.assign(SEA.season2(this.sea), { goal: v });
+      SEA.save(this.sea);
       this.done('[data-goal]', C.goalSaved);
     }
 
     /* ---------- change requests ---------- */
-    req(f) { return f === 'goal' ? MS.request(this.m.seasons[1]) : this.state.endReq; }
+    req(f) { return this.info().status !== 'open' ? null : f === 'goal' ? MS.request(this.cur()) : this.state.endReq; }
     show(f, v) { return f === 'goal' ? M(v) : v; }
-    now(f) { return f === 'goal' ? M(this.m.seasons[1].goal) : END; }
+    now(f) { return f === 'goal' ? M(this.cur().goal) : SEA.dmy(this.info().end); }
     parsed(f) {
       const v = this.state.val;
-      if (f === 'goal') { const n = GIV.parseAmount(v); return n && n !== this.m.seasons[1].goal ? n : null; }
+      if (f === 'goal') { const n = GIV.parseAmount(v); return n && n !== this.cur().goal ? n : null; }
       const d = day(v);
-      return d && d > day(START) && v.trim() !== END ? v.trim() : null;
+      return d && d > day(SEA.dmy(this.info().start)) && v.trim() !== this.now('end') ? v.trim() : null;
     }
     store(f, r) {
-      if (f === 'goal') { this.m.seasons[1].req = r && { value: r.value, reason: r.reason, at: r.at.toISOString() }; this.keep(); }
+      if (f === 'goal') { this.cur().req = r && { value: r.value, reason: r.reason, at: r.at.toISOString() }; this.keep(); }
       else this.setState({ endReq: r });
       this.closeDlg('[data-' + f + ']');
     }
-    openAsk(f) { return () => this.openDlg('ask', { f: f, val: f === 'goal' ? M(this.m.seasons[1].goal).slice(2) : END, why: '' }); }
+    openAsk(f) { return () => this.openDlg('ask', { f: f, val: f === 'goal' ? M(this.cur().goal).slice(2) : this.now('end'), why: '' }); }
     pend(f) {
       const r = this.req(f);
       return r && { req: true, sent: 'Sent ' + sentAt(r.at) + ' · change ' + (f === 'end' ? 'end date ' : '') + 'to ' + this.show(f, r.value), view: () => this.openDlg('seen', { f: f }), drop: () => this.openDlg('drop', { f: f }) };
     }
 
     view() {
-      const s = this.state, one = s.season === 1, sea = this.cur(), raised = this.raised(), p = MS.progress(sea, raised);
+      const s = this.state, d = this.info(), all = RDS.list(this.sea), live = d.status === 'open', shut = d.status === 'done', sea = this.cur(), raised = d.raised, p = MS.progress(sea, raised);
       const v = {
         c: C, live: LIVE, close: () => this.closeDlg(), closeBg: this.closeBg(),
-        seasons: this.seasonData().map((d) => ({
-          n: d.n, label: C.season(d.n), name: d.name, on: d.n === s.season, state: this.m.seasons[d.n].open ? C.open : C.closed, cls: this.m.seasons[d.n].open ? 'mg-st on' : 'mg-st',
-          pick: () => this.setState({ season: d.n })
-        })),
+        many: all.length > 1,
+        seasons: all.map((x) => ({ n: x.n, name: x.title, on: x.n === d.n, state: x.chip, cls: x.status === 'open' ? 'mg-st on' : 'mg-st', pick: () => this.setState({ season: x.n }) })),
         goal: Object.assign({
-          value: sea.goal ? M(sea.goal) : C.notSet, cls: sea.goal ? 'mg-v num' : 'mg-v un', note: one ? (this.req('goal') ? '' : LIVE) : C.early,
-          act: one ? (this.req('goal') ? '' : 'Request a change') : sea.goal ? C.changeGoal : C.setGoal,
-          open: one ? this.openAsk('goal') : () => this.openDlg('set', { val: sea.goal ? M(sea.goal).slice(2) : '', valErr: '' })
-        }, one ? this.pend('goal') : null),
-        dates: one ? Object.assign({ start: START, end: END, free: !this.req('end'), open: this.openAsk('end') }, this.pend('end')) : null,
+          value: M(sea.goal), note: live ? (this.req('goal') ? '' : LIVE) : shut ? SEA.COPY.shut : C.early,
+          act: live ? (this.req('goal') ? '' : 'Request a change') : shut ? '' : C.changeGoal,
+          open: live ? this.openAsk('goal') : () => this.openDlg('set', { val: M(sea.goal).slice(2), valErr: '' })
+        }, this.pend('goal')),
+        dates: d.status === 'next' ? null : Object.assign({ start: SEA.dmy(d.start), end: SEA.dmy(d.end), free: live && !this.req('end'), open: this.openAsk('end') }, this.pend('end')),
         edit: () => { this.openDlg('ed', { rows: MS.draft(sea, raised), err: [] }); this.focus('#mg-0t'); },
-        msEmpty: p.n ? '' : sea.goal ? C.none : C.noGoal(s.season), canAdd: !!sea.goal,
+        msEmpty: p.n ? '' : C.none, canEdit: !shut,
         ms: p.n ? {
-          bar: C.bar(p.done, p.n, M(raised), M(sea.goal)), toGo: MS.toGo(p, raised), pending: one && !!this.req('goal'), newLast: sea.ms[sea.ms.length - 1].text ? '' : C.newLast(M(sea.goal)),
+          bar: C.bar(p.done, p.n, M(raised), M(sea.goal)), toGo: shut ? '' : MS.toGo(p, raised), pending: !!this.req('goal'), newLast: sea.ms[sea.ms.length - 1].text ? '' : C.newLast(M(sea.goal)),
           list: p.list.map((x) => ({
             text: x.text, amount: M(x.amount), done: x.done, now: x.next, todo: !x.done && !x.next, cls: x.done ? 'done' : x.next ? 'now' : '',
             grow: 'flex-grow: ' + x.width.toFixed(3), fill: 'width: ' + x.fill.toFixed(2) + '%'
@@ -136,7 +145,7 @@
       };
       if (s.dlg === 'ed') v.ed = this.editor();
       if (s.dlg === 'set') {
-        v.set = { title: C.goalT(s.season), value: s.val, put: (e) => this.setState({ val: e.target.value, valErr: '' }), err: s.valErr, bad: s.valErr ? 'true' : null, cls: 'fd-b' + (s.valErr ? ' bad' : ''), note: MS.goalNote(sea, GIV.parseAmount(s.val), 0), save: () => this.saveGoal() };
+        v.set = { title: C.goalT(d.n), value: s.val, put: (e) => this.setState({ val: e.target.value, valErr: '' }), err: s.valErr, bad: s.valErr ? 'true' : null, cls: 'fd-b' + (s.valErr ? ' bad' : ''), note: MS.goalNote(sea, GIV.parseAmount(s.val), 0), save: () => this.saveGoal() };
       }
       if (s.dlg === 'ask') {
         const A = ASK[s.f], g = s.f === 'goal', value = this.parsed(s.f);

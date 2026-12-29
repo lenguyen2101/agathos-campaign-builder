@@ -20,7 +20,7 @@ function seasons(){
     {n:1, st:open?'done':'open', line:open ? C.closed+' · '+M(S1.raised)+' raised' : C.open+' · 33 days to go', chip:open?C.closed:C.open,
       text:C.goal(M(S1.goal))+' · '+(open ? C.ended(SEA.dmy(SEA.OPENED)) : C.ends(SEA.dmy(S1.end))), meta:M(S1.raised)+' raised · '+C.donors(S1.donors)},
     {n:2, st:open?'open':'next', name:s.name, line:open ? C.open+' · '+SEA.days(SEA.NOW, s.end)+' days to go' : C.opensOn(SEA.long(s.opens)), chip:open?C.open:C.opensOn(SEA.dmy(s.opens)),
-      text:C.goal(M(s.goal))+' · '+C.ends(SEA.dmy(s.end)), meta:open ? M(L.raised)+' raised · '+C.donors(L.donors) : S1.donors+' supporters carry over', s:s}
+      text:C.goal(M(s.goal))+' · '+C.ends(SEA.dmy(s.end)), meta:open ? M(L.raised)+' raised · '+C.donors(L.donors) : C.carry(S1.donors), s:s}
   ];
 }
 function now(){ return m.state==='open' ? 2 : 1; }
@@ -37,7 +37,7 @@ function money(r, g, n){
 function give(l){
   var d=l[season-1];
   if(!d) return CP.giveBox({});
-  var chip='<span class="ss-chip '+d.st+'">'+C.season(d.n)+' · '+(d.st==='next' ? 'Not open yet' : d.chip)+'</span>';
+  var chip='<span class="ss-chip '+d.st+'">'+C.season(d.n)+' · '+(d.st==='next' ? C.wait : d.chip)+'</span>';
   if(d.n===1 && d.st==='open') return CP.giveBox({chip:chip});
   if(d.st==='done') return '<div class="pp-give">'+chip+money(S1.raised, S1.goal, S1.donors)+'<p class="ss-past">'+C.thanks+'</p>'+
     '<button type="button" class="ss-now" data-act="season" data-n="2">'+C.giveNow+'</button></div>';
@@ -45,10 +45,10 @@ function give(l){
     '<div class="days">'+IC.clock+'<span><b>'+SEA.days(SEA.NOW, d.s.end)+' days</b>'+C.toGo+'</span><span class="t37-tax">'+IC.tick+'Tax-deductible</span></div>'+
     money(L.raised, d.s.goal, L.donors)+'<a class="give" href="task237.html#/donate" data-act="give">Give</a>'+
     '<p class="ss-past">'+C.past(M(S1.raised), S1.donors)+'</p></div>';
-  return '<div class="pp-give ss-wait">'+chip+'<h3>'+d.line+'</h3><p><b>'+h(d.s.name)+'.</b> Same page and same link. The '+S1.donors+' supporters of Season 1 carry over, so nobody starts from zero.</p>'+
-    '<button type="button" class="give'+(notify?' done':'')+'" data-act="notify" aria-pressed="'+notify+'">'+(notify ? IC.tick+'You will hear first' : 'Tell me when it opens')+'</button>'+
-    '<a class="ss-now" href="task237.html#/donate" data-act="give">Give to Season 1 now</a>'+
-    '<small class="note">'+(notify ? 'We will email you the day Season 2 opens. Tap again to undo.' : 'One email on opening day. Nothing else.')+'</small></div>';
+  return '<div class="pp-give ss-wait">'+chip+'<h3>'+d.line+'</h3><p><b>'+h(d.s.name)+'.</b> '+C.lead(S1.donors)+'</p>'+
+    '<button type="button" class="give'+(notify?' done':'')+'" data-act="notify" aria-pressed="'+notify+'">'+(notify ? IC.tick+C.notifyOn : C.notify)+'</button>'+
+    '<a class="ss-now" href="task237.html#/donate" data-act="give">'+C.giveOne+'</a>'+
+    '<small class="note">'+(notify ? C.notifyOnNote : C.notifyNote)+'</small></div>';
 }
 function list(l){
   return '<section class="pp-card ss-list" aria-labelledby="ss-lt"><h3 id="ss-lt">'+C.listT+'</h3><p class="sub">'+C.listB+'</p>'+

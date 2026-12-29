@@ -15,7 +15,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Home | `/` | `redesign.html` | Có | Hero và nav theo `home.html`; Agathos Impact ở vị trí 2, có Trusted by our partners |
 | Support a Cause | `/support-a-cause` | `redesign-support-a-cause.html` | Có (21/12) | Hai tab Projects / Organizations, lọc, Load More, tham số URL như trang thật. Điện thoại theo UX trang thật: chip 3 hàng + "+N more" mở bottom sheet (dòng của panel desktop, 1 cột), Status / Country chung một hàng dưới chip. Country có ô gõ tìm như trang thật. Dữ liệu chép từ agathos.be ngày 21/12 |
 | Campaign | `/campaigns/:campaignSlug` | `redesign-campaign.html` | Có (21/12) | Campaign 1 "Hidden Causes. Visible Impact.", đúng nội dung trang thật |
-| Project (chi tiết) | `/projects/<slug>-<id>` | `redesign-project.html` | Có | Theo trang project Nepal thật. 29/12: thêm mốc gây quỹ trong khung Give (#245) và khoản "Brought in by Agathos" (#246), hai phần này là dữ liệu mẫu |
+| Project (chi tiết) | `/projects/<slug>-<id>` | `redesign-project.html` | Có | Theo trang project Nepal thật. 29/12: thêm mốc gây quỹ trong khung Give (#245) và khoản "Brought in by Agathos" (#246), hai phần này là dữ liệu mẫu. Season chỉ hiện khi PO đã mở season mới (#240) |
 | Project private | `/projects/<slug>-<id>` (`accessType` khác PUBLIC) | `redesign-project-private.html` | Có (22/12) | Project 34751 "Please Support agathos", mở từ nút Leave a love gift trên Home. Popup Private Project mới, chờ team duyệt chữ. Give now mở `redesign-donate.html?project=34751` |
 | Donate | trong trang Project | `redesign-donate.html` | Có | Theo task 237 trên `main` (vòng Josias 18/12) |
 | Organization (chi tiết) | `/organization/…` | `redesign-organisation.html` | Có (21/12) | Theo trang thật; The Treasure Box Singapore, `?id=574` NCFN; tab Projects / Events (`?tab=events`). Dữ liệu chép từ agathos.be ngày 21/12 |
@@ -59,7 +59,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Trang thật | Route | Concept | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- |
 | Start a Project (onboarding) | `/start-a-project` | | Chưa | Repo có `onboarding.html` (v1.5), giao diện cũ |
-| Manage Project | `/manage-project/` | `redesign-manage-giving.html` | Một phần (29/12) | Mới có Giving Settings, kèm goal và mốc cho từng season (#245). Các mục khác trong menu chưa làm; mục Seasons (#240) mới có bản Current: `task240-manage.html`. Bản cũ: `task230.html`, `task245-settings.html` |
+| Manage Project | `/manage-project/` | `redesign-manage-giving.html`, `redesign-manage-seasons.html` | Một phần (29/12) | Có Giving Settings, kèm goal và mốc cho từng season (#245), và Seasons (#240). Các mục khác trong menu chưa làm. Bản cũ: `task230.html`, `task245-settings.html` |
 | Manage Event | `/manage-event` | | Chưa | Như trên |
 | Create Event | `/events/create`, `/events/create/:projectId` (và các bước `add-ticket`, `registration-form`, `approval`) | | Chưa | Cần đăng nhập |
 | Manage Organization | `/manage-organization` | | Chưa | |

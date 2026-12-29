@@ -29,7 +29,7 @@
     ],
     owner: [
       ['Set Up', [['Project Information'], ['Giving Settings', 'redesign-manage-giving.html'], ['Item Donations'], ['Volunteers']]],
-      ['While Live', [['Updates'], ['Transactions']]],
+      ['While Live', [['Seasons', 'redesign-manage-seasons.html'], ['Updates'], ['Transactions']]],
       ['Wrap Up', [['Impact Report']]]
     ]
   };

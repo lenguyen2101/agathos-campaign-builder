@@ -4,8 +4,11 @@
    are the live values of agathos.be/projects/Nepal-Flash-Flood-Relief-Program-102475 (21/12/2026).
    The gifts brought in by Agathos (GitLab #246, assets/task246-data.js) and the milestones (#245,
    assets/task245-data.js) are sample data: they split the same S$17,417 and S$74,000.
+   Seasons (#240, assets/redesign-seasons.js) are on the page only when the project owner has started
+   one and Agathos has approved it. Without one the page has no season on it.
      ?tab=contributions   opens that tab
-     ?state=<key>         a sample state of the milestones: part, none, zero, all, over, long */
+     ?season=<key>        a sample state of the seasons: one, review, open, later
+     ?state=<key>         a sample state of the milestones, with no new season: part, none, zero, all, over, long */
 (function () {
   'use strict';
 
@@ -26,18 +29,23 @@
     { src: 'nepal-roadside.jpg', label: 'roadside distribution' },
     { src: 'nepal-survey.jpg', label: 'looking over the flooded area', caption: 'NCF Nepal initially visited to Nuwakot flood area.' }
   ];
-  /* The season list at the end of the page shows this many rows before "Show all". */
-  const LIST_MAX = 4;
-  const PROJECT = 'nepal';
+  const PROJECT = RDS.PROJECT, SC = SEA.COPY;
+  const CHIP = { open: 'chip chip-g', next: 'chip chip-y', done: 'chip chip-n' };
 
   class ProjectPage extends RD.Page {
     constructor() {
       super();
-      const k = RD.query('state');
-      this.ms = k ? MS.save(MS.preset(k)) : MS.load();
+      const k = RD.query('state'), q = RD.query('season');
+      if (k || RDS.known(q)) RDS.state(k ? 'one' : q);
+      if (k) MS.save(MS.preset(k));
+      Object.assign(this, RDS.read());
       if (RD.query('tab') === 'contributions') this.state = { tab: 3 };
-      /* recorded or edited in another tab */
-      window.addEventListener('storage', () => { this.ms = MS.load(); this.setState({}); });
+      /* a gift, a milestone or a season saved in another tab */
+      window.addEventListener('storage', (e) => {
+        if (!RDS.isMine(e.key)) return;
+        Object.assign(this, RDS.read());
+        this.setState(e.key === SEA.KEY ? { season: 0, sm: false, notify: false } : {});
+      });
       document.addEventListener('keydown', (e) => {
         const s = this.st();
         if (s.lb) {
@@ -59,15 +67,14 @@
       });
     }
     componentWillUnmount() { this._dead = true; clearInterval(this._timer); clearTimeout(this._copyT); }
-    st() { return Object.assign({ season: 1, sm: false, p: 0, notify: false, all: false, tab: 0, bd: false, mo: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
-    photoSet(season) { return season === 1 ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9]; }
+    st() { return Object.assign({ season: 0, sm: false, p: 0, notify: false, tab: 0, bd: false, mo: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
     start() {
       clearInterval(this._timer);
       this._timer = setInterval(() => {
         if (this._dead) return;
         const s = this.st();
         if (s.lb) return;
-        this.setState({ p: (s.p + 1) % this.photoSet(s.season).length });
+        this.setState({ p: (s.p + 1) % PHOTOS.length });
       }, 7000);
     }
     openSeasons() {
@@ -80,9 +87,15 @@
       const b = document.querySelector('.skb');
       if (b) b.focus({ preventScroll: true });
     }
+    /* from the list at the end of the page, or from the closed season: back up to the picker */
+    toTop() {
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById('seasontop').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      document.querySelector('.skb').focus({ preventScroll: true });
+    }
     stepLb(d) {
       const s = this.st();
-      const n = this.photoSet(s.season).length;
+      const n = PHOTOS.length;
       this.setState({ lbi: (s.lbi + d + n) % n });
     }
     closeLb() {
@@ -103,22 +116,34 @@
       this.setState({ copied: true });
       this._copyT = setTimeout(() => { if (!this._dead) this.setState({ copied: false }); }, 2000);
     }
-    /* the Give card, its milestones, Recent Donations and the Contributions tab */
-    giftVals(t) {
-      const M = GIV.money, C = GIV.COPY, T = MS.COPY, open = this.st().mo, p = MS.progress(this.ms.seasons[1], t.raised), sum = p.n ? MS.summary(p, t.raised, open) : null;
+    /* the Give card of the picked season, its milestones, Recent Donations and the Contributions tab */
+    giftVals(t, d, many) {
+      const M = GIV.money, C = GIV.COPY, T = MS.COPY, open = this.st().mo, L = SEA.LIVE, S1 = SEA.S1, two = d.n === 2;
+      if (two) t = { raised: d.raised, goal: d.goal, count: d.count, days: SEA.days(SEA.NOW, d.end), online: d.raised, agathos: 0, offline: 0 };
+      /* a closed season has nothing left to reach, so it shows its total and no milestones */
+      const p = MS.progress(this.ms.seasons[d.n], t.raised), show = p.n && d.status === 'open', sum = show ? MS.summary(p, t.raised, open) : null;
       const pct = (t.raised / t.goal * 100).toFixed(1).replace('.0', '') + '%';
-      const all = GIV.contributions(PROJECT).map((d) => ({
-        name: d.name, date: GIV.long(d.date), amount: M(d.amount), agathos: d.agathos, anon: d.anon, letter: d.anon ? '' : d.name.charAt(0).toUpperCase(),
-        av: d.anon ? 'av an' : 'av', r: d.agathos ? 'r ag' : 'r'
-      }));
+      const row = (g) => ({
+        name: g.name, date: GIV.long(g.date), amount: M(g.amount), agathos: g.agathos, anon: g.anon, letter: g.anon ? '' : g.name.charAt(0).toUpperCase(),
+        av: g.anon ? 'av an' : 'av', r: g.agathos ? 'r ag' : 'r'
+      });
+      const one = GIV.contributions(PROJECT).map(row), groups = [{ title: many ? SC.season(1) : '', line: C.line(S1.donors, M(S1.raised), M(S1.goal)), list: one }];
+      let recent = one;
+      if (this.sea.state === 'open') {
+        const s2 = RDS.list(this.sea)[1];
+        recent = L.recent.map((g) => row({ amount: SEA.amount(g[0]), date: g[1], name: g[2], anon: g[2] === 'guest' }));
+        groups.unshift({ title: s2.title, line: C.line(s2.count, M(s2.raised), M(s2.goal)), list: recent });
+      }
       return {
         give: {
-          raised: M(t.raised), goal: M(t.goal), count: t.count, days: t.days, pct: pct, plain: !p.n, fill: 'width: ' + Math.min(100, t.raised / t.goal * 100).toFixed(1) + '%',
+          raised: M(t.raised), goal: M(t.goal), plain: !show, fill: 'width: ' + Math.min(100, t.raised / t.goal * 100).toFixed(1) + '%',
+          trio: [{ v: t.count, t: 'contributions' }].concat(d.status === 'open' ? [{ v: t.days, t: 'days to go' }] : [], [{ v: pct, t: 'of ' + M(t.goal) }]),
+          past: d.status === 'done' ? SC.thanks : two ? SC.past(M(S1.raised), S1.donors) : '',
           parts: [[C.online, t.online]].concat(t.agathos ? [[C.tag, t.agathos]] : [], [[C.offline, t.offline]]).map((x) => ({ name: x[0], amount: M(x[1]) })),
-          bdCls: t.agathos ? 'bdp rows' : 'bdp', season: M(t.raised) + ' raised · ' + t.count + ' gifts', carry: t.count + ' supporters carry over'
+          bdCls: t.agathos ? 'bdp rows' : 'bdp'
         },
-        gifts: { all: all, recent: all.slice(0, 3), tag: C.tag, note: C.tagNote, any: all.some((d) => d.agathos), line: C.line(t.count, M(t.raised), M(t.goal)) },
-        ms: p.n ? {
+        gifts: { groups: groups, recent: recent.slice(0, 3), tag: C.tag, note: C.tagNote, any: one.some((g) => g.agathos) },
+        ms: show ? {
           open: open, toggle: () => this.setState({ mo: !open }), bar: T.bar(p.done, p.n, M(t.raised), M(t.goal)), reached: ' ' + T.reached,
           head: sum.head, sub: sum.sub, toGo: MS.toGo(p, t.raised),
           list: p.list.map((x) => ({
@@ -130,23 +155,20 @@
     }
     renderVals() {
       const s = this.st();
-      const set = this.photoSet(s.season);
-      const total = set.length;
+      const total = PHOTOS.length;
       const p = s.p % total;
-      const active = set[p];
-      const pick = (k) => () => { this.setState({ p: set.indexOf(k) }); this.start(); };
+      const pick = (k) => () => { this.setState({ p: k }); this.start(); };
       const step = (d) => () => { this.setState({ p: (p + d + total) % total }); this.start(); };
-      const g = (k) => 'opacity: ' + (k === active ? 1 : 0) + (PHOTOS[k].focus ? '; object-position: ' + PHOTOS[k].focus : '');
-      const t = (k) => {
-        if (set.indexOf(k) < 0) return 'display: none';
-        return k === active ? 'opacity: 1; border-color: #354FA2; transform: translateY(-3px)' : 'opacity: 0.78; border-color: transparent';
-      };
+      const g = (k) => 'opacity: ' + (k === p ? 1 : 0) + (PHOTOS[k].focus ? '; object-position: ' + PHOTOS[k].focus : '');
+      const t = (k) => (k === p ? 'opacity: 1; border-color: #354FA2; transform: translateY(-3px)' : 'opacity: 0.78; border-color: transparent');
       const lbi = s.lbi % total;
-      const lbk = set[lbi];
-      const data = this.seasonData();
-      const sel = data[s.season - 1];
-      const pickS = (n) => () => { this.setState({ season: n, p: 0, notify: false, sm: false }); this.start(); };
-      const money = MS.totals(this.ms, PROJECT);
+      const data = RDS.shown(this.sea), many = data.length > 0;
+      const sel = many ? data[(s.season || RDS.now(this.sea)) - 1] : RDS.list(this.sea)[0];
+      /* only the Give card changes: the photos, the story and the link belong to the page */
+      const pickS = (n) => () => this.setState({ season: n, notify: false, sm: false, mo: false, bd: false });
+      const S1 = SEA.S1, M = GIV.money;
+      const text = (d) => SC.goal(M(d.goal)) + ' · ' + (d.status === 'done' ? SC.ended : SC.ends)(SEA.long(d.end));
+      const meta = (d) => (d.status === 'next' ? SC.carry(S1.donors) : M(d.raised) + ' raised · ' + SC.donors(d.count));
       const bgClose = (cls, key) => (e) => { if (e.target && e.target.classList && e.target.classList.contains(cls)) this.setState({ [key]: false }); };
       const vals = {
         stageRef: this._sref || (this._sref = (el) => {
@@ -154,29 +176,33 @@
           const o = this.st();
           document.documentElement.style.overflow = o.lb || o.share || o.who || (o.sm && RD.isMobile()) ? 'hidden' : '';
         }),
-        seasons: data.map((d) => ({ n: d.n, name: d.name, line: d.line, on: d.n === s.season, pick: () => { pickS(d.n)(); this.closeSeasons(); }, cls: 'sko st-' + d.status })),
-        seasonCount: data.length,
-        manySeasons: data.length > LIST_MAX,
+        sc: SC,
+        hasSeasons: many,
+        seasons: data.map((d) => ({
+          n: d.n, title: d.title, line: d.line, chip: d.chip, tag: CHIP[d.status], text: text(d), meta: meta(d), on: d.n === sel.n, cls: 'sko st-' + d.status, row: 'tlr st-' + d.status,
+          pick: () => { pickS(d.n)(); this.closeSeasons(); },
+          go: (e) => { e.preventDefault(); pickS(d.n)(); this.toTop(); }
+        })),
         seasonsOpen: s.sm,
         seasonMenu: s.sm && !RD.isMobile(),
         seasonSheet: s.sm && RD.isMobile(),
         toggleSeasons: () => (s.sm ? this.closeSeasons() : this.openSeasons()),
         closeSeasons: () => this.closeSeasons(),
         closeSeasonsBg: (e) => { if (e.target && e.target.classList && e.target.classList.contains('fsheet-bg')) this.closeSeasons(); },
-        isOpen: sel.status === 'open', notOpen: sel.status !== 'open',
-        sel: { n: sel.n, name: sel.name, line: sel.line, cls: 'sks st-' + sel.status, when: sel.when, lead: sel.status === 'next' ? 'Same page and same link. The ' + money.count + ' supporters of Season 1 carry over, so nobody starts from zero.' : 'This season is planned and its dates are not fixed yet. It will open on this same page, with the supporters of earlier seasons already on board.' },
+        isGive: sel.status !== 'next', notOpen: sel.status === 'next', ps2: () => { pickS(2)(); this.toTop(); },
+        sel: {
+          title: sel.title, line: sel.line, cls: 'sks st-' + sel.status, chipCls: CHIP[sel.status], open: sel.status === 'open', done: sel.status === 'done',
+          chip: SC.season(sel.n) + ' · ' + (sel.status === 'next' ? SC.wait : sel.chip), lead: SC.lead(S1.donors)
+        },
         ptabs: ['Project', 'Message Board', 'Updates', 'Contributions'].map((label, k) => ({ label: label, on: s.tab === k, pick: () => this.setState({ tab: k }) })),
         similar: SIMILAR.map(id => AGXCards.project(window.AGX.projects.find(x => x.id === id))),
         isT0: s.tab === 0, isT1: s.tab === 1, isT2: s.tab === 2, isT3: s.tab === 3,
-        all: s.all,
-        toggleAll: () => this.setState({ all: !s.all }),
-        allLabel: s.all ? 'Show fewer seasons' : 'Show all ' + data.length + ' seasons',
         prev: step(-1), next: step(1),
-        cur: { n: p + 1, total: total, caption: PHOTOS[active].caption || '', hasCap: !!PHOTOS[active].caption },
+        cur: { n: p + 1, total: total, caption: PHOTOS[p].caption || '', hasCap: !!PHOTOS[p].caption },
         openLb: () => { this.setState({ lb: true, lbi: p }); },
         lbOpen: s.lb,
-        lb: { n: lbi + 1, total: total, src: IMG + PHOTOS[lbk].src, alt: 'Photo ' + (lbi + 1) + ' of ' + total + ': ' + PHOTOS[lbk].label, cap: PHOTOS[lbk].caption || '', hasCap: !!PHOTOS[lbk].caption },
-        lbThumbs: set.map((k, i) => ({ src: IMG + PHOTOS[k].src, label: 'Photo ' + (i + 1) + ': ' + PHOTOS[k].label, cur: i === lbi, cls: i === lbi ? 'lb-t on' : 'lb-t', pick: () => this.setState({ lbi: i }) })),
+        lb: { n: lbi + 1, total: total, src: IMG + PHOTOS[lbi].src, alt: 'Photo ' + (lbi + 1) + ' of ' + total + ': ' + PHOTOS[lbi].label, cap: PHOTOS[lbi].caption || '', hasCap: !!PHOTOS[lbi].caption },
+        lbThumbs: PHOTOS.map((x, i) => ({ src: IMG + x.src, label: 'Photo ' + (i + 1) + ': ' + x.label, cur: i === lbi, cls: i === lbi ? 'lb-t on' : 'lb-t', pick: () => this.setState({ lbi: i }) })),
         lbPrev: () => this.stepLb(-1),
         lbNext: () => this.stepLb(1),
         lbClose: () => this.closeLb(),
@@ -186,8 +212,8 @@
         notify: s.notify,
         toggleNotify: () => this.setState({ notify: !s.notify }),
         notifyCls: s.notify ? 'btn btn-s' : 'btn btn-y',
-        notifyLabel: s.notify ? 'You will hear first' : 'Tell me when it opens',
-        notifyNote: s.notify ? 'We will email you the day Season ' + sel.n + ' opens. Tap again to undo.' : 'One email on opening day. Nothing else.',
+        notifyLabel: s.notify ? SC.notifyOn : SC.notify,
+        notifyNote: s.notify ? SC.notifyOnNote : SC.notifyNote,
         shareOpen: s.share,
         openShare: () => this.setState({ share: true, copied: false }),
         closeShare: () => this.setState({ share: false }),
@@ -201,9 +227,8 @@
         closeWho: () => this.setState({ who: false }),
         closeWhoBg: bgClose('pm-bg', 'who')
       };
-      for (let k = 1; k <= data.length; k++) { vals['ps' + k] = pickS(k); vals['row' + k] = (k > LIST_MAX && !s.all ? 'display: none' : (k === s.season ? 'background: #F5FAFF' : 'background: transparent')); }
       for (let k = 0; k < PHOTOS.length; k++) { vals['g' + k] = g(k); vals['t' + k] = t(k); vals['pick' + k] = pick(k); }
-      Object.assign(vals, this.navVals(), this.giftVals(money));
+      Object.assign(vals, this.navVals(), this.giftVals(MS.totals(this.ms, PROJECT), sel, many));
       return vals;
     }
   }
