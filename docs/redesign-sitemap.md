@@ -59,7 +59,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Trang thật | Route | Concept | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- |
 | Start a Project (onboarding) | `/start-a-project` | | Chưa | Repo có `onboarding.html` (v1.5), giao diện cũ |
-| Manage Project | `/manage-project/` | `redesign-manage-giving.html` | Một phần (29/12) | Mới có Giving Settings, kèm goal và mốc cho từng season (#245). Các mục khác trong menu chưa làm. Bản cũ: `task230.html`, `task245-settings.html` |
+| Manage Project | `/manage-project/` | `redesign-manage-giving.html` | Một phần (29/12) | Mới có Giving Settings, kèm goal và mốc cho từng season (#245). Các mục khác trong menu chưa làm; mục Seasons (#240) mới có bản Current: `task240-manage.html`. Bản cũ: `task230.html`, `task245-settings.html` |
 | Manage Event | `/manage-event` | | Chưa | Như trên |
 | Create Event | `/events/create`, `/events/create/:projectId` (và các bước `add-ticket`, `registration-form`, `approval`) | | Chưa | Cần đăng nhập |
 | Manage Organization | `/manage-organization` | | Chưa | |

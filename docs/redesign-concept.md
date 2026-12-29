@@ -323,7 +323,7 @@ Những phần sau là mẫu, chưa phải nội dung thật:
   - Popup trên trang thật tự mở mỗi lần vào trang (`useEffect` khi `accessType` khác PUBLIC) và mở lại khi bấm Learn more. Concept giữ đúng như vậy; đóng bằng nút, bấm ra ngoài hoặc Esc.
   - Chữ cũ: icon khiên đỏ có dấu chấm than, "Private Project", "For supporters who are connected to or familiar with this cause. Please proceed if you're comfortable and aligned with the project.", nút "Got It!".
   - Hình: cánh cửa mở, có người ra vẫy tay đón khách. Anh chọn hình A trong 3 hình cùng nét vẽ (*"Popup chọn hình A"*, 22/12/2026), thay hình nhóm người giơ tay ban đầu.
-  - Chữ mới: nhãn "Private Project", "Welcome, glad you're here", "This project is shared privately with people who know the cause.", "New to it? Have a look around first, and give when you're comfortable.", nút "View Project". Chờ team duyệt.
+  - Chữ mới: nhãn "Private Project", "Welcome", "This project is shared privately with people familiar with the cause.", "New here? Feel free to explore before deciding whether to give.", nút "View Project". Tiêu đề và nội dung là chữ Josias đưa ngày 29/12/2026; cùng lúc dời tay nắm cửa sang mép mở của cánh cửa.
   - Người cho: xem mục "người cho có tên" bên dưới. Khung Give chỉ có một nút Give now, như trang thật.
   - Nút Give now: xem mục "Give now của Please Support agathos" bên dưới. Chưa nối: link hồ sơ agathos.
   - Kiểm tra: jsdom 1440px và 390px, 71/71 (chữ, số tiền, 10 lượt đóng góp so với dữ liệu thật; popup mở, đóng, khoá cuộn; tab, Share, xem ảnh). Bài animation của các trang khác và Home vẫn qua. Chưa xem bằng mắt trên trình duyệt, chưa quét thử mã QR. Đã commit 22/12/2026.

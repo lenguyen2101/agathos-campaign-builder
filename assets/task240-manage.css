@@ -1,0 +1,98 @@
+/* ============================================================================
+   Agathos: Manage Project › Seasons (/task240-manage, GitLab #240), on top of task230.css.
+   ============================================================================ */
+.fr-review:empty{display:none;}
+.mp-card.mp-seasons{padding:40px 40px 56px;}
+.sm-intro{max-width:64ch;margin:10px 0 0;font-size:16px;line-height:25px;color:var(--mp-sub);text-wrap:pretty;}
+.sm-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px;font-size:14px;color:var(--mp-sub);}
+.sm-btn{flex:none;height:44px;padding:0 20px;border:1px solid #2254AC;border-radius:4px;background:#fff;font:inherit;font-size:15px;font-weight:600;color:#2254AC;cursor:pointer;}
+.sm-btn:hover{background:#F2F8FE;}
+.sm-btn.main{height:48px;padding:0 26px;background:#2254AC;color:#fff;}
+.sm-btn.main:hover{background:#1D4A9C;}
+
+/* the seasons, the newest first */
+.sm-list{margin:28px 0 0;padding:0;list-style:none;border:1px solid #E1E4E8;border-radius:8px;}
+.sm-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;}
+.sm-row + .sm-row{border-top:1px solid #E1E4E8;}
+.sm-row i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#E9EDF4;font-size:15px;font-weight:700;font-style:normal;color:#4B5563;}
+.sm-row i.open{background:#2456B3;color:#fff;}
+.sm-row i.next{background:#FFC838;color:#12275E;}
+.sm-row img{width:72px;height:48px;border-radius:6px;object-fit:cover;}
+.sm-row b{display:block;font-size:16px;font-weight:600;line-height:22px;color:var(--mp-h);overflow-wrap:anywhere;}
+.sm-row small{display:block;margin-top:3px;font-size:14px;line-height:20px;color:var(--mp-sub);}
+.sm-chip{padding:5px 12px;border-radius:999px;background:#F1F4F9;font-size:13px;font-weight:600;line-height:18px;white-space:nowrap;color:#4B5563;}
+.sm-chip.open{background:#E7F5EE;color:#18794E;}
+.sm-chip.next{background:#FFF4D6;color:#7A5200;}
+.sm-pend{margin-top:16px;padding:14px 16px;}
+.sm-pend p{margin:6px 0 0;}
+.sm-pend .gs-sent{color:var(--mp-sub);}
+
+/* do my donors know? */
+.sm-dn{margin-top:24px;padding:24px;border:1px solid #D6E4F7;border-radius:8px;background:#F7FAFE;}
+.sm-dh{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;}
+.sm-ic{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#E1EDFC;color:#2254AC;}
+.sm-ic svg{width:22px;height:22px;}
+.sm-dh h3{margin:0;font-size:18px;font-weight:600;line-height:24px;color:var(--mp-h);}
+.sm-dh p{margin:3px 0 0;font-size:14.5px;line-height:21px;color:var(--mp-sub);}
+.sm-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:22px 0 0;border:1px solid #E1E9F4;border-radius:8px;background:#fff;}
+.sm-st div{display:flex;flex-direction:column-reverse;padding:14px 18px;}
+.sm-st div + div{border-left:1px solid #E1E9F4;}
+.sm-st dt{font-size:14px;line-height:20px;color:var(--mp-sub);}
+.sm-st dd{margin:0;font-size:26px;font-weight:700;line-height:34px;color:var(--mp-h);font-variant-numeric:tabular-nums;}
+.sm-df{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;font-size:14px;line-height:20px;color:var(--mp-sub);}
+.sm-df span{flex:1 1 220px;min-width:0;}
+.sm-ok{font-weight:600;color:#18794E;outline:0;}
+.sm-more{margin:20px 0 0;font-size:14px;line-height:21px;color:var(--mp-sub);}
+
+/* the two steps */
+.gs-dlg.sm-dlg{margin-top:56px;padding-bottom:32px;}
+.sm-step{margin:14px 0 0;font-size:14px;font-weight:600;line-height:20px;color:#2254AC;}
+.sm-dlg .sm-step + .gs-intro{margin-top:4px;}
+.sm-f{margin-top:22px;}
+.sm-2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;}
+.sm-dlg .gs-in{height:48px;}
+.sm-dlg .gs-in input::placeholder{color:#767B85;}
+.sm-dlg .gs-in:has([aria-invalid]),.sm-dlg .gs-ta[aria-invalid]{border-color:#DF615C;}
+.sm-err{margin:5px 0 0;font-size:13.5px;line-height:18px;color:#B42318;}
+.sm-err:empty{display:none;}
+.sm-hint{margin:5px 0 0;font-size:13.5px;line-height:18px;color:var(--mp-sub);}
+.sm-info{margin-top:24px;}
+.sm-foot{margin-top:28px;}
+.sm-ck{display:flex;align-items:center;gap:10px;width:fit-content;margin-top:20px;font-size:15px;font-weight:600;line-height:22px;cursor:pointer;}
+.sm-ck input{flex:none;width:18px;height:18px;margin:0;accent-color:#2254AC;}
+.sm-tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px;}
+.sm-tell[hidden]{display:none;}
+.sm-tell .gs-ta{height:190px;padding:10px 12px;font-size:15px;line-height:22px;}
+.sm-tell .gs-cnt{margin-top:4px;color:var(--mp-sub);}
+.sm-mail{border:1px solid #DDE3EC;border-radius:8px;background:#fff;overflow:hidden;font-size:14px;line-height:21px;color:#1F1F1F;}
+.sm-mh{display:flex;gap:8px;margin:0;padding:8px 14px;border-bottom:1px solid #ECEFF4;font-size:13px;line-height:19px;}
+.sm-mh span{flex:none;width:52px;color:var(--mp-sub);}
+.sm-mh b{font-weight:600;}
+.sm-mail img{display:block;width:100%;height:120px;object-fit:cover;}
+.sm-mb{padding:14px 16px 18px;}
+.sm-mb p{margin:0 0 10px;white-space:pre-line;overflow-wrap:anywhere;}
+.sm-ms{padding:10px 12px;border-radius:6px;background:#F4F8FD;}
+.sm-ms b{display:block;font-weight:600;overflow-wrap:anywhere;}
+.sm-ms small{font-size:13px;color:var(--mp-sub);}
+.sm-mgo{display:flex;align-items:center;justify-content:center;height:40px;margin-top:12px;border-radius:4px;background:#2254AC;font-weight:600;color:#fff;}
+.gs-dlg.sm-see{width:480px;}
+.sm-see .sm-mail{margin-top:20px;}
+.sm-btn:focus-visible,.mp-seasons .gs-lk:focus-visible,.sm-dlg .gs-btn:focus-visible,.sm-ck input:focus-visible{outline:2px solid #2254AC;outline-offset:2px;}
+
+@media (max-width:899px){
+  .mp-card.mp-seasons{padding:24px 18px 32px;}
+  .sm-btn.main{width:100%;}
+  .sm-row{grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:start;padding:16px 14px;}
+  .sm-chip{grid-column:2;justify-self:start;margin-top:4px;}
+  .sm-dn{padding:18px 16px;}
+  .sm-dh{grid-template-columns:minmax(0,1fr);gap:12px;}
+  .sm-st div{padding:12px 10px;}
+  .sm-st dt{font-size:13px;line-height:17px;}
+  .sm-st div{justify-content:flex-end;}
+  .sm-df .sm-btn{width:100%;}
+  .sm-df span{flex-basis:100%;}
+  .sm-2,.sm-tell{grid-template-columns:minmax(0,1fr);}
+  .sm-tell .gs-ta{height:150px;}
+  .sm-dlg .gs-in,.sm-tell .gs-ta{font-size:16px;}
+  .gs-dlg.sm-dlg{margin-top:16px;}
+}
