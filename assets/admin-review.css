@@ -1,0 +1,63 @@
+/* ============================================================================
+   Agathos: review bar and phone frame of assets/admin-review.js, and the phone
+   layout of the admin shell (app.css has none). Same look as the bar of /task240.
+   ============================================================================ */
+.rv{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:56px;padding:8px 24px;background:#FFF9EF;border-bottom:1px solid #F1E4CC;font-family:inherit;font-size:13.5px;line-height:1.4;color:#4B5563;}
+.rv .t{font-weight:800;color:#12275E;white-space:nowrap;}
+.rv .s{white-space:nowrap;}
+.rv-seg{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:11px;background:#F1E4CC;}
+.rv-seg .lbl{padding:0 6px 0 10px;font-size:12.5px;font-weight:700;color:#8A6D3B;}
+.rv-seg a,.rv-seg button{padding:7px 12px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;font-weight:700;line-height:1.4;color:#12275E;white-space:nowrap;cursor:pointer;}
+.rv-seg a:hover,.rv-seg button:hover{background:rgba(255,255,255,.55);color:#12275E;}
+.rv-seg .on,.rv-seg .on:hover{background:#fff;box-shadow:0 2px 8px rgba(18,39,94,.1);}
+.rv-seg a:focus-visible,.rv-seg button:focus-visible{outline:2px solid #2C50A8;outline-offset:1px;}
+.rv > .rv-seg:last-child{margin-left:auto;}
+
+/* admin: the bar stays, and the fixed side menu and the top bar start under it */
+html.rv-on body{padding-top:56px;}
+.rv.fixed{position:fixed;top:0;left:0;right:0;z-index:30;height:56px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}
+html.rv-on .sidebar{top:56px;}
+html.rv-on .topbar{top:56px;}
+html.rv-on .layout{min-height:calc(100vh - 56px);}
+html.rv-on .aside{top:calc(var(--topbar-h) + 78px);}
+
+/* phone view: only the bar and the frames */
+html.rv-frames body > *:not(.rv):not(.rv-phones){display:none !important;}
+html.rv-frames body{background:#F5F6F8;}
+.rv-phones{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;padding:40px 24px 64px;}
+.rv-phones figure{margin:0;text-align:center;}
+.rv-phones figcaption{margin-top:14px;font-size:14px;font-weight:700;color:#12275E;}
+.rv-dev{display:flex;flex-direction:column;box-sizing:border-box;width:410px;max-width:100%;height:864px;border:10px solid #14161C;border-radius:46px;background:#fff;overflow:hidden;box-shadow:0 24px 60px rgba(18,39,94,.18);}
+.rv-dev iframe{flex:1;min-height:0;display:block;width:100%;border:0;background:#fff;}
+.rv-sbar{flex:none;display:flex;align-items:center;justify-content:space-between;height:42px;padding:6px 28px 0 34px;font-size:15px;font-weight:600;color:#1F1F1F;}
+.rv-sbar i{width:24px;height:12px;border:1.5px solid #1F1F1F;border-radius:4px;background:linear-gradient(#1F1F1F,#1F1F1F) 2px 50%/14px 5px no-repeat;}
+.rv-abar{flex:none;height:54px;padding:0 14px 8px;border-bottom:1px solid #E3E6EB;}
+.rv-abar span{display:flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:#F1F3F4;font-size:15px;color:#1F1F1F;}
+
+/* ---------- the admin shell on a phone ---------- */
+@media (max-width:899px){
+  .layout .sidebar,.layout.collapsed .sidebar{width:248px;transform:translateX(-100%);transition:transform .2s;z-index:40;}
+  .layout.nav-open .sidebar{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45);}
+  .layout .mainarea,.layout.collapsed .mainarea{margin-left:0;}
+  .layout.collapsed .brand{padding:18px 16px 16px;justify-content:flex-start;}
+  .layout.collapsed .brand .sub{display:inline;}
+  .layout.collapsed .nav .lbl{display:block;}
+  .layout.collapsed .nav .chev{display:inline;}
+  .layout.collapsed .nav a,.layout.collapsed .nav button{justify-content:flex-start;padding:10px 16px;}
+  .layout.collapsed .nav .leaf{padding-left:52px;}
+  .layout.collapsed .nav .grp.open>.kids{display:block;}
+  .topbar{padding:0 12px;gap:8px;}
+  .topbar .iconbtn{width:40px;height:40px;}
+  .content{padding:18px 16px 40px;}
+  .pagehead{flex-wrap:wrap;gap:10px;}
+  .pagehead h1{font-size:22px;}
+  .detailcols{grid-template-columns:minmax(0,1fr);}
+  .aside,html.rv-on .aside{position:static;}
+  .formcard{padding:18px 16px;}
+  .grid2{grid-template-columns:minmax(0,1fr);}
+  .ctl{height:44px;font-size:16px;}
+  .overlay{padding:20px 16px;align-items:center;}
+}
+@media (prefers-reduced-motion:reduce){.layout .sidebar{transition:none !important;}}
+/* on a real phone the switches wrap instead of running off the screen */
+@media (max-width:760px){.rv-seg{flex-wrap:wrap;max-width:100%;}}

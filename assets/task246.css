@@ -1,0 +1,95 @@
+/* ============================================================================
+   Generous Givers, GitLab #246, current look.
+   1. the admin page (/task246), on top of app.css
+   2. the project page (/task246-project, /task245), on top of task219.css
+   ============================================================================ */
+/* the mark from the Agathos logo and a line of text, the only thing that sets these gifts apart */
+.gv-tag{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;line-height:18px;color:#333;white-space:nowrap;}
+.gv-tag::before{content:'';flex:none;width:16px;height:16px;background:url(img/agathos-mark.svg) center/contain no-repeat;}
+
+/* ---------- 1. admin ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.gv-intro{max-width:72ch;margin:-8px 0 18px;color:#595959;}
+.gv-filter{display:grid;grid-template-columns:minmax(0,360px) 260px;gap:12px;margin-bottom:16px;}
+.gt{width:100%;min-width:900px;border-collapse:collapse;}
+.gt th{padding:14px 16px;border-bottom:1px solid var(--split);background:#FAFAFA;font-weight:600;text-align:left;white-space:nowrap;}
+.gt td{padding:14px 16px;border-bottom:1px solid var(--split);vertical-align:middle;}
+.gt tbody tr:last-child td{border-bottom:0;}
+.gt tbody tr:hover{background:#FAFAFA;}
+.gt .r{text-align:right;}
+.gt b{font-weight:600;}
+.gt .tsub{color:#595959;}
+.gt .rowacts a{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:var(--radius);color:var(--ink-2);}
+.gt .rowacts a:hover{background:var(--fill);color:var(--link);}
+.gt .rowacts button:disabled,.gt .rowacts button:disabled:hover{background:none;color:var(--border);cursor:not-allowed;}
+.gt a:focus-visible,.gt button:focus-visible,.pagehead .back:focus-visible,.btn:focus-visible{outline:2px solid var(--link);outline-offset:2px;}
+.pagehead h1:focus{outline:0;}
+.gv-err{margin-top:6px;font-size:13px;color:#CF1322;}
+.ctl.gv-bad{border-color:var(--danger);}
+.gv-as{margin-left:0;margin-right:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:10px;}
+.gv-as legend{float:left;width:100%;margin-bottom:8px;padding:0;}
+.gv-as label{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 16px 0 12px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;}
+.gv-as label:has(:checked){border-color:var(--link);background:var(--nav-active);}
+.gv-as label:has(:focus-visible){outline:2px solid var(--link);outline-offset:2px;}
+.gv-as input{width:16px;height:16px;margin:0;accent-color:var(--primary);}
+.gv-foot{display:flex;justify-content:flex-end;gap:10px;padding-top:18px;border-top:1px solid var(--split);}
+.gv-pv{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:16px;border:1px solid var(--split);border-radius:10px;background:#fff;}
+.gv-pv i{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#EAF2FF;font-size:17px;font-weight:700;font-style:normal;color:#2556B2;}
+.gv-pv b,.gv-pv strong{display:block;overflow-wrap:anywhere;}
+.gv-pv .gv-tag{margin:5px 0;}
+.gv-pv strong{font-size:16px;color:#2556B2;}
+.gv-pv small{font-size:12px;color:#595959;}
+
+/* ---------- 2. the project page ---------- */
+.pp-tabs .gv-tab{padding:20px 30px 22px;margin:0 0 -1px;border:0;border-bottom:3px solid transparent;background:none;font:inherit;font-size:20px;color:#555;cursor:pointer;white-space:nowrap;}
+.pp-tabs .gv-tab.on{font-weight:600;color:#111;border-bottom-color:#1A1A1A;}
+.pp-tabs .gv-tab:hover{color:#111;}
+.gv-tab:focus-visible,.gv-brk:focus-visible,.gv-more:focus-visible{outline:3px solid rgba(55,185,255,.6);outline-offset:-3px;}
+.gv-av{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:#EAF2FF;font-size:18px;font-weight:700;font-style:normal;color:#2556B2;}
+.pp-recent .gv-tag{margin-top:5px;}
+.pp-sec.gv-sec{padding:28px 24px 30px;background:#fff;border:1px solid #E5E7EB;}
+.pp-sec .gv-sum{font-weight:500;}
+.gv-list{margin:0;padding:0;list-style:none;}
+.gv-list li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 12px;border-top:1px solid #E5E7EB;}
+.gv-list li:first-child{border-top-color:transparent;}
+.gv-list .av svg{display:block;width:48px;height:48px;}
+.gv-list b{display:block;font-size:16px;overflow-wrap:anywhere;}
+.gv-list small{display:block;margin-top:2px;font-size:13.5px;color:#555;}
+.gv-list .gv-tag{margin-top:6px;}
+.gv-list .amt{font-size:17px;font-weight:700;color:var(--pp-blue);white-space:nowrap;}
+.gv-more{display:flex;align-items:center;justify-content:center;height:44px;margin-top:14px;border:1.5px solid var(--pp-blue);border-radius:6px;font-size:15px;font-weight:500;color:var(--pp-blue);}
+.pp-sec .gv-note{margin:16px 0 0;font-size:13.5px;line-height:1.5;color:#555;}
+.pp-give .gv-brk{width:100%;padding:4px 0;border:0;background:none;font:inherit;font-size:13px;font-weight:500;text-align:left;cursor:pointer;}
+.gv-brk svg{transition:transform .2s;}
+.gv-brk[aria-expanded="true"] svg{transform:rotate(180deg);}
+.gv-bd{margin:8px 0 0;padding-top:10px;border-top:1px solid #D3DFF2;}
+.gv-bd[hidden]{display:none;}
+.gv-bd div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px;}
+.gv-bd dt{color:#444;}
+.gv-bd dd{margin:0;font-weight:600;color:#1F1F1F;}
+
+@media (max-width:899px){
+  .gv-filter{grid-template-columns:minmax(0,1fr);}
+  .gt,.gt tbody,.gt tr,.gt td{display:block;}
+  .gt{min-width:0;}
+  .gt thead{display:none;}
+  .gt tr{padding:12px 16px;border-bottom:1px solid var(--split);}
+  .gt tbody tr:last-child{border-bottom:0;}
+  .gt td{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:5px 0;border:0;}
+  .gt td::before{content:attr(data-l);color:#595959;}
+  .gt td > *{justify-self:start;min-width:0;}
+  .gt td .tsub{grid-column:2;}
+  .gt .r{text-align:left;}
+  .gt .rowacts{margin-left:-11px;}
+  .gt .rowacts a,.gt .rowacts button{width:40px;height:40px;}
+  .pagehead .acts{width:100%;}
+  .pagehead .acts .btn{flex:1;height:44px;}
+  .gv-as label{flex:1;height:44px;}
+  .gv-foot .btn{flex:1;height:44px;}
+  .rr{grid-template-columns:128px minmax(0,1fr);}
+  .rr .v{overflow-wrap:anywhere;}
+  .pp-tabs .gv-tab{padding:16px 18px 18px;font-size:17px;}
+  .pp-sec.gv-sec{padding:20px 12px 24px;}
+  .gv-sum,.gv-note{padding:0 8px;}
+}
+@media (prefers-reduced-motion:reduce){.gv-brk svg{transition:none;}}

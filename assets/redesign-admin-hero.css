@@ -1,0 +1,79 @@
+/* Agathos redesign concept: Homepage Hero (admin). Shared parts are in redesign-console.css. */
+.agx .hr-st{font-size:14px;color:#646E85;white-space:nowrap}
+.agx .hr-g{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:28px;align-items:start}
+.agx .hr-card{padding:28px 14px 18px}
+.agx .hr-card > h2,.agx .hr-card > .cs-hint,.agx .hr-n{padding:0 14px}
+.agx .hr-n{margin-top:20px;font-size:15px;font-weight:600;color:#1F2433}
+.agx .hr-ls{margin:10px 0 0;padding:0;list-style:none}
+
+.agx .hr-r{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 6px;border-radius:20px;background:#FFFFFF;transition:background .2s}
+.agx .hr-r + .hr-r{margin-top:2px}
+.agx .hr-r:hover{background:#F5FAFF}
+.agx .hr-r.moving{opacity:.4;background:#EAF3FD}
+.agx .hr-grip{display:flex;align-items:center;justify-content:center;width:26px;height:44px;flex:none;margin-right:-6px;padding:0;border:0;border-radius:8px;background:none;color:#8C97AD;cursor:grab}
+.agx .hr-grip:hover{color:#354FA2}
+.agx .hr-th{position:relative;display:block;width:88px;height:66px;flex:none;border-radius:16px;overflow:hidden;background:#EAF5FE}
+.agx .hr-th img{width:100%;height:100%;object-fit:cover}
+.agx .hr-th i{position:absolute;left:6px;top:6px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FFFFFF;color:#354FA2;font-size:12.5px;line-height:24px;font-weight:700;font-style:normal;text-align:center;font-variant-numeric:lining-nums}
+.agx .hr-tx{flex:1;min-width:0}
+.agx .hr-tx small{display:block;font-size:12.5px;line-height:18px;color:#646E85;overflow-wrap:anywhere}
+.agx .hr-k{margin-right:6px;font-weight:600;color:#354FA2}
+.agx .hr-k::after{content:"·";margin-left:6px;font-weight:400;color:#8C97AD}
+.agx .hr-tx b{display:block;margin-top:1px;font-size:16.5px;line-height:1.3;font-weight:600;letter-spacing:-0.015em;color:#1F2433;overflow-wrap:anywhere}
+.agx .hr-o{display:flex;align-items:flex-start;gap:7px;margin-top:4px;font-size:13.5px;line-height:18px;font-weight:500;color:#8A5A00}
+.agx .hr-o svg{flex:none;margin-top:1px}
+.agx .hr-o.live{color:#354FA2}
+.agx .hr-o.off,.agx .hr-o.ended{color:#5A647A}
+.agx .hr-dot{width:8px;height:8px;flex:none;margin:5px 3px 0 4px;border-radius:50%;background:#5FB5F9;box-shadow:0 0 0 3px rgba(95,181,249,0.28)}
+/* a slide that is not on the homepage: the picture and the name step back, the reason does not */
+.agx .held .hr-th img{opacity:.42;filter:saturate(.6)}
+.agx .held .hr-tx b{color:#5A647A}
+.agx .hr-ac{display:flex;align-items:center;gap:16px;flex:none}
+.agx .hr-more{display:flex;align-items:center;gap:8px;min-height:44px;margin:12px 0 0 14px;padding:0;border:0;background:none;font-size:15px;font-weight:600;color:#354FA2}
+.agx .hr-more svg{transition:transform .2s}
+.agx .hr-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.agx .hr-eh{margin-top:0;padding:0 14px}
+.agx #hr-ended .hr-r{padding-left:14px}
+
+.agx .hr-ups{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:0 28px}
+.agx .hr-up{position:relative;display:flex;align-items:flex-end;justify-content:center;margin-top:8px;padding:12px;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#EAF5FE}
+.agx .hr-up.mob{aspect-ratio:9/16}
+.agx .hr-up img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.agx .hr-up .btn{cursor:pointer}
+.agx .hr-up .btn:focus-within{outline:3px solid rgba(95,181,249,0.8);outline-offset:2px}
+
+.agx .hr-pv{position:sticky;top:24px;margin-top:24px}
+.agx .hr-pt{display:block;font-size:14px;font-weight:600;color:#646E85}
+.agx .hr-ph{position:relative;margin-top:12px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#354FA2;box-shadow:0 24px 50px -24px rgba(24,33,74,0.5)}
+.agx .hr-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.agx .hr-sc{position:absolute;inset:0;background:linear-gradient(0deg,rgba(22,32,74,0.9) 0%,rgba(22,32,74,0.6) 46%,rgba(22,32,74,0.05) 80%)}
+.agx .hr-cp{position:absolute;left:20px;right:20px;bottom:22px;color:#FFFFFF}
+.agx .hr-cp small{display:block;font-size:12px;font-weight:600;color:#F7CE54}
+.agx .hr-cp b{display:block;margin-top:6px;font:600 25px/1.1 'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-0.025em;overflow-wrap:anywhere}
+.agx .hr-cp p{margin-top:8px;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.9)}
+.agx .hr-cta{display:inline-block;margin-top:14px;padding:0 18px;border-radius:999px;background:#F7CE54;color:#18214A;font-size:13.5px;line-height:38px;font-weight:700}
+.agx .hr-nv{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;font-size:14px;font-weight:600;color:#1F2433}
+.agx .hr-nv .rb{width:40px;height:40px;font-size:17px}
+
+.agx.m .hr-st{order:1;width:100%;margin-top:-8px}
+.agx.m .cs-h h1{min-width:100%}
+.agx.m .hr-g{display:block}
+.agx.m .hr-card{padding:20px 6px 12px}
+.agx.m .hr-card > h2,.agx.m .hr-card > .cs-hint,.agx.m .hr-n{padding:0 10px}
+.agx.m .hr-r{flex-wrap:wrap;gap:10px 12px;align-items:flex-start;padding:14px 10px 14px 2px;border-radius:0;border-top:1px solid #E4EAF3}
+.agx.m .hr-r:first-child{border-top:0}
+.agx.m .hr-r + .hr-r{margin-top:0}
+.agx.m .hr-ud{display:flex;flex-direction:column;flex:none;margin-right:-10px}
+.agx.m .hr-ud button{display:flex;align-items:center;justify-content:center;width:40px;height:36px;padding:0;border:0;border-radius:10px;background:none;color:#354FA2}
+.agx.m .hr-ud button:disabled{color:#C3CCDB}
+.agx.m .hr-th{width:72px;height:72px}
+.agx.m .hr-tx{flex:1 1 150px}
+.agx.m .hr-ac{width:100%;justify-content:space-between;padding:2px 0 0 42px}
+.agx.m #hr-ended .hr-r{padding-left:10px}
+.agx.m #hr-ended .hr-ac{padding-left:0}
+.agx.m .hr-ac .cs-lk{padding:10px 4px}
+.agx.m .hr-more{margin-left:10px}
+.agx.m .hr-ups{grid-template-columns:minmax(0,1fr)}
+.agx.m .hr-up.mob{width:170px}
+.agx.m .hr-pv{position:static;width:264px;margin:32px auto 0}
+@media (prefers-reduced-motion:reduce){.agx .swt,.agx .swt i,.agx .hr-more svg{transition:none}}

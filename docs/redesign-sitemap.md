@@ -15,7 +15,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Home | `/` | `redesign.html` | Có | Hero và nav theo `home.html`; Agathos Impact ở vị trí 2, có Trusted by our partners |
 | Support a Cause | `/support-a-cause` | `redesign-support-a-cause.html` | Có (21/12) | Hai tab Projects / Organizations, lọc, Load More, tham số URL như trang thật. Điện thoại theo UX trang thật: chip 3 hàng + "+N more" mở bottom sheet (dòng của panel desktop, 1 cột), Status / Country chung một hàng dưới chip. Country có ô gõ tìm như trang thật. Dữ liệu chép từ agathos.be ngày 21/12 |
 | Campaign | `/campaigns/:campaignSlug` | `redesign-campaign.html` | Có (21/12) | Campaign 1 "Hidden Causes. Visible Impact.", đúng nội dung trang thật |
-| Project (chi tiết) | `/projects/<slug>-<id>` | `redesign-project.html` | Có | Theo trang project Nepal thật |
+| Project (chi tiết) | `/projects/<slug>-<id>` | `redesign-project.html` | Có | Theo trang project Nepal thật. 29/12: thêm mốc gây quỹ trong khung Give (#245) và khoản "Brought in by Agathos" (#246), hai phần này là dữ liệu mẫu |
 | Project private | `/projects/<slug>-<id>` (`accessType` khác PUBLIC) | `redesign-project-private.html` | Có (22/12) | Project 34751 "Please Support agathos", mở từ nút Leave a love gift trên Home. Popup Private Project mới, chờ team duyệt chữ. Give now mở `redesign-donate.html?project=34751` |
 | Donate | trong trang Project | `redesign-donate.html` | Có | Theo task 237 trên `main` (vòng Josias 18/12) |
 | Organization (chi tiết) | `/organization/…` | `redesign-organisation.html` | Có (21/12) | Theo trang thật; The Treasure Box Singapore, `?id=574` NCFN; tab Projects / Events (`?tab=events`). Dữ liệu chép từ agathos.be ngày 21/12 |
@@ -59,7 +59,7 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Trang thật | Route | Concept | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- |
 | Start a Project (onboarding) | `/start-a-project` | | Chưa | Repo có `onboarding.html` (v1.5), giao diện cũ |
-| Manage Project | `/manage-project/` | | Chưa | Repo có `task230.html` (menu Manage Project và Manage Event, Giving Settings) |
+| Manage Project | `/manage-project/` | `redesign-manage-giving.html` | Một phần (29/12) | Mới có Giving Settings, kèm goal và mốc cho từng season (#245). Các mục khác trong menu chưa làm. Bản cũ: `task230.html`, `task245-settings.html` |
 | Manage Event | `/manage-event` | | Chưa | Như trên |
 | Create Event | `/events/create`, `/events/create/:projectId` (và các bước `add-ticket`, `registration-form`, `approval`) | | Chưa | Cần đăng nhập |
 | Manage Organization | `/manage-organization` | | Chưa | |
@@ -68,7 +68,9 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 
 | Trang thật | Route | Concept | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- |
-| Admin | `/admin/…` | | Chưa | Repo có các trang admin dùng `app.css`/`shell.js`: Campaigns, Campaign builder, Homepage Hero, Other Slides, Projects, Change Requests, Financial Report, Recon Overview, Disbursement Report |
+| Homepage Hero | `/admin/…` | `redesign-admin-hero.html` | Có (29/12) | #244. Bản cũ: `hero.html` (trước), `task244.html` (sau) |
+| Generous Givers | chưa có trên production | `redesign-admin-givers.html` | Có (29/12) | #246, trang mới. Bản cũ: `task246.html` |
+| Các trang admin khác | `/admin/…` | | Chưa | Repo có các trang admin dùng `app.css`/`shell.js`: Campaigns, Campaign builder, Homepage Hero, Other Slides, Projects, Change Requests, Financial Report, Recon Overview, Disbursement Report |
 
 ## 6. Trang hệ thống
 
@@ -85,15 +87,16 @@ Ký hiệu trạng thái: **Có** = đã có trang concept · **Chưa** = chưa 
 | Bộ nút (Main, Yellow, Outline, White, Soft) | `assets/redesign.css`, mẫu ở `redesign-buttons.html` | Có |
 | Thẻ project, thẻ organization | `assets/redesign-cards.css`, `assets/redesign-cards.js` | Có (21/12): theo luật của thẻ trên agathos.be |
 | Chip lọc, ô chọn (menu tự vẽ, không dùng dropdown của trình duyệt), Load More, hộp mời đăng nhập | `assets/redesign-cards.css` | Có (21/12) |
+| Khung trang quản lý (header, menu trái, menu điện thoại, ô nhập, công tắc, hộp thoại, câu báo), dùng cho Admin và Manage Project | `assets/redesign-console.css`, `assets/redesign-console.js` | Có (29/12) |
 | Dữ liệu thật chép từ agathos.be | `assets/redesign-sac-data.js`, `assets/redesign-events-data.js`, `assets/redesign-org-data.js` | Có (21/12): 57 project, 28 organization, campaign 1; 22 event (4 Upcoming, 18 Past); chi tiết 2 organization |
 
 ## Tiến độ
 
 | Nhóm | Số trang | Đã có |
 | --- | --- | --- |
-| Donor, công khai | 22 | 7 |
+| Donor, công khai | 23 | 8 |
 | Thanh toán | 4 | 0 |
 | Tài khoản | 4 (1 không cần làm) | 0 |
-| Người tạo trang | 5 | 0 |
-| Admin | chưa đếm route con | 0 |
+| Người tạo trang | 5 | 0 (Manage Project mới một phần) |
+| Admin | chưa đếm route con | 2 |
 | Hệ thống | 2 | 0 |

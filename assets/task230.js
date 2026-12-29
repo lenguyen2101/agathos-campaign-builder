@@ -305,4 +305,8 @@ var V=window.MP_VARIANT={
     t230List:function(){ openDlg(checklist(), null); }
   }
 };
+/* for /task245-settings, which adds milestones to this page: the pieces it draws with, and set() to show its own
+   project's values. /task230 never calls these. */
+V.gs={esc:esc, num:num, moneyRow:moneyRow, dateField:dateField, slotBox:slotBox, dlg:dlg, open:openDlg, close:closeDlg, askGoal:askGoal, info:SVG_INFO, x:SVG_X,
+  get:function(){ return G; }, set:function(g, start){ G=g; preset=null; if(start) START=start; }};
 })();

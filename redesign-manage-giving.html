@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agathos redesign concept · Manage Project · Giving Settings</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<link rel="stylesheet" href="assets/redesign-console.css">
+<link rel="stylesheet" href="assets/redesign-manage-giving.css">
+</head>
+<body class="rd">
+<div id="rd-app"></div>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;padding:24px">This concept page needs JavaScript to render.</p></noscript>
+
+<!-- The main column. The frame around it comes from assets/redesign-console.js, the milestone rules and words from assets/task245-data.js. -->
+<script type="text/html" id="rd-page">
+<div class="cs-h"><h1>Giving Settings</h1></div>
+<div class="mg-ss" role="group" aria-label="{{c.seasons}}">
+  <rd-for list="{{seasons}}" as="s"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" data-n="{{s.n}}"><small>{{s.label}}</small><b>{{s.name}}</b><span class="{{s.cls}}"><i></i>{{s.state}}</span></button></rd-for>
+</div>
+
+<section class="card cs-c">
+  <div class="mg-row">
+    <div><span class="mg-l">Fundraising Goal</span><b class="{{goal.cls}}">{{goal.value}}</b></div>
+    <rd-if value="{{goal.act}}"><button class="btn btn-o btn-sm" type="button" data-goal onClick="{{goal.open}}">{{goal.act}}</button></rd-if>
+  </div>
+  <rd-if value="{{goal.note}}"><p class="cs-hint">{{goal.note}}</p></rd-if>
+  <rd-if value="{{goal.req}}">
+    <div class="nt y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Pending review</b><p>{{goal.sent}}</p></div><span class="mg-lks"><button class="cs-lk" type="button" onClick="{{goal.view}}">View Request</button><button class="cs-lk red" type="button" onClick="{{goal.drop}}">Withdraw</button></span></div>
+  </rd-if>
+  <rd-if value="{{dates}}">
+    <div class="mg-row mg-dt">
+      <div class="mg-2"><div><span class="mg-l">Fundraising Start Date</span><b class="tn">{{dates.start}}</b></div><div><span class="mg-l">Fundraising End Date</span><b class="tn">{{dates.end}}</b></div></div>
+      <rd-if value="{{dates.free}}"><button class="btn btn-o btn-sm" type="button" data-end onClick="{{dates.open}}">Request a change</button></rd-if>
+    </div>
+    <rd-if value="{{dates.free}}"><p class="cs-hint">{{live}}</p></rd-if>
+    <rd-if value="{{dates.req}}">
+      <div class="nt y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Pending review</b><p>{{dates.sent}}</p></div><span class="mg-lks"><button class="cs-lk" type="button" onClick="{{dates.view}}">View Request</button><button class="cs-lk red" type="button" onClick="{{dates.drop}}">Withdraw</button></span></div>
+    </rd-if>
+  </rd-if>
+</section>
+
+<section class="card cs-c">
+  <div class="mg-row"><h2>{{c.title}}</h2><rd-if value="{{ms}}"><button class="btn btn-o btn-sm" type="button" data-ms onClick="{{edit}}">{{c.edit}}</button></rd-if></div>
+  <p class="cs-hint">{{c.intro}}</p>
+  <rd-if value="{{ms}}">
+    <rd-if value="{{ms.pending}}"><div class="nt y"><span>{{c.pending}}</span></div></rd-if>
+    <rd-if value="{{ms.newLast}}"><div class="nt y"><span>{{ms.newLast}}</span></div></rd-if>
+    <div class="msb" role="img" aria-label="{{ms.bar}}"><rd-for list="{{ms.list}}" as="x"><span style="{{x.grow}}"><i style="{{x.fill}}"></i></span></rd-for></div>
+    <ol class="msl"><rd-for list="{{ms.list}}" as="x"><li class="{{x.cls}}">
+      <rd-if value="{{x.done}}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></rd-if>
+      <rd-if value="{{x.now}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5" fill="#5FB5F9"/></svg></rd-if>
+      <rd-if value="{{x.todo}}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.75" stroke="#B8C2D6" stroke-width="1.5"/></svg></rd-if>
+      <span>{{x.text}}<rd-if value="{{x.done}}"><em class="vh"> {{c.reached}}</em></rd-if><rd-if value="{{x.now}}"><small>{{ms.toGo}}</small></rd-if></span><b>{{x.amount}}</b></li></rd-for></ol>
+  </rd-if>
+  <rd-if value="{{msEmpty}}"><div class="mg-em"><span>{{msEmpty}}</span><rd-if value="{{canAdd}}"><button class="btn btn-o btn-sm" type="button" data-ms onClick="{{edit}}">{{c.add}}</button></rd-if></div></rd-if>
+</section>
+
+<section class="card cs-c">
+  <h2>Tax-Deductible Donations</h2>
+  <p class="cs-hint">Set the smallest donation that qualifies for a tax deduction, based on your organisation's internal policy.</p>
+  <div class="mg-tx"><span class="mg-l">Minimum Tax-deductible Amount</span><b class="tn">S$50</b></div>
+</section>
+
+<rd-if value="{{ed}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm mg-ed" role="dialog" aria-modal="true" aria-labelledby="mg-t">
+    <div class="pm-h"><h2 id="mg-t">{{ed.title}}</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mg-c only-d" aria-hidden="true"><span></span><span>{{c.colText}}</span><span>{{c.colAmt}}</span></div>
+    <ol class="mg-rs"><rd-for list="{{ed.rows}}" as="r"><li>
+      <span class="mg-n">{{r.n}}</span>
+      <div class="mg-ft"><span class="mg-l only-m" aria-hidden="true">{{c.colText}}</span><div class="{{r.textCls}}"><input id="{{r.tid}}" type="text" maxlength="{{r.max}}" autocomplete="off" value="{{r.text}}" onChange="{{r.setText}}" aria-label="{{r.textL}}" aria-invalid="{{r.textBad}}" aria-describedby="{{r.teid}}"><span class="fd-n">{{r.count}}</span></div><span class="fd-e" id="{{r.teid}}">{{r.textErr}}</span></div>
+      <div class="mg-fa"><span class="mg-l only-m" aria-hidden="true">{{c.colAmt}}</span>
+        <rd-if value="{{r.last}}"><div class="mg-fx"><b class="tn">{{r.goal}}</b><small>{{c.last}}</small></div></rd-if>
+        <rd-if value="{{r.own}}"><div class="{{r.amtCls}}"><span class="fd-p" aria-hidden="true">S$</span><input id="{{r.aid}}" type="text" inputmode="decimal" autocomplete="off" value="{{r.amount}}" onChange="{{r.setAmt}}" disabled="{{r.locked}}" aria-label="{{r.amtL}}" aria-invalid="{{r.amtBad}}" aria-describedby="{{r.aeid}}"></div><span class="fd-e" id="{{r.aeid}}">{{r.amtErr}}</span></rd-if>
+      </div>
+      <rd-if value="{{r.free}}"><button class="mg-x" type="button" onClick="{{r.del}}" disabled="{{r.stay}}" aria-label="{{r.delL}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></rd-if>
+      <rd-if value="{{r.lockIcon}}"><span class="mg-x mg-lk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg></span></rd-if>
+      <rd-if value="{{r.locked}}"><p class="mg-lt">{{c.locked}}</p></rd-if>
+    </li></rd-for></ol>
+    <div class="mg-tl"><button class="btn btn-s btn-sm" type="button" onClick="{{ed.add}}" disabled="{{ed.full}}">{{c.more}}</button><rd-if value="{{ed.full}}"><span>{{c.max}}</span></rd-if><rd-if value="{{ed.canClear}}"><button class="cs-lk red" type="button" onClick="{{ed.clear}}">{{c.clear}}</button></rd-if></div>
+    <div class="pm-f"><button class="btn btn-o" type="button" onClick="{{close}}">{{c.cancel}}</button><button class="btn btn-p" type="button" onClick="{{ed.save}}">{{c.save}}</button></div>
+  </div></div>
+</rd-if>
+
+<rd-if value="{{set}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm mg-sm" role="dialog" aria-modal="true" aria-labelledby="mg-t">
+    <div class="pm-h"><h2 id="mg-t">{{set.title}}</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="fd"><label for="mg-g">{{c.goalL}}</label><div class="{{set.cls}}"><span class="fd-p" aria-hidden="true">S$</span><input id="mg-g" type="text" inputmode="decimal" autocomplete="off" data-first data-enter value="{{set.value}}" onChange="{{set.put}}" aria-invalid="{{set.bad}}" aria-describedby="mg-ge mg-gn"></div><span class="fd-e" id="mg-ge">{{set.err}}</span></div>
+    <p class="mg-nt" id="mg-gn" aria-live="polite">{{set.note}}</p>
+    <div class="pm-f"><button class="btn btn-o" type="button" onClick="{{close}}">{{c.cancel}}</button><button class="btn btn-p" type="button" onClick="{{set.save}}">{{c.goalSave}}</button></div>
+  </div></div>
+</rd-if>
+
+<rd-if value="{{ask}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm" role="dialog" aria-modal="true" aria-labelledby="mg-t">
+    <div class="pm-h"><h2 id="mg-t">{{ask.title}}</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="pm-t">{{ask.intro}}</p>
+    <div class="fd"><span class="fd-l">{{ask.nowL}}</span><b class="mg-now tn">{{ask.now}}</b></div>
+    <div class="fd"><label for="mg-v">{{ask.newL}}</label><div class="fd-b"><rd-if value="{{ask.money}}"><span class="fd-p" aria-hidden="true">S$</span></rd-if><input id="mg-v" type="text" inputmode="{{ask.mode}}" autocomplete="off" data-first placeholder="{{ask.ph}}" maxlength="{{ask.max}}" value="{{ask.value}}" onChange="{{ask.put}}" aria-describedby="mg-gn"></div></div>
+    <p class="mg-nt" id="mg-gn" aria-live="polite">{{ask.note}}</p>
+    <div class="fd"><label for="mg-w">Reason for Change</label><div class="fd-b area"><textarea id="mg-w" maxlength="500" placeholder="{{ask.whyPh}}" onChange="{{ask.putWhy}}" ref="{{ask.whyRef}}"></textarea><span class="fd-n">{{ask.count}}</span></div></div>
+    <div class="pm-f"><button class="btn btn-o" type="button" onClick="{{close}}">Cancel</button><button class="btn btn-p" type="button" onClick="{{ask.send}}" disabled="{{ask.wait}}">Submit for Review</button></div>
+  </div></div>
+</rd-if>
+
+<rd-if value="{{seen}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm" role="dialog" aria-modal="true" aria-labelledby="mg-t">
+    <div class="pm-h"><h2 id="mg-t">Change Request</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="pm-t">Agathos is reviewing this. You'll be notified once there's a decision.</p>
+    <div class="fd-2"><div class="fd"><span class="fd-l">{{seen.nowL}}</span><b class="mg-now tn">{{seen.now}}</b></div><div class="fd"><span class="fd-l">Requested</span><b class="mg-now tn">{{seen.next}}</b></div></div>
+    <div class="fd"><span class="fd-l">Reason for Change</span><p class="mg-why">{{seen.why}}</p></div>
+    <div class="pm-f"><button class="btn btn-d" type="button" onClick="{{seen.drop}}">Withdraw Request</button><button class="btn btn-p" type="button" data-first onClick="{{close}}">Close</button></div>
+  </div></div>
+</rd-if>
+
+<rd-if value="{{drop}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm mg-sm" role="dialog" aria-modal="true" aria-labelledby="mg-t" aria-describedby="mg-b">
+    <div class="pm-h"><h2 id="mg-t">Withdraw Request</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="pm-t" id="mg-b">{{drop.body}}</p>
+    <div class="pm-f"><button class="btn btn-o" type="button" data-first onClick="{{close}}">Keep Request</button><button class="btn btn-d" type="button" onClick="{{drop.go}}">Withdraw</button></div>
+  </div></div>
+</rd-if>
+</script>
+<script src="assets/task246-data.js"></script>
+<script src="assets/task245-data.js"></script>
+<script src="assets/redesign.js"></script>
+<script src="assets/redesign-console.js"></script>
+<script src="assets/redesign-manage-giving.js"></script>
+</body>
+</html>

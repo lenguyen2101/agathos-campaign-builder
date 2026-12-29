@@ -189,13 +189,12 @@
         <rd-if value="{{isT3}}">
           <section class="pb">
             <h3>Contributions</h3>
-            <p>65 contributions so far, S$17,417 raised of S$74,000.</p>
+            <p>{{gifts.line}}</p>
             <div class="lst">
-              <div class="li"><span class="ic"><i class="av">E</i></span><div><b>esther.goh</b><small>10 Nov 2026</small></div><span class="amt">S$30</span></div>
-              <div class="li"><span class="ic"><i class="av">M</i></span><div><b>marcuslee</b><small>21 Oct 2026</small></div><span class="amt">S$30</span></div>
-              <div class="li"><span class="ic"><i class="av">P</i></span><div><b>priya_nair</b><small>14 Oct 2026</small></div><span class="amt">S$100</span></div>
+              <rd-for list="{{gifts.all}}" as="d"><div class="li"><span class="ic"><i class="{{d.av}}" aria-hidden="true">{{d.letter}}<rd-if value="{{d.anon}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-4 3.7-6 7.2-6s6.3 2 7.2 6"/></svg></rd-if></i></span><div><b>{{d.name}}</b><small>{{d.date}}</small><rd-if value="{{d.agathos}}"><span class="gtag">{{gifts.tag}}</span></rd-if></div><span class="amt">{{d.amount}}</span></div></rd-for>
             </div>
             <div class="bw"><a class="btn btn-o btn-sm" href="#">Show More</a></div>
+            <rd-if value="{{gifts.any}}"><p class="gnote">{{gifts.note}}</p></rd-if>
           </section>
         </rd-if>
         </div>
@@ -205,20 +204,30 @@
         <rd-if value="{{isOpen}}">
           <div class="card give">
             <div class="w"><span class="chip chip-g">Season 1 · Open now</span></div>
-            <div class="amount"><span class="num">S$17,417</span><span>raised of S$74,000</span></div>
-            <div class="bar"><i style="width: 23.5%"></i></div>
+            <div class="amount"><span class="num">{{give.raised}}</span><span>raised of {{give.goal}}</span></div>
+            <rd-if value="{{give.plain}}"><div class="bar"><i style="{{give.fill}}"></i></div></rd-if>
+            <rd-if value="{{ms}}">
+              <div class="msb" role="img" aria-label="{{ms.bar}}"><rd-for list="{{ms.list}}" as="x"><span style="{{x.grow}}"><i style="{{x.fill}}"></i></span></rd-for></div>
+              <button class="msa" type="button" onClick="{{ms.toggle}}" aria-expanded="{{ms.open}}" aria-controls="ms-all"><span><b>{{ms.head}}</b><rd-if value="{{ms.sub}}"><small>{{ms.sub}}</small></rd-if></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button>
+              <rd-if value="{{ms.open}}">
+                <ol class="msl" id="ms-all"><rd-for list="{{ms.list}}" as="x"><li class="{{x.cls}}">
+                  <rd-if value="{{x.done}}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4L16 6" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></rd-if>
+                  <rd-if value="{{x.now}}"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4.5" fill="#5FB5F9"/></svg></rd-if>
+                  <rd-if value="{{x.todo}}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3.75" stroke="#B8C2D6" stroke-width="1.5"/></svg></rd-if>
+                  <span>{{x.text}}<rd-if value="{{x.done}}"><em class="vh">{{ms.reached}}</em></rd-if><rd-if value="{{x.now}}"><small>{{ms.toGo}}</small></rd-if></span><b>{{x.amount}}</b></li></rd-for></ol>
+              </rd-if>
+            </rd-if>
             <div class="trio">
-              <div><b>65</b><small>contributions</small></div>
-              <div><b>262</b><small>days to go</small></div>
-              <div><b>23.5%</b><small>of S$74,000</small></div>
+              <div><b>{{give.count}}</b><small>contributions</small></div>
+              <div><b>{{give.days}}</b><small>days to go</small></div>
+              <div><b>{{give.pct}}</b><small>of {{give.goal}}</small></div>
             </div>
             <a class="btn btn-p" href="redesign-donate.html">Give now</a>
             <div class="bdn">
               <button class="bdt" onClick="{{toggleBd}}" aria-expanded="{{bdOpen}}" aria-controls="bd-panel"><span>Breakdown of total raised</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev"><path d="M6 9l6 6 6-6"/></svg></button>
               <rd-if value="{{bdOpen}}">
-                <div class="bdp" id="bd-panel">
-                  <div><small>Online</small><b>S$17,417</b></div>
-                  <div><small>Offline</small><b>S$0</b></div>
+                <div class="{{give.bdCls}}" id="bd-panel">
+                  <rd-for list="{{give.parts}}" as="b"><div><small>{{b.name}}</small><b>{{b.amount}}</b></div></rd-for>
                 </div>
               </rd-if>
             </div>
@@ -248,9 +257,7 @@
       <aside class="right r2">
         <div class="recent">
           <h4 class="side-h">Recent Donations</h4>
-          <div class="r"><i class="av">E</i><span>esther.goh<small>10 Nov 2026</small></span><b>S$30</b></div>
-          <div class="r"><i class="av">M</i><span>marcuslee<small>21 Oct 2026</small></span><b>S$30</b></div>
-          <div class="r"><i class="av">P</i><span>priya_nair<small>14 Oct 2026</small></span><b>S$100</b></div>
+          <rd-for list="{{gifts.recent}}" as="d"><div class="{{d.r}}"><i class="{{d.av}}" aria-hidden="true">{{d.letter}}<rd-if value="{{d.anon}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-4 3.7-6 7.2-6s6.3 2 7.2 6"/></svg></rd-if></i><span>{{d.name}}<small>{{d.date}}</small><rd-if value="{{d.agathos}}"><em class="gtag">{{gifts.tag}}</em></rd-if></span><b>{{d.amount}}</b></div></rd-for>
           <div class="bw"><a class="btn btn-o btn-sm" href="#">Show More</a></div>
         </div>
         <div class="who">
@@ -281,12 +288,12 @@ When disasters occur, we provide relief materials and support affected families 
             <a class="tlr" href="#seasontop" onClick="{{ps1}}" style="{{row1}}">
               <span class="tli"><img src="assets/img/redesign/nepal-relief-bags.jpg" alt=""><i>1</i></span>
               <span class="tlx"><b>Season 1 · Immediate relief</b><small>August to December 2026. Food, shelter kits, water filters, first aid.</small></span>
-              <span class="tlm"><span class="chip chip-g">Open now</span><small>S$17,417 raised · 65 gifts</small></span>
+              <span class="tlm"><span class="chip chip-g">Open now</span><small>{{give.season}}</small></span>
             </a>
             <a class="tlr" href="#seasontop" onClick="{{ps2}}" style="{{row2}}">
               <span class="tli"><img src="assets/img/redesign/nepal-flood-town.jpg" alt=""><i>2</i></span>
               <span class="tlx"><b>Season 2 · Recovery and rebuilding</b><small>Shelter repair and transitional shelter for families still displaced.</small></span>
-              <span class="tlm"><span class="chip chip-y">Opens January 2027</span><small>65 supporters carry over</small></span>
+              <span class="tlm"><span class="chip chip-y">Opens January 2027</span><small>{{give.carry}}</small></span>
             </a>
             <a class="tlr" href="#seasontop" onClick="{{ps3}}" style="{{row3}}">
               <span class="tli"><img src="assets/img/redesign/nepal-woman-relief.jpg" alt=""><i>3</i></span>
@@ -392,6 +399,8 @@ When disasters occur, we provide relief materials and support affected families 
 </div>
 </script>
 
+<script src="assets/task246-data.js"></script>
+<script src="assets/task245-data.js"></script>
 <script src="assets/redesign.js"></script>
 <script src="assets/redesign-sac-data.js"></script>
 <script src="assets/redesign-cards.js"></script>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agathos redesign concept · Admin · Generous Givers</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<link rel="stylesheet" href="assets/redesign-cards.css">
+<link rel="stylesheet" href="assets/redesign-console.css">
+<link rel="stylesheet" href="assets/redesign-admin-givers.css">
+</head>
+<body class="rd">
+<div id="rd-app"></div>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;padding:24px">This concept page needs JavaScript to render.</p></noscript>
+
+<!-- The main column. The frame around it comes from assets/redesign-console.js, the words and rules from assets/task246-data.js.
+     Screens: #/ list, #/new record a gift, #/gift/<id> details, #/edit/<id> edit. -->
+<script type="text/html" id="rd-page">
+<rd-if value="{{isList}}">
+  <div class="cs-h">
+    <h1 tabindex="-1">{{c.title}}</h1>
+    <a class="btn btn-p btn-sm" href="#/new"><svg class="plus" viewBox="0 0 17 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8.5 1.5v14M1.5 8.5h14"/></svg>{{c.add}}</a>
+  </div>
+  <p class="cs-lead">{{c.intro}}</p>
+  <section class="card cs-c gg-card">
+    <rd-if value="{{some}}">
+      <div class="gg-f">
+        <div class="fd-b gg-q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#354FA2" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="gg-q" type="search" value="{{q}}" placeholder="{{c.search}}" aria-label="{{c.search}}" onChange="{{setQ}}"></div>
+        <div class="fsel gg-p">
+          <button class="fd-b gg-pb" id="gg-pick" type="button" onClick="{{pickOpen}}" aria-haspopup="listbox" aria-expanded="{{filterOpen}}" aria-label="{{filterLabel}}"><span>{{filterName}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <rd-if value="{{filterOpen}}"><div class="fsel-bg" onClick="{{menuClose}}"></div><div class="fmenu" role="listbox" aria-label="{{c.project}}"><rd-for list="{{filters}}" as="o"><button class="fopt" type="button" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span class="fl">{{o.name}}</span><svg class="fck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></rd-for></div></rd-if>
+        </div>
+      </div>
+    </rd-if>
+    <rd-if value="{{hasRows}}">
+      <div class="gg-t" role="table" aria-label="{{c.title}}">
+        <div class="gg-r gg-hd" role="row"><rd-for list="{{cols}}" as="h"><span role="columnheader">{{h}}</span></rd-for></div>
+        <rd-for list="{{rows}}" as="g">
+          <div class="gg-r" role="row">
+            <span class="gg-w" role="cell"><a href="{{g.href}}">{{g.donor}}</a><small>{{g.as}}</small></span>
+            <span class="gg-pj" role="cell">{{g.project}}</span>
+            <span class="gg-a tn" role="cell"><b>{{g.amount}}</b></span>
+            <span class="gg-d tn" role="cell"><i class="only-m">{{cReceived}}</i>{{g.received}}</span>
+            <span class="gg-d tn" role="cell"><i class="only-m">{{c.payout}}</i><rd-if value="{{g.paid}}"><span class="chip chip-s">{{g.paid}}</span></rd-if>{{g.next}}</span>
+            <span class="gg-by" role="cell"><i class="only-m">{{cBy}}</i>{{g.by}}</span>
+            <span class="gg-ac" role="cell">
+              <a class="gg-ib" href="{{g.edit}}" aria-label="{{g.editLabel}}" title="{{c.edit}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/><path d="M14.5 6l3.5 3.5"/></svg></a>
+              <button class="gg-ib" type="button" onClick="{{g.del}}" disabled="{{g.locked}}" aria-label="{{g.delLabel}}" title="{{g.delTitle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V4.500h5V7M6.5 7l1 13h9l1-13M10.5 11v5M13.5 11v5"/></svg></button>
+            </span>
+          </div>
+        </rd-for>
+      </div>
+      <p class="gg-sum">{{total}}</p>
+    </rd-if>
+    <rd-if value="{{noMatch}}"><div class="gg-em"><b>{{c.none}}</b><button class="btn btn-o btn-sm" type="button" onClick="{{clear}}">{{c.clear}}</button></div></rd-if>
+    <rd-if value="{{empty}}"><div class="gg-em"><b>{{c.empty}}</b><p>{{c.emptyB}}</p><a class="btn btn-o btn-sm" href="#/new">{{c.add}}</a></div></rd-if>
+  </section>
+</rd-if>
+
+<rd-if value="{{isForm}}">
+  <div class="cs-h"><a class="cs-back" href="{{f.back}}" aria-label="{{c.back}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 tabindex="-1">{{f.title}}</h1></div>
+  <div class="gg-g">
+    <section class="card cs-c">
+      <div class="{{f.noteCls}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/></svg><span>{{f.note}}</span></div>
+
+      <div class="fd fsel">
+        <span class="fd-l" id="gg-pl">{{c.project}}</span>
+        <button class="{{f.projectCls}}" id="g-project" type="button" onClick="{{f.pickOpen}}" aria-haspopup="listbox" aria-expanded="{{f.open}}" aria-labelledby="gg-pl gg-pv" aria-describedby="e-project" disabled="{{f.locked}}"><span id="gg-pv">{{f.projectName}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#354FA2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <rd-if value="{{f.open}}"><div class="fsel-bg" onClick="{{menuClose}}"></div><div class="fmenu" role="listbox" aria-labelledby="gg-pl"><rd-for list="{{f.projects}}" as="o"><button class="fopt" type="button" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span class="fl">{{o.name}}</span><svg class="fck" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></rd-for></div></rd-if>
+        <span class="fd-e" id="e-project">{{f.projectErr}}</span>
+      </div>
+
+      <div class="fd-2">
+        <rd-for list="{{f.top}}" as="x">
+          <div class="fd"><label for="{{x.id}}">{{x.label}}</label><div class="{{x.cls}}"><input id="{{x.id}}" type="{{x.type}}" inputmode="{{x.mode}}" max="{{x.max}}" autocomplete="off" value="{{x.value}}" onChange="{{x.set}}" disabled="{{x.off}}" aria-invalid="{{x.bad}}" aria-describedby="{{x.desc}}"></div><span class="fd-e" id="{{x.eid}}">{{x.err}}</span></div>
+        </rd-for>
+      </div>
+      <rd-for list="{{f.mid}}" as="x">
+        <div class="fd"><label for="{{x.id}}">{{x.label}}</label><div class="{{x.cls}}"><input id="{{x.id}}" type="text" autocomplete="off" value="{{x.value}}" onChange="{{x.set}}" aria-invalid="{{x.bad}}" aria-describedby="{{x.desc}}"></div><span class="fd-e" id="{{x.eid}}">{{x.err}}</span><span class="fd-h" id="{{x.hid}}">{{x.hint}}</span></div>
+      </rd-for>
+
+      <div class="fd" role="radiogroup" aria-labelledby="gg-as">
+        <span class="fd-l" id="gg-as">{{c.showAs}}</span>
+        <div class="gg-as">
+          <label class="{{f.nameCls}}"><input type="radio" name="gg-shown" checked="{{f.shown}}" onChange="{{f.asName}}"><span>{{c.showName}}</span></label>
+          <label class="{{f.anonCls}}"><input type="radio" name="gg-shown" checked="{{f.anon}}" onChange="{{f.asAnon}}"><span>{{c.showAnon}}</span></label>
+        </div>
+      </div>
+      <rd-for list="{{f.end}}" as="x">
+        <div class="fd"><label for="{{x.id}}">{{x.label}}</label><div class="{{x.cls}}"><input id="{{x.id}}" type="text" autocomplete="off" value="{{x.value}}" onChange="{{x.set}}" aria-describedby="{{x.desc}}"></div><span class="fd-h" id="{{x.hid}}">{{x.hint}}</span></div>
+      </rd-for>
+      <div class="pm-f"><a class="btn btn-o" href="{{f.back}}">{{c.cancel}}</a><button class="btn btn-p" type="button" onClick="{{f.save}}">{{c.save}}</button></div>
+    </section>
+    <aside class="gg-pvw" aria-label="{{c.preview}}">
+      <b>{{c.preview}}</b>
+      <div class="card gg-pc"><i class="{{pv.avCls}}" aria-hidden="true">{{pv.letter}}<rd-if value="{{pv.anon}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-4 3.7-6 7.2-6s6.3 2 7.2 6"/></svg></rd-if></i><span class="gg-pn"><b>{{pv.name}}</b><small>{{pv.date}}</small><span class="gtag">{{c.tag}}</span></span><b class="tn">{{pv.amount}}</b></div>
+      <small>{{pv.project}}</small>
+    </aside>
+  </div>
+</rd-if>
+
+<rd-if value="{{isGift}}">
+  <div class="cs-h">
+    <a class="cs-back" href="#/" aria-label="{{c.back}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 tabindex="-1">{{c.viewT}}</h1>
+    <rd-if value="{{d.canDel}}"><button class="btn btn-d btn-sm" type="button" onClick="{{d.del}}">{{c.del}}</button></rd-if>
+    <a class="btn btn-p btn-sm" href="{{d.edit}}">{{c.edit}}</a>
+  </div>
+  <div class="gg-g">
+    <section class="card cs-c">
+      <rd-if value="{{d.locked}}"><div class="nt y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500v.01"/></svg><span>{{d.locked}}</span></div></rd-if>
+      <dl class="gg-dl"><rd-for list="{{d.rows}}" as="r"><div><dt>{{r.k}}</dt><dd>{{r.v}}</dd></div></rd-for></dl>
+    </section>
+    <aside class="gg-pvw" aria-label="{{c.preview}}">
+      <b>{{c.preview}}</b>
+      <div class="card gg-pc"><i class="{{pv.avCls}}" aria-hidden="true">{{pv.letter}}<rd-if value="{{pv.anon}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-4 3.7-6 7.2-6s6.3 2 7.2 6"/></svg></rd-if></i><span class="gg-pn"><b>{{pv.name}}</b><small>{{pv.date}}</small><span class="gtag">{{c.tag}}</span></span><b class="tn">{{pv.amount}}</b></div>
+      <small>{{pv.project}}</small>
+    </aside>
+  </div>
+</rd-if>
+
+<rd-if value="{{del}}">
+  <div class="pm-bg" onClick="{{closeBg}}"><div class="pm gg-del" role="dialog" aria-modal="true" aria-labelledby="gg-dt" aria-describedby="gg-db">
+    <div class="pm-h"><h2 id="gg-dt">{{c.delT}}</h2><button class="pm-x" type="button" onClick="{{close}}" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="pm-t" id="gg-db">{{del.body}}</p>
+    <div class="pm-f"><button class="btn btn-o" type="button" data-first onClick="{{close}}">{{c.keep}}</button><button class="btn btn-d" type="button" onClick="{{del.go}}">{{c.delGo}}</button></div>
+  </div></div>
+</rd-if>
+</script>
+<script src="assets/task246-data.js"></script>
+<script src="assets/redesign.js"></script>
+<script src="assets/redesign-console.js"></script>
+<script src="assets/redesign-admin-givers.js"></script>
+</body>
+</html>

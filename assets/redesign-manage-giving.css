@@ -1,0 +1,94 @@
+/* Agathos redesign concept: Manage Project › Giving Settings. Shared parts are in redesign-console.css.
+   The milestone bar and list (.msb, .msl) look the same as in redesign-project.css, so the owner sees what donors see. */
+.agx .msb{display:flex;gap:4px;height:10px;margin-top:16px}
+.agx .msb span{flex:1 1 0;min-width:10px;border-radius:3px;background:#DFF0FE;overflow:hidden}
+.agx .msb span:first-child{border-radius:999px 3px 3px 999px}
+.agx .msb span:last-child{border-radius:3px 999px 999px 3px}
+.agx .msb i{display:block;height:10px;background:#5FB5F9;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.agx .msl{margin:6px 0 0;padding:0;list-style:none}
+.agx .msl li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid #E4EAF3;font-size:15px;line-height:24px;color:#5A647A}
+.agx .msl svg{flex:none;margin-top:2px}
+.agx .msl span{flex:1;min-width:0;overflow-wrap:anywhere}
+.agx .msl b{flex:none;font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.agx .msl small{display:block;font-size:14.5px;line-height:21px;font-weight:500;color:#354FA2;font-variant-numeric:lining-nums tabular-nums}
+.agx .msl .now{color:#1F2433}
+.agx .msl .now span,.agx .msl .now b{font-weight:600}
+
+.agx .msb{height:12px;margin-top:22px}
+.agx .msb i{height:12px}
+.agx .msl{margin-top:14px}
+.agx .msl li{padding:13px 0;font-size:16px}
+.agx .msl li:first-child{border-top:0}
+
+/* season: the chosen one is pale blue with a deep blue edge */
+.agx .mg-ss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.agx .mg-ss button{display:flex;flex-direction:column;align-items:flex-start;padding:14px 16px 13px;border:1.5px solid #DCE5F1;border-radius:20px;background:#FFFFFF;color:#1F2433;text-align:left;transition:background .15s,border-color .15s}
+.agx .mg-ss button:hover{border-color:#A9C6EC}
+.agx .mg-ss [aria-pressed="true"]{border-color:#354FA2;background:#E3F1FE}
+.agx .mg-ss small{font-size:13px;line-height:18px;font-weight:600;color:#354FA2}
+.agx .mg-ss b{flex:1;margin-top:2px;font-size:15.5px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.agx .mg-st{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:13px;line-height:18px;color:#5A647A}
+.agx .mg-st i{width:7px;height:7px;border-radius:50%;background:#B8C2D6}
+.agx .mg-st.on i{background:#5FB5F9;box-shadow:0 0 0 3px rgba(95,181,249,0.28)}
+
+.agx .mg-row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.agx .mg-row > div{min-width:0}
+.agx .mg-row .btn{flex:none}
+.agx .mg-l{display:block;font-size:14.5px;line-height:20px;font-weight:600;color:#1F2433}
+.agx:not(.m) .mg-l.only-m{display:none}
+.agx .mg-v{display:block;margin-top:4px;font-size:36px;line-height:1.15}
+.agx .mg-v.un{font-size:22px;font-weight:500;color:#646E85}
+.agx .mg-dt{margin-top:24px;padding-top:24px;border-top:1px solid #E4EAF3}
+.agx .mg-2{display:flex;flex-wrap:wrap;gap:16px 56px}
+.agx .mg-2 b,.agx .mg-tx b,.agx .mg-now{display:block;margin-top:4px;font-size:19px;line-height:1.4;font-weight:600;color:#1F2433}
+.agx .mg-tx{margin-top:20px}
+.agx .nt b{font-weight:600}
+.agx .mg-lks{display:flex;flex:none !important;gap:18px}
+.agx .mg-em{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:18px 20px;border:1.5px dashed #A9C6EC;border-radius:20px;font-size:15px;color:#3A4257}
+.agx .mg-em .btn{flex:none}
+
+/* the milestone editor */
+.agx .mg-ed{width:800px}
+.agx .mg-c,.agx .mg-rs li{display:grid;grid-template-columns:28px minmax(0,1fr) 220px 40px;gap:4px 14px}
+.agx .mg-c{margin-top:24px;font-size:14px;font-weight:600;color:#1F2433}
+.agx .mg-rs{margin:4px 0 0;padding:0;list-style:none}
+.agx .mg-rs li{align-items:start;padding:8px 0}
+.agx .mg-rs .fd-b{margin-top:0;height:50px}
+.agx .mg-n{display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:11px;border-radius:50%;background:#EAF5FE;color:#354FA2;font-size:13.5px;font-weight:700;font-variant-numeric:lining-nums}
+.agx .mg-fx{padding:3px 0 0 16px}
+.agx .mg-fx b{display:block;font-size:16.5px;line-height:23px;font-weight:700;color:#1F2433}
+.agx .mg-fx small{display:block;font-size:13px;line-height:18px;color:#646E85}
+.agx .mg-x{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-top:5px;padding:0;border:0;border-radius:50%;background:none;color:#5A647A}
+.agx button.mg-x:hover{background:#FEF3F2;color:#B42318}
+.agx button.mg-x:disabled{background:none;color:#C3CCDB;cursor:not-allowed}
+.agx .mg-lt{grid-column:2 / 4;font-size:13.5px;line-height:1.45;color:#646E85}
+.agx .mg-rs .fd-e:empty,.agx .mg-sm .fd-e:empty{display:none}
+.agx .mg-tl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0 0 42px;font-size:14px;color:#646E85}
+.agx .mg-tl .cs-lk{margin-left:auto}
+.agx .mg-sm{width:500px}
+.agx .pm p.mg-nt{margin-top:14px;padding:12px 16px;border-radius:16px;background:#FEF6DC;font-size:14.5px;line-height:1.5;color:#1F2433}
+.agx .pm p.mg-nt:empty{display:none}
+.agx .mg-why{margin-top:6px;font-size:15.5px;line-height:1.55;color:#1F2433;overflow-wrap:anywhere}
+
+.agx.m .mg-ss{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.agx.m .mg-ss button{padding:12px 13px 11px;border-radius:18px}
+.agx.m .mg-ss b{font-size:14.5px}
+.agx.m .mg-row{flex-wrap:wrap;gap:12px 16px}
+.agx.m .mg-v{font-size:32px}
+.agx.m .mg-2{gap:14px 28px}
+.agx.m .mg-2 b{font-size:17px}
+.agx.m .mg-em{flex-direction:column;align-items:flex-start;padding:16px}
+.agx.m .mg-lks{width:100%;padding-left:32px}
+.agx.m .mg-rs{margin-top:14px}
+.agx.m .mg-rs li{grid-template-columns:28px minmax(0,1fr) 44px;gap:4px 10px;padding:16px 0;border-top:1px solid #E4EAF3}
+.agx.m .mg-rs li:first-child{border-top:0}
+.agx.m .mg-n{margin-top:0}
+.agx.m .mg-l{font-size:13.5px;margin-bottom:6px}
+.agx.m .mg-ft{position:relative;grid-column:2;grid-row:1}
+.agx.m .mg-ft .fd-n{position:absolute;right:0;top:0;line-height:20px}
+.agx.m .mg-fa{grid-column:2;margin-top:10px}
+.agx.m .mg-fx{padding:0}
+.agx.m .mg-x{grid-column:3;grid-row:1;width:44px;height:44px;margin-top:29px}
+.agx.m .mg-lt{grid-column:2 / 4;margin-top:4px}
+.agx.m .mg-tl{margin-left:0}
+@media (prefers-reduced-motion:reduce){.agx .msb i{transition:none}}

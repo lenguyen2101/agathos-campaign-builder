@@ -1,0 +1,98 @@
+/* Agathos redesign concept: the frame of the admin and Manage Project pages, and the parts
+   those pages share (cards, fields, switch, notices). Markup of the frame: redesign-console.js. */
+body{margin:0}
+.agx.cs{overflow:visible;background:#F5FAFF}
+.agx.cs .hd{border-bottom:1px solid #E4EAF3}
+.agx.cs .hd-in{height:76px;gap:18px}
+.agx.cs .hd .logo img{height:38px}
+.agx .cs-area{padding-left:18px;border-left:1px solid #D5DEEC;font-size:15px;line-height:28px;font-weight:600;color:#354FA2;margin-right:auto;white-space:nowrap}
+.agx.cs .me{width:40px;height:40px}
+.agx .cs-g{display:grid;grid-template-columns:208px minmax(0,1fr);gap:40px;align-items:start;padding:36px 0 96px}
+.agx .cs-main{min-width:0}
+
+/* menu: the open page is a pale blue pill, like a chosen option in a dropdown */
+.agx .cs-sub{display:block;padding:0 14px 6px;font-size:15px;line-height:1.4;font-weight:600;color:#1F2433;overflow-wrap:anywhere}
+.agx .cs-grp + .cs-grp{margin-top:18px}
+.agx .cs-grp small{display:block;padding:0 14px 4px;font-size:13px;line-height:20px;font-weight:500;color:#646E85}
+.agx .cs-grp a{display:flex;align-items:center;min-height:38px;padding:0 14px;border-radius:14px;font-size:15px;font-weight:500;color:#1F2433;transition:background .15s,color .15s}
+.agx .cs-grp a:hover{background:#EAF3FD;color:#354FA2}
+.agx .cs-grp a[aria-current]{background:#DCEDFD;color:#354FA2;font-weight:600}
+.agx .cs-sub + .cs-grp{margin-top:14px}
+.agx.cs a:focus-visible,.agx .cs-main button:focus-visible{outline:3px solid rgba(95,181,249,0.65);outline-offset:2px}
+
+/* page heading */
+.agx .cs-h{display:flex;align-items:center;gap:14px;min-height:56px}
+.agx .cs-h h1{flex:1;min-width:0;font:600 38px/1.1 'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-0.03em;color:#1F2433}
+.agx .cs-back{display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:50%;background:#FFFFFF;color:#354FA2;box-shadow:inset 0 0 0 1px #D5DEEC}
+.agx .cs-back:hover{background:#EAF3FD}
+.agx .cs-lead{max-width:66ch;margin-top:8px;font-size:16px;line-height:1.55;color:#646E85}
+.agx .cs-c{margin-top:24px;padding:28px}
+.agx .cs-c h2{font:600 23px/1.25 'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif;letter-spacing:-0.02em;color:#1F2433}
+.agx .cs-hint{max-width:68ch;margin-top:6px;font-size:14.5px;line-height:1.55;color:#646E85}
+.agx .cs-lk{padding:0;border:0;background:none;font:inherit;font-size:14.5px;font-weight:600;color:#354FA2;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.agx .cs-lk:hover{color:#24387A}
+.agx .cs-lk.red{color:#B42318}
+/* deleting: no solid colour of its own, only red text and border */
+.agx .btn-d{background:#FFFFFF;border-color:#E3A29B;color:#B42318}
+.agx .btn-d:hover{background:#FEF3F2}
+
+/* fields */
+.agx .fd{display:block;margin-top:22px;min-width:0}
+.agx .fd > label,.agx .fd > .fd-l{display:block;font-size:14.5px;line-height:20px;font-weight:600;color:#1F2433}
+.agx .fd-b{display:flex;align-items:center;gap:10px;height:52px;margin-top:8px;padding:0 16px;border:1.5px solid #CBD6E6;border-radius:16px;background:#FFFFFF;color:#1F2433;transition:border-color .15s,box-shadow .15s}
+.agx .fd-b:focus-within{border-color:#354FA2;box-shadow:0 0 0 3px rgba(95,181,249,0.4)}
+.agx .fd-b input,.agx .fd-b textarea{flex:1;min-width:0;width:100%;height:100%;margin:0;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit;font-size:16px;font-weight:500}
+.agx .fd-b input::placeholder,.agx .fd-b textarea::placeholder{color:#6E788E;font-weight:400}
+.agx .fd-b textarea{padding:13px 0;resize:vertical;line-height:1.5;min-height:92px}
+.agx .fd-b.area{height:auto;align-items:flex-start}
+.agx .fd-b.area .fd-n{padding-top:16px}
+.agx .fd-b.off{background:#F1F4F9;border-color:#DCE3EE;color:#646E85}
+.agx .fd-b.bad{border-color:#C0392B}
+.agx .fd-n{flex:none;font-size:13px;color:#646E85;font-variant-numeric:lining-nums tabular-nums}
+.agx .fd-p{flex:none;font-weight:600;color:#646E85}
+.agx .fd-h{display:block;margin-top:7px;font-size:13.5px;line-height:1.45;color:#646E85}
+.agx .fd-e{display:block;margin-top:7px;font-size:13.5px;line-height:1.45;font-weight:500;color:#B42318}
+.agx .fd-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+
+/* on or off. On is pale blue with a deep blue edge, the same as any chosen thing here */
+.agx .swt{position:relative;display:block;width:46px;height:28px;flex:none;padding:0;border:1.5px solid #8C97AD;border-radius:999px;background:#FFFFFF;transition:background .2s,border-color .2s}
+.agx .swt i{position:absolute;left:3.5px;top:3.5px;width:18px;height:18px;border-radius:50%;background:#8C97AD;transition:transform .2s,background .2s}
+.agx .swt[aria-checked="true"]{border-color:#354FA2;background:#DCEDFD}
+.agx .swt[aria-checked="true"] i{background:#354FA2;transform:translateX(18px)}
+
+/* a line of information, with an optional link */
+.agx .nt{display:flex;align-items:flex-start;gap:12px;margin-top:14px;padding:14px 18px;border-radius:18px;background:#EFF7FE;font-size:14.5px;line-height:1.5;color:#1F2433}
+.agx .nt svg{flex:none;margin-top:1px;color:#354FA2}
+.agx .nt > span,.agx .nt > div{flex:1;min-width:0}
+.agx .nt.y{background:#FEF6DC}
+.agx .nt .cs-lk{flex:none}
+
+/* dialogs */
+.agx .pm-h h2{overflow-wrap:anywhere}
+.agx .pm-t{margin-top:14px;font-size:15.5px;line-height:1.6;color:#3A4257}
+.agx .pm-f{display:flex;justify-content:flex-end;gap:12px;margin-top:28px}
+
+.agx .cs-say{position:fixed;left:0;right:0;bottom:28px;z-index:90;display:flex;justify-content:center;pointer-events:none}
+.agx .cs-toast{display:flex;align-items:center;gap:10px;max-width:calc(100% - 36px);padding:14px 22px 14px 18px;border-radius:999px;background:#1F2A5C;color:#FFFFFF;font-size:15px;font-weight:600;box-shadow:0 20px 44px -16px rgba(24,33,74,0.6);animation:agx-rise .3s cubic-bezier(.2,.8,.2,1) both}
+.agx .cs-toast svg{flex:none;color:#F7CE54}
+.agx .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* phone */
+.agx.m.cs .hd-in{height:60px;gap:10px;margin:0 10px 0 16px}
+.agx.m.cs .hd .logo img{height:30px}
+.agx.m .cs-area{padding-left:10px;font-size:14px}
+.agx.m.cs .me{width:34px;height:34px;font-size:13px;margin-right:4px}
+.agx.m .cs-sheet{padding:18px 14px 24px;border-top:1px solid #E4EAF3;background:#FFFFFF;box-shadow:0 24px 40px -24px rgba(24,33,74,0.35)}
+.agx.m .cs-sheet .btn{display:flex;margin:0 0 18px}
+.agx.m .cs-grp a{min-height:44px;font-size:16px}
+.agx.m .cs-g{display:block;margin:0 16px;padding:22px 0 72px}
+.agx.m .cs-h{flex-wrap:wrap;gap:10px 12px;min-height:44px}
+.agx.m .cs-h h1{font-size:29px}
+.agx.m .cs-lead{font-size:15px}
+.agx.m .cs-c{margin-top:18px;padding:20px 16px}
+.agx.m .cs-c h2{font-size:21px}
+.agx.m .fd-2{grid-template-columns:minmax(0,1fr)}
+.agx.m .nt{flex-wrap:wrap;padding:14px 16px}
+.agx.m .pm-f{flex-direction:column-reverse;gap:10px}
+.agx.m .pm-f .btn{width:100%}
+.agx.m .fd-b textarea{min-height:128px}

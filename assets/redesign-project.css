@@ -294,3 +294,44 @@ body{margin:0}
 .agx.m .pv-m h2{font-size:26px}
 .agx.m .pv-m .btn{width:calc(100% - 20px)}
 @media (prefers-reduced-motion: reduce){.agx .pv-m,.agx .pv-m .box{animation:none}}
+
+/* a long total next to a long goal goes to a second line instead of past the edge */
+.agx .give .amount{flex-wrap:wrap;row-gap:4px}
+
+/* Milestones in the Give card (#245). Each part of the bar is as wide as its share of the goal, so the blue is the real percentage. */
+.agx .msb{display:flex;gap:4px;height:10px;margin-top:16px}
+.agx .msb span{flex:1 1 0;min-width:10px;border-radius:3px;background:#DFF0FE;overflow:hidden}
+.agx .msb span:first-child{border-radius:999px 3px 3px 999px}
+.agx .msb span:last-child{border-radius:3px 999px 999px 3px}
+.agx .msb i{display:block;height:10px;background:#5FB5F9;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.agx .msa{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;margin-top:10px;padding:6px 0;border:0;background:none;text-align:left;color:#1F2433}
+.agx .msa span{min-width:0}
+.agx .msa b{display:block;font-size:16.5px;line-height:24px;font-weight:600;letter-spacing:-0.01em;overflow-wrap:anywhere}
+.agx .msa small{display:block;margin-top:1px;font-size:14.5px;line-height:20px;color:#646E85;font-variant-numeric:lining-nums tabular-nums}
+.agx .msa:hover b{color:#354FA2}
+.agx .msa .chev{flex:none;margin-top:2px;color:#354FA2;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.agx .msa[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.agx .msa:focus-visible{outline:3px solid rgba(95,181,249,0.65);outline-offset:3px;border-radius:8px}
+.agx .msl{margin:2px 0 0;padding:0;list-style:none}
+.agx .msl li{display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:15px;line-height:22px;color:#5A647A}
+.agx .msl svg{flex:none;margin-top:1px}
+.agx .msl span{flex:1;min-width:0;overflow-wrap:anywhere}
+.agx .msl b{flex:none;font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.agx .msl small{display:block;font-size:14px;line-height:20px;font-weight:500;color:#354FA2;font-variant-numeric:lining-nums tabular-nums}
+.agx .msl .now{color:#1F2433}
+.agx .msl .now span,.agx .msl .now b{font-weight:600}
+.agx .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Gifts brought in by Agathos (#246): the mark from the Agathos logo and a line of text, in a row like any other */
+.agx .gtag{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:13.5px;line-height:18px;font-weight:500;font-style:normal;color:#1F2433;white-space:nowrap}
+.agx .gtag::before{content:'';flex:none;width:16px;height:16px;background:url(img/agathos-mark.svg) center/contain no-repeat}
+.agx .recent .r.ag{align-items:flex-start}
+.agx .recent .r .av.an,.agx .li .ic .av.an{background:#EEF1F6;color:#5A647A}
+.agx .pb p.gnote{max-width:60ch;margin-top:20px;font-size:14px;line-height:1.55;color:#646E85}
+/* three parts, one with a long name: a list reads better than three boxes */
+.agx .bdp.rows{display:block;padding:4px 16px;border-radius:16px;background:#F5FAFF;box-shadow:inset 0 0 0 1px #D6E8FA}
+.agx .bdp.rows div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-radius:0;background:none;box-shadow:none}
+.agx .bdp.rows div + div{border-top:1px solid #DCE8F5}
+.agx .bdp.rows small{font-size:14px}
+.agx .bdp.rows b{margin-top:0;font-size:16px}
+@media (prefers-reduced-motion:reduce){.agx .msb i,.agx .msa .chev{transition:none}}

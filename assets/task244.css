@@ -1,0 +1,41 @@
+/* Homepage Hero (/task244), on top of app.css: the outcome line, the held rows, the ended slides. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.hs-count{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--ink);}
+.hs-list{margin:0;padding:0;list-style:none;}
+.hs-row .grip{display:flex;touch-action:none;}
+.hs-row .grip:focus-visible,.hs-row .sw:focus-visible,.hs-row .linkbtn:focus-visible,.hs-more:focus-visible,.hs-ud button:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:4px;}
+.hs-row .sw:focus-visible{border-radius:11px;}
+.hs-row .sw{margin:0;}
+.hs-row .side{gap:12px;}
+.hs-row .tag{min-width:84px;justify-content:center;}
+.hs-out{display:flex;align-items:flex-start;gap:6px;margin-top:5px;font-size:13px;line-height:1.45;color:#AD6800;}
+.hs-out svg{margin-top:2px;}
+.hs-out.live{color:#237804;}
+.hs-out.off,.hs-out.ended{color:#595959;}
+.hs-dot{flex:none;width:8px;height:8px;margin:6px 3px 0 3px;border-radius:50%;background:var(--green);}
+/* held: the picture and the name step back, the reason does not */
+.hs-row.held{background:#FAFAFA;}
+.hs-row.held .thumb{opacity:.45;}
+.hs-row.held .nm{color:#595959;}
+.hs-ud,.hs-tc{display:none;}
+.hs-more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 0;border:0;background:none;font-size:14px;font-weight:500;color:var(--ink-2);}
+.hs-more:hover{color:var(--link);}
+.hs-more svg{transform:rotate(-90deg);transition:transform .15s;}
+.hs-more[aria-expanded="true"] svg{transform:none;}
+.hs-eh{margin:2px 0 10px;}
+
+@media (max-width:899px){
+  .hs-row{flex-wrap:wrap;gap:10px;align-items:flex-start;padding:12px;}
+  .hs-row .grip,.hs-dk{display:none;}
+  .hs-tc{display:inline;}
+  .hs-ud{display:flex;flex-direction:column;flex:none;margin:-4px 0 0 -6px;}
+  .hs-ud button{display:flex;align-items:center;justify-content:center;width:40px;height:36px;border:0;border-radius:6px;background:none;color:var(--ink-2);}
+  .hs-ud button:disabled{color:var(--border);}
+  .hs-row .info{flex:1 1 0;}
+  .hs-row .pos{width:18px;padding-top:2px;}
+  .hs-row .nm{white-space:normal;}
+  .hs-row .side{flex:1 0 100%;justify-content:space-between;padding-top:10px;border-top:1px solid var(--split);}
+  .hs-row .linkbtn{padding:8px 4px;}
+  .aside .hcar{max-width:300px;margin:0 auto;}
+}
+@media (prefers-reduced-motion:reduce){.hs-more svg{transition:none;}}

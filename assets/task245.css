@@ -1,0 +1,111 @@
+/* ============================================================================
+   Giving milestones, GitLab #245, current look.
+   1. the bar and the list, for donors and owners
+   2. the giving box (/task245), on top of task219.css
+   3. Giving Settings (/task245-settings), on top of task230.css
+   ============================================================================ */
+
+/* ---------- 1. bar and list ---------- */
+.ms-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+/* each part is as wide as its share of the goal, so the blue is the real percentage */
+.ms-bar{display:flex;gap:3px;height:10px;}
+.ms-bar span{flex:1 1 0;min-width:10px;background:#D9E5F7;overflow:hidden;}
+.ms-bar span:first-child{border-radius:5px 0 0 5px;}
+.ms-bar span:last-child{border-radius:0 5px 5px 0;}
+.ms-bar i{display:block;height:100%;background:#1C4BA6;}
+.ms-list{margin:0;padding:0;list-style:none;}
+.ms-list li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:start;padding:7px 0;font-size:14.5px;line-height:20px;color:#4B5563;}
+.ms-list svg{display:block;width:20px;height:20px;}
+.ms-list span{overflow-wrap:anywhere;}
+.ms-list b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.ms-list small{display:block;font-size:13.5px;font-weight:500;color:#2556B2;}
+.ms-list .now{color:#1F1F1F;}
+.ms-list .now span,.ms-list .now b{font-weight:600;}
+
+/* ---------- 2. the giving box ---------- */
+.pp-give .ms{margin-top:12px;}
+/* laid out like "Breakdown of total raised" below it: words on the left, arrow on the right */
+.ms-see{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;margin:8px 0 0;padding:6px 0;border:0;background:none;font:inherit;text-align:left;color:#1F1F1F;cursor:pointer;}
+.ms-see span{min-width:0;}
+.ms-see b{display:block;font-size:15.5px;font-weight:600;line-height:22px;overflow-wrap:anywhere;}
+.ms-see small{display:block;margin-top:1px;font-size:14px;line-height:20px;color:#4B5563;font-variant-numeric:tabular-nums;}
+.ms-see:hover b{color:#2556B2;}
+.ms-see svg{flex:none;width:18px;height:18px;margin-top:2px;transition:transform .2s;}
+.ms-see[aria-expanded="true"] svg{transform:rotate(180deg);}
+.ms-see:focus-visible{outline:3px solid rgba(55,185,255,.6);outline-offset:2px;border-radius:4px;}
+.t37-review .t37-seg.ms-rv button{padding:7px 10px;}
+@media (max-width:760px){.t37-review .t37-seg.ms-rv{flex-wrap:wrap;max-width:100%;}}
+
+/* ---------- 3. Giving Settings ---------- */
+.fr-review:empty{display:none;}
+.ms-seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px;}
+.ms-seasons button{padding:10px 14px;border:1px solid #D9D9D9;border-radius:8px;background:#fff;font:inherit;text-align:left;color:#1F1F1F;cursor:pointer;}
+.ms-seasons button:hover{background:#F8FBFF;}
+.ms-seasons b{display:block;font-size:14px;font-weight:600;}
+.ms-seasons small{display:block;margin-top:2px;font-size:13px;color:var(--mp-sub);}
+.ms-seasons [aria-pressed="true"]{background:#EAF2FF;border-color:#2254AC;box-shadow:inset 0 0 0 .5px #2254AC;}
+.ms-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:36px;}
+.ms-intro{max-width:64ch;margin:8px 0 0;font-size:14px;line-height:22px;color:var(--mp-sub);}
+.gm-btn{flex:none;height:40px;padding:0 18px;border:1px solid #2254AC;border-radius:4px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:#2254AC;cursor:pointer;}
+.gm-btn:hover{background:#F2F8FE;}
+.gm-btn:disabled{border-color:#D9D9D9;background:#fff;color:#8D8D8D;cursor:default;}
+.ms-empty{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding:20px;border:1px dashed #C9D3E3;border-radius:8px;font-size:14px;line-height:20px;color:var(--mp-h);}
+.gs-box.ms-warn{margin-top:20px;background:#FCF9EB;}
+.ms-own{margin-top:24px;}
+.ms-own .ms-list{margin-top:12px;}
+.ms-own .ms-list li{padding:11px 0;border-top:1px solid #ECEDEF;font-size:15px;}
+.ms-own .ms-list li:first-child{border-top:0;}
+
+.gs-dlg.ms-dlg{margin-top:72px;}
+.ms-cols,.ms-row{display:grid;grid-template-columns:24px minmax(0,1fr) 212px 32px;gap:6px 14px;}
+.ms-cols{margin-top:28px;font-size:14px;font-weight:600;line-height:20px;color:#1F1F1F;}
+.ms-rows{margin:8px 0 0;padding:0;list-style:none;}
+.ms-row{padding:6px 0 8px;align-items:start;}
+.ms-n{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:10px;border-radius:50%;background:#EAF2FF;font-size:13px;font-weight:700;color:#2254AC;}
+.ms-lb{display:none;}
+.ms-in{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border:1px solid #D3D3D3;border-radius:4px;background:#fff;font-size:15px;color:#1F1F1F;}
+.ms-in input{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;font:inherit;color:inherit;outline:0;}
+.ms-in span{color:#5F6368;}
+.ms-in small{flex:none;font-size:12px;color:#6B7078;}
+.ms-in:focus-within{outline:2px solid rgba(34,84,172,.45);outline-offset:1px;}
+.ms-in:has(input:disabled){background:#F5F5F5;color:#5F6368;}
+.ms-in:has([aria-invalid]){border-color:#DF615C;}
+.ms-err{margin:4px 0 0;font-size:13px;line-height:18px;color:#B42318;}
+.ms-err:empty{display:none;}
+.ms-fix{padding:3px 12px 0;font-size:15px;font-weight:600;line-height:20px;}
+.ms-fix small{display:block;font-size:13px;font-weight:400;color:var(--mp-sub,#5F6368);}
+.ms-x{display:flex;align-items:center;justify-content:center;width:32px;height:44px;padding:0;border:0;background:none;color:#5F6368;}
+button.ms-x{cursor:pointer;}
+button.ms-x:hover{color:#B42318;}
+button.ms-x:disabled{color:#D3D3D3;cursor:default;}
+.ms-x svg{width:20px;height:20px;}
+.ms-lock{grid-column:2 / 4;margin:0;font-size:13px;line-height:18px;color:#5F6368;}
+.ms-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0 0 38px;font-size:13.5px;color:#5F6368;}
+.ms-tools .gs-lk{margin-left:auto;font-size:14px;}
+.ms-dlg .gs-df{margin-top:28px;}
+.ms-goal{margin-top:24px;}
+.ms-note{margin:12px 0 0;padding:10px 12px;border-radius:4px;background:#FCF9EB;font-size:14px;line-height:20px;color:#222529;}
+.ms-note:empty{display:none;}
+.ms-seasons button:focus-visible,.gm-btn:focus-visible,.ms-x:focus-visible,.mp-giving .gs-lk:focus-visible,.gs-dlg .gs-lk:focus-visible{outline:2px solid #2254AC;outline-offset:2px;}
+
+@media (max-width:899px){
+  .ms-seasons{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ms-h{flex-wrap:wrap;}
+  .ms-cols{display:none;}
+  .ms-lb{display:block;margin-bottom:5px;font-size:13px;font-weight:600;line-height:18px;}
+  .ms-rows{margin-top:16px;}
+  .ms-row{grid-template-columns:24px minmax(0,1fr) 40px;padding:14px 0;border-top:1px solid #ECEDEF;}
+  .ms-row:first-child{border-top:0;}
+  .ms-n{margin-top:0;}
+  .ms-ft{grid-column:2;grid-row:1;}
+  .ms-x{grid-column:3;grid-row:1;width:40px;margin-top:23px;}
+  .ms-fa{grid-column:2;}
+  .ms-in{font-size:16px;}
+  .ms-ft{position:relative;}
+  .ms-in small{position:absolute;top:0;right:0;line-height:18px;}
+  .ms-fix{padding:0;}
+  .ms-lock{grid-column:2 / 4;}
+  .ms-tools{margin-left:0;}
+  .gs-dlg.ms-dlg{margin-top:16px;}
+}
+@media (prefers-reduced-motion:reduce){.ms-see svg{transition:none;}}

@@ -1,7 +1,11 @@
 /* Agathos redesign concept: Project page logic.
    Markup lives in redesign-project.html (template #rd-page). Runtime: assets/redesign.js.
    Photo order and captions, the share link, the online and offline totals and the Who We Are text
-   are the live values of agathos.be/projects/Nepal-Flash-Flood-Relief-Program-102475 (21/12/2026). */
+   are the live values of agathos.be/projects/Nepal-Flash-Flood-Relief-Program-102475 (21/12/2026).
+   The gifts brought in by Agathos (GitLab #246, assets/task246-data.js) and the milestones (#245,
+   assets/task245-data.js) are sample data: they split the same S$17,417 and S$74,000.
+     ?tab=contributions   opens that tab
+     ?state=<key>         a sample state of the milestones: part, none, zero, all, over, long */
 (function () {
   'use strict';
 
@@ -24,10 +28,16 @@
   ];
   /* The season list at the end of the page shows this many rows before "Show all". */
   const LIST_MAX = 4;
+  const PROJECT = 'nepal';
 
   class ProjectPage extends RD.Page {
     constructor() {
       super();
+      const k = RD.query('state');
+      this.ms = k ? MS.save(MS.preset(k)) : MS.load();
+      if (RD.query('tab') === 'contributions') this.state = { tab: 3 };
+      /* recorded or edited in another tab */
+      window.addEventListener('storage', () => { this.ms = MS.load(); this.setState({}); });
       document.addEventListener('keydown', (e) => {
         const s = this.st();
         if (s.lb) {
@@ -49,7 +59,7 @@
       });
     }
     componentWillUnmount() { this._dead = true; clearInterval(this._timer); clearTimeout(this._copyT); }
-    st() { return Object.assign({ season: 1, sm: false, p: 0, notify: false, all: false, tab: 0, bd: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
+    st() { return Object.assign({ season: 1, sm: false, p: 0, notify: false, all: false, tab: 0, bd: false, mo: false, lb: false, lbi: 0, share: false, copied: false, who: false }, this.state || {}); }
     photoSet(season) { return season === 1 ? [0, 1, 2, 3, 4, 5, 6] : [7, 8, 9]; }
     start() {
       clearInterval(this._timer);
@@ -93,6 +103,31 @@
       this.setState({ copied: true });
       this._copyT = setTimeout(() => { if (!this._dead) this.setState({ copied: false }); }, 2000);
     }
+    /* the Give card, its milestones, Recent Donations and the Contributions tab */
+    giftVals(t) {
+      const M = GIV.money, C = GIV.COPY, T = MS.COPY, open = this.st().mo, p = MS.progress(this.ms.seasons[1], t.raised), sum = p.n ? MS.summary(p, t.raised, open) : null;
+      const pct = (t.raised / t.goal * 100).toFixed(1).replace('.0', '') + '%';
+      const all = GIV.contributions(PROJECT).map((d) => ({
+        name: d.name, date: GIV.long(d.date), amount: M(d.amount), agathos: d.agathos, anon: d.anon, letter: d.anon ? '' : d.name.charAt(0).toUpperCase(),
+        av: d.anon ? 'av an' : 'av', r: d.agathos ? 'r ag' : 'r'
+      }));
+      return {
+        give: {
+          raised: M(t.raised), goal: M(t.goal), count: t.count, days: t.days, pct: pct, plain: !p.n, fill: 'width: ' + Math.min(100, t.raised / t.goal * 100).toFixed(1) + '%',
+          parts: [[C.online, t.online]].concat(t.agathos ? [[C.tag, t.agathos]] : [], [[C.offline, t.offline]]).map((x) => ({ name: x[0], amount: M(x[1]) })),
+          bdCls: t.agathos ? 'bdp rows' : 'bdp', season: M(t.raised) + ' raised · ' + t.count + ' gifts', carry: t.count + ' supporters carry over'
+        },
+        gifts: { all: all, recent: all.slice(0, 3), tag: C.tag, note: C.tagNote, any: all.some((d) => d.agathos), line: C.line(t.count, M(t.raised), M(t.goal)) },
+        ms: p.n ? {
+          open: open, toggle: () => this.setState({ mo: !open }), bar: T.bar(p.done, p.n, M(t.raised), M(t.goal)), reached: ' ' + T.reached,
+          head: sum.head, sub: sum.sub, toGo: MS.toGo(p, t.raised),
+          list: p.list.map((x) => ({
+            text: x.text, amount: M(x.amount), done: x.done, now: x.next, todo: !x.done && !x.next, cls: x.done ? 'done' : x.next ? 'now' : '',
+            grow: 'flex-grow: ' + x.width.toFixed(3), fill: 'width: ' + x.fill.toFixed(2) + '%'
+          }))
+        } : null
+      };
+    }
     renderVals() {
       const s = this.st();
       const set = this.photoSet(s.season);
@@ -111,6 +146,7 @@
       const data = this.seasonData();
       const sel = data[s.season - 1];
       const pickS = (n) => () => { this.setState({ season: n, p: 0, notify: false, sm: false }); this.start(); };
+      const money = MS.totals(this.ms, PROJECT);
       const bgClose = (cls, key) => (e) => { if (e.target && e.target.classList && e.target.classList.contains(cls)) this.setState({ [key]: false }); };
       const vals = {
         stageRef: this._sref || (this._sref = (el) => {
@@ -128,7 +164,7 @@
         closeSeasons: () => this.closeSeasons(),
         closeSeasonsBg: (e) => { if (e.target && e.target.classList && e.target.classList.contains('fsheet-bg')) this.closeSeasons(); },
         isOpen: sel.status === 'open', notOpen: sel.status !== 'open',
-        sel: { n: sel.n, name: sel.name, line: sel.line, cls: 'sks st-' + sel.status, when: sel.when, lead: sel.status === 'next' ? 'Same page and same link. The 65 supporters of Season 1 carry over, so nobody starts from zero.' : 'This season is planned and its dates are not fixed yet. It will open on this same page, with the supporters of earlier seasons already on board.' },
+        sel: { n: sel.n, name: sel.name, line: sel.line, cls: 'sks st-' + sel.status, when: sel.when, lead: sel.status === 'next' ? 'Same page and same link. The ' + money.count + ' supporters of Season 1 carry over, so nobody starts from zero.' : 'This season is planned and its dates are not fixed yet. It will open on this same page, with the supporters of earlier seasons already on board.' },
         ptabs: ['Project', 'Message Board', 'Updates', 'Contributions'].map((label, k) => ({ label: label, on: s.tab === k, pick: () => this.setState({ tab: k }) })),
         similar: SIMILAR.map(id => AGXCards.project(window.AGX.projects.find(x => x.id === id))),
         isT0: s.tab === 0, isT1: s.tab === 1, isT2: s.tab === 2, isT3: s.tab === 3,
@@ -167,7 +203,7 @@
       };
       for (let k = 1; k <= data.length; k++) { vals['ps' + k] = pickS(k); vals['row' + k] = (k > LIST_MAX && !s.all ? 'display: none' : (k === s.season ? 'background: #F5FAFF' : 'background: transparent')); }
       for (let k = 0; k < PHOTOS.length; k++) { vals['g' + k] = g(k); vals['t' + k] = t(k); vals['pick' + k] = pick(k); }
-      Object.assign(vals, this.navVals());
+      Object.assign(vals, this.navVals(), this.giftVals(money));
       return vals;
     }
   }

@@ -97,7 +97,9 @@ function ggMini(){
    o.top            goes over the two columns
    o.beforeGive     goes right above Give
    o.give           replaces the giving box
-   o.below          goes under the two columns */
+   o.below          goes under the two columns
+   o.tabs, o.pane   replace the tabs and the text under them (/task246)
+   o.recent         replaces the Recent Donations rows (/task245, /task246) */
 function giveBox(o){
   return '<div class="pp-give">'+(o.chip||'')+
     '<div class="days">'+IC.clock+'<span><b>33 days</b> to go</span><span class="t37-tax">'+IC.tick+'Tax-deductible</span></div>'+
@@ -119,8 +121,8 @@ function project(o){
         '<div class="pp-by">by <img src="assets/img/task219/avatar-wally.png" alt=""><span>wallytham</span></div>'+
         '<div class="pp-acts"><a href="#">'+IC.bookmark+'Bookmark</a><a href="#">'+IC.share+'Share</a></div>'+
         '<div class="pp-chips"><span class="pp-chip hum"><img src="assets/img/task219/icon-humanitarian.png" alt="">Humanitarian</span><span class="pp-chip trust"><img src="assets/img/task219/icon-trustmark.png" alt="">agathos Trustmark</span></div></div>'+
-      '<div class="pp-tabs"><span class="on">Project</span><span>Updates</span><span>Contributions</span></div>'+
-      '<div class="pp-sec intro"><div class="lbl">Introduction</div>'+
+      (o.tabs||'<div class="pp-tabs"><span class="on">Project</span><span>Updates</span><span>Contributions</span></div>')+
+      (o.pane||'<div class="pp-sec intro"><div class="lbl">Introduction</div>'+
         '<h3>We’re suffering from the haze in Singapore, but there are those in greater danger.</h3>'+
         '<p>The conditions in Kalimantan are deadly.</p>'+
         '<p><b>PM 2.5</b> levels have been over <b>1000</b> regularly for weeks due to the fires.</p>'+
@@ -128,12 +130,12 @@ function project(o){
         '<h3>Let’s be a good neighbour and help them.</h3>'+
         '<p><b>Please adopt a Place of Safety for $700. We aim to build 40 more haze shelters to protect the vulnerable.</b></p></div>'+
       '<div class="pp-sec bg"><div class="lbl">Background &amp; Context</div>'+
-        '<p>Wally &amp; his team at Big Red Button have been pioneering the work of Haze Shelters in Indonesia since 2015. With our partner, Ranu Welum Foundation, we have 23 shelters in operation. In total we are taking care of up to 600 individuals at any given time.</p></div>'+
+        '<p>Wally &amp; his team at Big Red Button have been pioneering the work of Haze Shelters in Indonesia since 2015. With our partner, Ranu Welum Foundation, we have 23 shelters in operation. In total we are taking care of up to 600 individuals at any given time.</p></div>')+
     '</div><div class="pp-right">'+
       (o.give||giveBox(o))+ggMini()+
-      '<div class="pp-card pp-recent"><h3>Recent Donations</h3>'+donations.map(function(d){
+      '<div class="pp-card pp-recent"><h3>Recent Donations</h3>'+(o.recent||donations.map(function(d){
         return '<div class="don"><span class="av">'+IC.guest+'</span><div><b>guest</b><span class="amt">'+d[0]+'</span></div><span class="dt">'+d[1]+'</span></div>';
-      }).join('')+'<a class="more" href="#">Show More</a></div>'+
+      }).join(''))+'<a class="more" href="#">Show More</a></div>'+
       '<div class="pp-card pp-who"><h3>Who We Are</h3><div class="pro"><img src="assets/img/task219/avatar-wally.png" alt=""><div><b>Wally Tham</b><span>@wallytham</span></div></div>'+
         '<p>Wally Tham is an intervention designer, filmmaker and organisational development practitioner whose work focuses on communities, humanitarian issues and social change.</p></div>'+
     '</div></div>'+(o.below||'')+

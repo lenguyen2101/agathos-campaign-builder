@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agathos redesign concept · Admin · Homepage Hero</title>
+<link rel="stylesheet" href="assets/redesign.css">
+<link rel="stylesheet" href="assets/redesign-console.css">
+<link rel="stylesheet" href="assets/redesign-admin-hero.css">
+</head>
+<body class="rd">
+<div id="rd-app"></div>
+<noscript><p style="font:16px/1.5 system-ui,sans-serif;padding:24px">This concept page needs JavaScript to render.</p></noscript>
+
+<!-- The main column. The frame around it comes from assets/redesign-console.js, the words and rules from assets/task244-data.js. -->
+<script type="text/html" id="rd-page">
+<div class="cs-h">
+  <h1>{{c.title}}</h1>
+  <span class="hr-st">{{saveState}}</span>
+  <button class="btn btn-o btn-sm" type="button" onClick="{{reset}}">Reset</button>
+  <button class="btn btn-p btn-sm" type="button" onClick="{{save}}">Save</button>
+</div>
+
+<div class="hr-g">
+  <div class="hr-l">
+    <section class="card cs-c hr-card">
+      <h2>{{c.order}}</h2>
+      <p class="cs-hint">{{hint}}</p>
+      <p class="hr-n">{{count}}</p>
+      <rd-for list="{{lists}}" as="g">
+        <rd-if value="{{g.ended}}">
+          <button class="hr-more" type="button" onClick="{{toggleEnded}}" aria-expanded="{{g.show}}" aria-controls="hr-ended">{{g.label}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <rd-if value="{{g.show}}"><p class="cs-hint hr-eh">{{c.endedHint}}</p></rd-if>
+        </rd-if>
+        <rd-if value="{{g.show}}">
+          <ul class="hr-ls" id="{{g.id}}" ref="{{g.ref}}">
+            <rd-for list="{{g.rows}}" as="r">
+              <li class="{{r.cls}}" data-id="{{r.id}}" draggable="{{r.drag}}">
+                <rd-if value="{{r.movable}}">
+                  <button class="hr-grip only-d" type="button" data-grip aria-label="{{r.grip}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></button>
+                  <span class="hr-ud only-m">
+                    <button type="button" data-mv="-1" onClick="{{r.goUp}}" aria-label="{{r.up}}" disabled="{{r.first}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+                    <button type="button" data-mv="1" onClick="{{r.goDown}}" aria-label="{{r.down}}" disabled="{{r.last}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+                  </span>
+                </rd-if>
+                <span class="hr-th"><img src="{{r.img}}" alt="" draggable="false"><rd-if value="{{r.pos}}"><i>{{r.pos}}</i></rd-if></span>
+                <div class="hr-tx">
+                  <small><span class="hr-k">{{r.kind}}</span>{{r.eyebrow}}</small>
+                  <b>{{r.title}}</b>
+                  <span class="{{r.outCls}}">
+                    <rd-if value="{{r.live}}"><i class="hr-dot"></i></rd-if>
+                    <rd-if value="{{r.off}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M9.9 6.3A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17 17 0 0 1-2.9 3.500M6.2 7.8A16.5 16.5 0 0 0 2.5 12S6 18 12 18a9.3 9.3 0 0 0 4-.9"/></svg></rd-if>
+                    <rd-if value="{{r.wait}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg></rd-if>
+                    <rd-if value="{{r.over}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 9.500h16M8 3v4M16 3v4M9.5 13l5 4M14.5 13l-5 4"/></svg></rd-if>
+                    <rd-if value="{{r.fix}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17H2.500z"/><path d="M12 9v5M12 17h.01"/></svg></rd-if>
+                    <span>{{r.out}}</span>
+                  </span>
+                </div>
+                <rd-if value="{{r.own}}">
+                  <span class="hr-ac">
+                    <button class="swt" type="button" role="switch" data-sw aria-checked="{{r.on}}" aria-label="{{r.sw}}" onClick="{{r.toggle}}"><i></i></button>
+                    <a class="cs-lk" href="{{r.edit}}" aria-label="{{r.editLabel}}">{{c.edit}}</a>
+                  </span>
+                </rd-if>
+              </li>
+            </rd-for>
+          </ul>
+        </rd-if>
+      </rd-for>
+    </section>
+
+    <section class="card cs-c">
+      <h2>{{c.def}}</h2>
+      <p class="cs-hint">{{c.defHint}}</p>
+      <rd-for list="{{fields}}" as="f">
+        <div class="fd">
+          <label for="{{f.id}}">{{f.label}}</label>
+          <rd-if value="{{f.line}}"><div class="fd-b"><input id="{{f.id}}" type="text" maxlength="{{f.max}}" value="{{f.value}}" onChange="{{f.set}}"><rd-if value="{{f.max}}"><span class="fd-n">{{f.count}}</span></rd-if></div></rd-if>
+          <rd-if value="{{f.area}}"><div class="fd-b area"><textarea id="{{f.id}}" maxlength="{{f.max}}" onChange="{{f.set}}" ref="{{f.ref}}"></textarea><span class="fd-n">{{f.count}}</span></div></rd-if>
+          <rd-if value="{{f.hint}}"><span class="fd-h">{{f.hint}}</span></rd-if>
+        </div>
+      </rd-for>
+      <div class="hr-ups">
+        <rd-for list="{{banners}}" as="b">
+          <div class="fd">
+            <span class="fd-l">{{b.label}}</span>
+            <div class="{{b.cls}}">
+              <rd-if value="{{b.src}}"><img src="{{b.src}}" alt=""></rd-if>
+              <label class="btn btn-o btn-sm">{{b.act}}<input class="vh" type="file" accept="image/*" aria-label="{{b.aria}}" onChange="{{b.pick}}"></label>
+            </div>
+            <span class="fd-h">{{b.hint}}</span>
+          </div>
+        </rd-for>
+      </div>
+    </section>
+  </div>
+
+  <aside class="hr-pv" aria-label="{{c.preview}}">
+    <b class="hr-pt">{{c.preview}}</b>
+    <div class="hr-ph">
+      <rd-if value="{{pv.img}}"><img src="{{pv.img}}" alt=""></rd-if>
+      <span class="hr-sc"></span>
+      <div class="hr-cp"><small>{{pv.eyebrow}}</small><b>{{pv.title}}</b><p>{{pv.subtitle}}</p><span class="hr-cta">{{pv.cta}}</span></div>
+    </div>
+    <div class="hr-nv">
+      <button class="rb ln" type="button" onClick="{{pv.prev}}" aria-label="Previous slide"><span aria-hidden="true">&#8592;</span></button>
+      <span class="tn">{{pv.at}}</span>
+      <button class="rb ln" type="button" onClick="{{pv.next}}" aria-label="Next slide"><span aria-hidden="true">&#8594;</span></button>
+    </div>
+  </aside>
+</div>
+<div class="vh" role="status">{{say}}</div>
+</script>
+<script src="assets/mock-data.js"></script>
+<script src="assets/task244-data.js"></script>
+<script src="assets/redesign.js"></script>
+<script src="assets/redesign-console.js"></script>
+<script src="assets/redesign-admin-hero.js"></script>
+</body>
+</html>

@@ -14,6 +14,9 @@ Bản concept redesign phía donor (Home, Project, Organisation, luồng Donate)
 | Campaign | `redesign-campaign.html` | Đúng nội dung trang campaign thật "Hidden Causes. Visible Impact." (agathos.be/campaigns/Hidden-Causes-Visible-Impact-1) |
 | Support a Cause | `redesign-support-a-cause.html` | Đúng cấu trúc trang Support a Cause thật: tab Projects / Organizations, lọc, Load More, tham số URL |
 | Join an Event | `redesign-events.html` | Đúng cấu trúc trang Events thật (agathos.be/events): tab Upcoming / Past, danh sách theo ngày, bộ lọc, See more, thẻ Create Event |
+| Admin: Homepage Hero | `redesign-admin-hero.html` | GitLab #244, xem [task244-plan.md](task244-plan.md) |
+| Admin: Generous Givers | `redesign-admin-givers.html` | GitLab #246, xem [task246-plan.md](task246-plan.md) |
+| Manage Project: Giving Settings | `redesign-manage-giving.html` | GitLab #245, xem [task245-plan.md](task245-plan.md) |
 | Bộ nút | `redesign-buttons.html` | Mọi loại nút ở mọi trạng thái, đặt trong ngữ cảnh, desktop và điện thoại; tab Current / New để so bộ cũ với bộ mới |
 
 Mỗi trang tự đổi giữa desktop và mobile theo chiều rộng cửa sổ, không có file mobile riêng.
@@ -41,11 +44,16 @@ redesign-donate.html               Donate
 redesign-campaign.html             Campaign
 redesign-support-a-cause.html      Support a Cause
 redesign-events.html               Join an Event
+redesign-admin-hero.html           Admin, Homepage Hero (#244)
+redesign-admin-givers.html         Admin, Generous Givers (#246)
+redesign-manage-giving.html        Manage Project, Giving Settings (#245)
 redesign-buttons.html              trang mẫu bộ nút (Current / New)
 assets/redesign.css                style dùng chung: font, màu, nav, footer, nút, hình vẽ tay
 assets/redesign-<trang>.css        style riêng từng trang
 assets/redesign.js                 runtime dùng chung (RD)
 assets/redesign-<trang>.js         dữ liệu và trạng thái của từng trang
+assets/redesign-console.css|js     khung chung của trang Admin và Manage Project: header, menu, ô nhập, hộp thoại
+assets/task244-data.js             chữ, luật, dữ liệu mẫu của #244; #245 và #246 tương tự, dùng chung với bản /task24x
 assets/redesign-cards.css|js       thẻ project và organization, chip lọc, ô chọn, hộp mời đăng nhập (Campaign, Support a Cause)
 assets/redesign-sac-data.js        dữ liệu công khai chép từ agathos.be ngày 21/12/2026
 assets/img/redesign/sac/           ảnh project, banner và logo organization của dữ liệu trên (90 file)
@@ -128,6 +136,7 @@ Join an Event cũng dùng dữ liệu thật chép ngày 21/12/2026 (`assets/red
 Những phần sau là mẫu, chưa phải nội dung thật:
 
 - Season 3 và 4 của project Nepal.
+- Mốc gây quỹ và khoản "Brought in by Agathos" S$5,000 của project Nepal. Tổng S$17,417 và 65 lượt góp vẫn là số thật.
 - Nội dung tab Message Board và Updates.
 - Dòng địa điểm Singapore ở trang Organisation (trang thật để trống).
 - Đoạn giới thiệu Agathos trên ảnh team trong ngăn Love Gift: chữ tạm lấy câu của team trên trang chủ, có nhãn "Placeholder copy", chờ chữ thật (như task 237).
@@ -136,7 +145,7 @@ Những phần sau là mẫu, chưa phải nội dung thật:
 
 ## Chưa có trong nhánh này
 
-- Hai màn admin của bản concept.
+- Các trang admin khác và các mục khác của Manage Project (danh sách: [redesign-sitemap.md](redesign-sitemap.md)).
 - Màn đăng nhập và trang thanh toán AXS. Như task 237, nút cuối hiện dòng báo "Opens the AXS payment page, as today", nút Login/Sign Up to Donate hiện "Opens Log In / Sign Up, as today".
 - Bố cục riêng cho tablet.
 - Bản dựng này mới được kiểm bằng test tự động (render, bấm qua các luồng, tải đủ file) và so ảnh dựng tĩnh với bản đã duyệt. Chưa được xem trên trình duyệt thật, nên chuyển động và hover cần anh xem lại.
@@ -354,3 +363,9 @@ Những phần sau là mẫu, chưa phải nội dung thật:
   - Bấm vào mở danh sách season: desktop là menu ngay dưới nút, điện thoại là sheet từ dưới lên, tiêu đề "Project seasons". Chọn một season thì ảnh và khung Give đổi theo. Đóng bằng bấm ra ngoài hoặc Esc; đi bằng phím mũi tên được.
   - Tên season do PO nhập, nên tên quá dài thì xuống dòng, không bị cắt.
   - Kiểm tra: jsdom 1440px và 390px. Đo bằng file font: tên dài nhất 303px ở cỡ 24px, 253px ở cỡ 20px trên điện thoại. Chưa xem bằng mắt trên trình duyệt. Đã commit 22/12/2026.
+
+- **29/12/2026, trang quản lý đầu tiên của bản mới (#244, #245, #246).** Ba trang: Homepage Hero, Generous Givers (admin) và Giving Settings (Manage Project), chung một khung `assets/redesign-console.{js,css}`.
+  - Khung: header gọn (logo, tên khu, avatar), menu trái mở sẵn, điện thoại bấm nút menu. Menu admin bỏ một tầng so với bản cũ, tên mục giữ nguyên.
+  - Trang đang mở và lựa chọn đang chọn dùng nền xanh nhạt; xanh đậm đặc chỉ dành cho nút hành động. Nút xoá là viền và chữ đỏ.
+  - Trang Project: khung Give có thanh chia theo mốc, mốc kế tiếp và danh sách mốc; Recent Donations, Contributions, Breakdown lấy số từ dữ liệu mẫu của #246.
+  - Kiểm tra: Chrome thật, 13 màn ở 8 bề rộng từ 360 đến 1920px, không tràn ngang.
